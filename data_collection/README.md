@@ -16,7 +16,7 @@
 |---|---|
 | العضوة الأولى | الخطط الدراسية والمتطلبات الأكاديمية (Study Plans & Academic Requirements) |
 | haala | التسجيل والمواد والشُعب (Registration & Courses) |
-| العضوة الثالثة | مشاريع التخرج والتدريب (Graduation Projects & Training) |
+| maryam | مشاريع التخرج والتدريب (Graduation Projects & Training) |
 | العضوة الرابعة | الأنظمة والتعليمات ومعلومات القسم (University Regulations & Department Information) |
 
 تلتزم كل عضوة بجمع البيانات المتعلقة بالمجال المحدد لها، مع إمكانية التنسيق مع بقية العضوات عند وجود مصادر مشتركة.
