@@ -15,7 +15,7 @@
 | العضوة | مجال جمع البيانات |
 |---|---|
 | العضوة الأولى | الخطط الدراسية والمتطلبات الأكاديمية (Study Plans & Academic Requirements) |
-| العضوة الثانية | التسجيل والمواد والشُعب (Registration & Courses) |
+| haala | التسجيل والمواد والشُعب (Registration & Courses) |
 | العضوة الثالثة | مشاريع التخرج والتدريب (Graduation Projects & Training) |
 | العضوة الرابعة | الأنظمة والتعليمات ومعلومات القسم (University Regulations & Department Information) |
 
