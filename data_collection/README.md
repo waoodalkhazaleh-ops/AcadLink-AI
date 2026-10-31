@@ -15,7 +15,6 @@
 | العضوة | مجال جمع البيانات |
 |---|---|
 | Waood | الأنظمة والتعليمات ومعلومات القسم (University Regulations & Department Information) |
-
 | shahed | الخطط الدراسية والمتطلبات الأكاديمية (Study Plans & Academic Requirements) |
 | haala | التسجيل والمواد والشُعب (Registration & Courses) |
 | maryam | مشاريع التخرج والتدريب (Graduation Projects & Training) |
