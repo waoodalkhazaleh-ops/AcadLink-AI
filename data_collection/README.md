@@ -17,7 +17,7 @@
 | Waood | الأنظمة والتعليمات ومعلومات القسم (University Regulations & Department Information) |
 | shahed | الخطط الدراسية والمتطلبات الأكاديمية (Study Plans & Academic Requirements) |
 | haala | التسجيل والمواد والشُعب (Registration & Courses) |
-| maryam | مشاريع التخرج والتدريب (Graduation Projects & Training) |
+| Mariam | مشاريع التخرج والتدريب (Graduation Projects & Training) |
 
 تلتزم كل عضوة بجمع البيانات المتعلقة بالمجال المحدد لها، مع إمكانية التنسيق مع بقية العضوات عند وجود مصادر مشتركة.
 
