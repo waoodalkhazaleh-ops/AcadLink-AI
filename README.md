@@ -1,11 +1,11 @@
 
-# Agentic RAG Academic Secretary
+# AcadLink-AI
 
 An Intelligent Academic Assistant for the Data Science and Artificial Intelligence Department.
 
 ## Overview
 
-**Agentic RAG Academic Secretary** is an AI-powered academic assistant designed to facilitate communication between students of the Data Science and Artificial Intelligence Department and the department chair, who also teaches several courses.
+**AcadLink-AI** is an AI-powered academic assistant designed to facilitate communication between students of the Data Science and Artificial Intelligence Department and the department chair, who also teaches several courses.
 
 The system aims to reduce repetitive academic inquiries, improve access to reliable academic information, and organize student requests through an interactive conversational interface.
 
