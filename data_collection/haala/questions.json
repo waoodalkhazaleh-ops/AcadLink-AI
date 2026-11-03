@@ -1,0 +1,24 @@
+[
+    
+  {"question_id": "q_001", "question": "كم عدد الساعات المعتمدة لتخصص علم البيانات والذكاء الاصطناعي؟", "answer": "", "source_id": "doc_001"},
+  {"question_id": "q_002", "question": "شو مواد السنة الأولى في التخصص؟", "answer": "", "source_id": "doc_001"},
+  {"question_id": "q_003", "question": "شو مواد السنة الثانية في التخصص؟", "answer": "", "source_id": "doc_001"},
+  {"question_id": "q_004", "question": "شو مواد السنة الثالثة في التخصص؟", "answer": "", "source_id": "doc_001"},
+  {"question_id": "q_005", "question": "شو مواد السنة الرابعة في التخصص؟", "answer": "", "source_id": "doc_001"},
+  {"question_id": "q_006", "question": "كم ساعة متطلبات جامعة وكم ساعة متطلبات كلية وكم ساعة تخصص؟", "answer": "", "source_id": "doc_001"},
+  {"question_id": "q_007", "question": "شو المواد الاختيارية المتاحة في التخصص؟", "answer": "", "source_id": "doc_001"},
+  {"question_id": "q_008", "question": "كم ساعة اختيارية لازم آخذ؟", "answer": "", "source_id": "doc_001"},
+  {"question_id": "q_009", "question": "هل في مشروع تخرج أو تدريب ميداني وكم ساعاته؟", "answer": "", "source_id": "doc_001"},
+  {"question_id": "q_010", "question": "شو المتطلبات السابقة للمواد في الخطة؟", "answer": "", "source_id": "doc_001"},
+  {"question_id": "q_011", "question": "متى يبدأ الفصل الدراسي الأول؟", "answer": "", "source_id": "doc_002"},
+  {"question_id": "q_012", "question": "متى يبدأ التسجيل للفصل القادم؟", "answer": "", "source_id": "doc_002"},
+  {"question_id": "q_013", "question": "متى آخر يوم للحذف والإضافة؟", "answer": "", "source_id": "doc_002"},
+  {"question_id": "q_014", "question": "متى آخر يوم لسحب مادة؟", "answer": "", "source_id": "doc_002"},
+  {"question_id": "q_015", "question": "متى امتحانات منتصف الفصل؟", "answer": "", "source_id": "doc_002"},
+  {"question_id": "q_016", "question": "متى امتحانات نهاية الفصل؟", "answer": "", "source_id": "doc_002"},
+  {"question_id": "q_017", "question": "متى تبدأ وتنتهي العطل الرسمية خلال الفصل؟", "answer": "", "source_id": "doc_002"},
+  {"question_id": "q_018", "question": "متى الفصل الصيفي؟", "answer": "", "source_id": "doc_002"},
+  {"question_id": "q_019", "question": "شو الشعب المطروحة هذا الفصل لمواد التخصص؟", "answer": "", "source_id": "doc_003"},
+  {"question_id": "q_020", "question": "مين دكاترة الشعب المطروحة وشو أوقات محاضراتهم؟", "answer": "", "source_id": "doc_003"}
+]
+    
