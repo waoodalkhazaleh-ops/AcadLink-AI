@@ -8,8 +8,16 @@
 
   {
     "document_id": "doc_002",
-    "document_title": "التقويم الجامعي - جامعة آل البيت",
+    "document_title": "2026/2027التقويم الجامعي - جامعة آل البيت",
     "category": "registration",
     "source_url": "https://www.aabu.edu.jo/ar/pages/academiccalendar.aspx"
+  },
+  {
+      
+    "document_id": "doc_003",
+    "document_title": "2026/2027الجدول الدراسي - جامعة آل البيت",
+    "category": "sections",
+    "source_url": "https://web2.aabu.edu.jo/nara/reg/MatProgram/mat_program_main.jsp"
   }
+  
 ]
