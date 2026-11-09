@@ -1,52 +1,52 @@
 [
   {
-    "document_id": "SYL-NLP-2627",
-    "document_title": "Natural Language Processing Syllabus",
+    "document_id": "SYL-NLP",
+    "document_title": "NLP Syllabus",
     "category": "Syllabus",
     "source_url": "Moodle",
-    "source_authority": "مدرّسة المادة - منصة Moodle، جامعة آل البيت",
+    "source_authority": "جامعة آل البيت",
     "publication_date": null,
     "last_updated": null,
     "collection_date": "2026-11-09",
     "academic_year": "2026/2027",
     "language": "en",
-    "file_name": "NLP-2026-2027 (3).docx",
+    "file_name": "syllabus_nlp_2026_2027.docx",
     "verification_status": "Pending",
-    "notes": "المصدر: صفحة المادة على منصة Moodle، رفعته مدرّسة المادة (يحتاج تسجيل دخول). خاص بالفصل الأول 2026/2027 ولا ينطبق على فصول أخرى."
+    "notes": "من مودل المادة"
   },
   {
-    "document_id": "SYL-DL-2627",
+    "document_id": "SYL-DL",
     "document_title": "Deep Learning Syllabus",
     "category": "Syllabus",
     "source_url": "Moodle",
-    "source_authority": "مدرّسة المادة - منصة Moodle، جامعة آل البيت",
+    "source_authority": "جامعة آل البيت",
     "publication_date": null,
     "last_updated": null,
     "collection_date": "2026-11-09",
     "academic_year": "2026/2027",
     "language": "en",
-    "file_name": "DL (1).docx",
+    "file_name": "syllabus_deep_learning_2026_2027.docx",
     "verification_status": "Pending",
-    "notes": "المصدر: صفحة المادة على منصة Moodle، رفعته مدرّسة المادة (يحتاج تسجيل دخول). خاص بالفصل الأول 2026/2027 ولا ينطبق على فصول أخرى."
+    "notes": "من مودل المادة"
   },
   {
-    "document_id": "SYL-ML-2627",
-    "document_title": "Machine Learning Syllabus (908303)",
+    "document_id": "SYL-ML",
+    "document_title": "Machine Learning Syllabus",
     "category": "Syllabus",
     "source_url": "Moodle",
-    "source_authority": "مدرّسة المادة - منصة Moodle، جامعة آل البيت",
+    "source_authority": "جامعة آل البيت",
     "publication_date": null,
     "last_updated": null,
     "collection_date": "2026-11-09",
     "academic_year": "2026/2027",
     "language": "en",
-    "file_name": "908303 Syllabus-Machine Learning.pdf",
+    "file_name": "syllabus_machine_learning_2026_2027.pdf",
     "verification_status": "Pending",
-    "notes": "المصدر: صفحة المادة على منصة Moodle، رفعته مدرّسة المادة (يحتاج تسجيل دخول). خاص بالفصل الأول 2026/2027 ولا ينطبق على فصول أخرى."
+    "notes": "من مودل المادة"
   },
   {
-    "document_id": "SP-CYBER-2627",
-    "document_title": "الخطة الدراسية - الأمن السيبراني",
+    "document_id": "SP-CYBER",
+    "document_title": "خطة الأمن السيبراني",
     "category": "Study Plan",
     "source_url": "https://aabu.edu.jo",
     "source_authority": "جامعة آل البيت",
@@ -55,13 +55,13 @@
     "collection_date": "2026-11-07",
     "academic_year": "2026/2027",
     "language": "ar",
-    "file_name": "الامن السيبراني.pdf",
+    "file_name": "study_plan_cyber_security_2026_2027.pdf",
     "verification_status": "Pending",
-    "notes": "خطة دراسية أصلية. المصدر: الموقع الرسمي لجامعة آل البيت (الرابط المباشر للملف غير مسجل)."
+    "notes": "من موقع الجامعة"
   },
   {
-    "document_id": "SP-BIT-2627",
-    "document_title": "الخطة الدراسية - تكنولوجيا معلومات الأعمال",
+    "document_id": "SP-BIT",
+    "document_title": "خطة تكنولوجيا معلومات الأعمال",
     "category": "Study Plan",
     "source_url": "https://aabu.edu.jo",
     "source_authority": "جامعة آل البيت",
@@ -70,13 +70,13 @@
     "collection_date": "2026-11-07",
     "academic_year": "2026/2027",
     "language": "ar",
-    "file_name": "تكنولوجيا معلومات الأعمال.pdf",
+    "file_name": "study_plan_business_it_2026_2027.pdf",
     "verification_status": "Pending",
-    "notes": "خطة دراسية أصلية. المصدر: الموقع الرسمي لجامعة آل البيت (الرابط المباشر للملف غير مسجل)."
+    "notes": "من موقع الجامعة"
   },
   {
-    "document_id": "SP-DSAI-2627",
-    "document_title": "الخطة الدراسية - علم البيانات والذكاء الاصطناعي",
+    "document_id": "SP-DSAI",
+    "document_title": "خطة علم البيانات والذكاء الاصطناعي",
     "category": "Study Plan",
     "source_url": "https://aabu.edu.jo",
     "source_authority": "جامعة آل البيت",
@@ -85,13 +85,13 @@
     "collection_date": "2026-11-07",
     "academic_year": "2026/2027",
     "language": "ar",
-    "file_name": "علم البيانات والذكاء الاصطناعي.pdf",
+    "file_name": "study_plan_data_science_ai_2026_2027.pdf",
     "verification_status": "Pending",
-    "notes": "خطة دراسية أصلية. المصدر: الموقع الرسمي لجامعة آل البيت (الرابط المباشر للملف غير مسجل)."
+    "notes": "من موقع الجامعة"
   },
   {
-    "document_id": "SP-CS-2627",
-    "document_title": "الخطة الدراسية - علم الحاسوب",
+    "document_id": "SP-CS",
+    "document_title": "خطة علم الحاسوب",
     "category": "Study Plan",
     "source_url": "https://aabu.edu.jo",
     "source_authority": "جامعة آل البيت",
@@ -100,13 +100,13 @@
     "collection_date": "2026-11-07",
     "academic_year": "2026/2027",
     "language": "ar",
-    "file_name": "علم الحاسوب.pdf",
+    "file_name": "study_plan_computer_science_2026_2027.pdf",
     "verification_status": "Pending",
-    "notes": "خطة دراسية أصلية. المصدر: الموقع الرسمي لجامعة آل البيت (الرابط المباشر للملف غير مسجل)."
+    "notes": "من موقع الجامعة"
   },
   {
-    "document_id": "SP-CIS-2627",
-"document_title": "الخطة الدراسية - نظم المعلومات الحاسوبية",
+    "document_id": "SP-CIS",
+    "document_title": "خطة نظم المعلومات الحاسوبية",
     "category": "Study Plan",
     "source_url": "https://aabu.edu.jo",
     "source_authority": "جامعة آل البيت",
@@ -115,23 +115,23 @@
     "collection_date": "2026-11-07",
     "academic_year": "2026/2027",
     "language": "ar",
-    "file_name": "نظم المعلومات الحاسوبية.pdf",
+    "file_name": "study_plan_computer_information_systems_2026_2027.pdf",
     "verification_status": "Pending",
-    "notes": "خطة دراسية أصلية. المصدر: الموقع الرسمي لجامعة آل البيت (الرابط المباشر للملف غير مسجل)."
+    "notes": "من موقع الجامعة"
   },
   {
-    "document_id": "SP-HIS-2627",
-    "document_title": "الخطة الدراسية - نظم المعلومات الصحية",
+    "document_id": "SP-HIS",
+    "document_title": "خطة نظم المعلومات الصحية",
     "category": "Study Plan",
     "source_url": "https://aabu.edu.jo",
     "source_authority": "جامعة آل البيت",
     "publication_date": null,
     "last_updated": null,
     "collection_date": "2026-11-07",
-    "academic_year": "2026/2027",
+"academic_year": "2026/2027",
     "language": "ar",
-    "file_name": "نظم المعلومات الصحية.pdf",
+    "file_name": "study_plan_health_information_systems_2026_2027.pdf",
     "verification_status": "Pending",
-    "notes": "خطة دراسية أصلية. المصدر: الموقع الرسمي لجامعة آل البيت (الرابط المباشر للملف غير مسجل)."
+    "notes": "من موقع الجامعة"
   }
 ]
