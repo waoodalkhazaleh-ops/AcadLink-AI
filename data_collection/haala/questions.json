@@ -1,5 +1,5 @@
 [
-  {"gitquestion_id": "q_001", "question": "كم عدد الساعات المعتمدة لتخصص علم البيانات والذكاء الاصطناعي؟", "answer": "", "source_id": "doc_001"},
+  {"qitquestion_id": "q_001", "question": "كم عدد الساعات المعتمدة لتخصص علم البيانات والذكاء الاصطناعي؟", "answer": "", "source_id": "doc_001"},
   {"question_id": "q_002", "question": "شو مواد السنة الأولى في التخصص؟", "answer": "", "source_id": "doc_001"},
   {"question_id": "q_003", "question": "شو مواد السنة الثانية في التخصص؟", "answer": "", "source_id": "doc_001"},
   {"question_id": "q_004", "question": "شو مواد السنة الثالثة في التخصص؟", "answer": "", "source_id": "doc_001"},
