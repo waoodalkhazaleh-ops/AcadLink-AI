@@ -1,45 +1,260 @@
 [
-  {"gitquestion_id": "q_001", "question": "كم عدد الساعات المعتمدة لتخصص علم البيانات والذكاء الاصطناعي؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_002", "question": "شو مواد السنة الأولى في التخصص؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_003", "question": "شو مواد السنة الثانية في التخصص؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_004", "question": "شو مواد السنة الثالثة في التخصص؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_005", "question": "شو مواد السنة الرابعة في التخصص؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_006", "question": "كم ساعة متطلبات جامعة وكم ساعة متطلبات كلية وكم ساعة تخصص؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_007", "question": "شو المواد الاختيارية المتاحة في التخصص؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_008", "question": "كم ساعة اختيارية لازم آخذ؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_009", "question": "هل في مشروع تخرج أو تدريب ميداني وكم ساعاته؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_010", "question": "شو المتطلبات السابقة للمواد في الخطة؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_011", "question": "متى يبدأ الفصل الدراسي الأول؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_012", "question": "متى يبدأ التسجيل للفصل القادم؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_013", "question": "متى آخر يوم للحذف والإضافة؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_014", "question": "متى آخر يوم لسحب مادة؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_015", "question": "متى امتحانات منتصف الفصل؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_016", "question": "متى امتحانات نهاية الفصل؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_017", "question": "متى تبدأ وتنتهي العطل الرسمية خلال الفصل؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_018", "question": "متى الفصل الصيفي؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_019", "question": "شو الشعب المطروحة هذا الفصل لمواد التخصص؟", "answer": "", "source_id": "doc_003"},
-  {"question_id": "q_020", "question": "مين دكاترة الشعب المطروحة وشو أوقات محاضراتهم؟", "answer": "", "source_id": "doc_003"},
-  {"question_id": "q_021", "question": "كم ساعة معتمدة لمادة [اسم المادة]؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_022", "question": "شو رمز مادة [اسم المادة]؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_023", "question": "شو المتطلب السابق لمادة [اسم المادة]؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_024", "question": "هل مادة [اسم المادة] إجبارية ولا اختيارية؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_025", "question": "شو مواد الفصل الأول من السنة الأولى؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_026", "question": "شو مواد الفصل الثاني من السنة الأولى؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_027", "question": "كم إجمالي الساعات المطلوبة للتخرج؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_028", "question": "شو اسم مادة [رمز المادة] بالعربي والإنجليزي؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_029", "question": "هل في مواد لازم آخذها مع بعض بنفس الفصل؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_030", "question": "شو المواد الجامعية الإجبارية لكل الطلاب (متطلبات الجامعة)؟", "answer": "", "source_id": "doc_001"},
-  {"question_id": "q_031", "question": "متى بتنزل نتائج الفصل؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_032", "question": "متى آخر موعد لتأجيل الفصل؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_033", "question": "متى بداية ونهاية التسجيل المتأخر؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_034", "question": "متى عطلة منتصف العام الدراسي؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_035", "question": "كم مدة الفصل الدراسي الواحد (بالأسابيع)؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_036", "question": "متى تبدأ محاضرات الفصل الثاني؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_037", "question": "هل في تسجيل مبكر (Early Registration)؟ ومتى؟", "answer": "", "source_id": "doc_002"},
-  {"question_id": "q_038", "question": "شو الشعب المطروحة لمادة [اسم المادة] هالفصل؟", "answer": "", "source_id": "doc_003"},
-  {"question_id": "q_039", "question": "متى محاضرات مادة [اسم المادة] (الأيام والأوقات)؟", "answer": "", "source_id": "doc_003"},
-  {"question_id": "q_040", "question": "أي قاعة محاضرة مادة [اسم المادة]؟", "answer": "", "source_id": "doc_003"},
-  {"question_id": "q_041", "question": "هل في شعبة مسائية لمادة [اسم المادة]؟", "answer": "", "source_id": "doc_003"},
-  {"question_id": "q_042", "question": "شو المواد اللي بتنعطى يوم الأحد؟", "answer": "", "source_id": "doc_003"},
-  {"question_id": "q_043", "question": "هل في تعارض بين شعبة مادة [أ] وشعبة مادة [ب]؟", "answer": "", "source_id": "doc_003"}
+  {
+    "question_id": "q_001",
+    "question": "كم عدد الساعات المعتمدة لتخصص علم البيانات والذكاء الاصطناعي؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_002",
+    "question": "شو مواد السنة الأولى في التخصص؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_003",
+    "question": "شو مواد السنة الثانية في التخصص؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_004",
+    "question": "شو مواد السنة الثالثة في التخصص؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_005",
+    "question": "شو مواد السنة الرابعة في التخصص؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_006",
+    "question": "كم ساعة متطلبات جامعة وكم ساعة متطلبات كلية وكم ساعة تخصص؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_007",
+    "question": "شو المواد الاختيارية المتاحة في التخصص؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_008",
+    "question": "كم ساعة اختيارية لازم آخذ؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_009",
+    "question": "هل في مشروع تخرج أو تدريب ميداني وكم ساعاته؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_010",
+    "question": "شو المتطلبات السابقة للمواد في الخطة؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_011",
+    "question": "متى يبدأ الفصل الدراسي الأول؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_012",
+    "question": "متى يبدأ التسجيل للفصل القادم؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_013",
+    "question": "متى آخر يوم للحذف والإضافة؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_014",
+    "question": "متى آخر يوم لسحب مادة؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_015",
+    "question": "متى امتحانات منتصف الفصل؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_016",
+    "question": "متى امتحانات نهاية الفصل؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_017",
+    "question": "متى تبدأ وتنتهي العطل الرسمية خلال الفصل؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_018",
+    "question": "متى الفصل الصيفي؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_019",
+    "question": "شو الشعب المطروحة هذا الفصل لمواد التخصص؟",
+    "answer": "",
+    "source_id": "doc_003"
+  },
+  {
+    "question_id": "q_020",
+    "question": "مين دكاترة الشعب المطروحة وشو أوقات محاضراتهم؟",
+    "answer": "",
+    "source_id": "doc_003"
+  },
+  {
+    "question_id": "q_021",
+    "question": "كم ساعة معتمدة لمادة [اسم المادة]؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_022",
+    "question": "شو رمز مادة [اسم المادة]؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_023",
+    "question": "شو المتطلب السابق لمادة [اسم المادة]؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_024",
+    "question": "هل مادة [اسم المادة] إجبارية ولا اختيارية؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_025",
+    "question": "شو مواد الفصل الأول من السنة الأولى؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_026",
+    "question": "شو مواد الفصل الثاني من السنة الأولى؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_027",
+    "question": "كم إجمالي الساعات المطلوبة للتخرج؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_028",
+    "question": "شو اسم مادة [رمز المادة] بالعربي والإنجليزي؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_029",
+    "question": "هل في مواد لازم آخذها مع بعض بنفس الفصل؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_030",
+    "question": "شو المواد الجامعية الإجبارية لكل الطلاب (متطلبات الجامعة)؟",
+    "answer": "",
+    "source_id": "doc_001"
+  },
+  {
+    "question_id": "q_031",
+    "question": "متى بتنزل نتائج الفصل؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_032",
+    "question": "متى آخر موعد لتأجيل الفصل؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_033",
+    "question": "متى بداية ونهاية التسجيل المتأخر؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_034",
+    "question": "متى عطلة منتصف العام الدراسي؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_035",
+    "question": "كم مدة الفصل الدراسي الواحد (بالأسابيع)؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_036",
+    "question": "متى تبدأ محاضرات الفصل الثاني؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_037",
+    "question": "هل في تسجيل مبكر (Early Registration)؟ ومتى؟",
+    "answer": "",
+    "source_id": "doc_002"
+  },
+  {
+    "question_id": "q_038",
+    "question": "شو الشعب المطروحة لمادة [اسم المادة] هالفصل؟",
+    "answer": "",
+    "source_id": "doc_003"
+  },
+  {
+    "question_id": "q_039",
+    "question": "متى محاضرات مادة [اسم المادة] (الأيام والأوقات)؟",
+    "answer": "",
+    "source_id": "doc_003"
+  },
+  {
+    "question_id": "q_040",
+    "question": "أي قاعة محاضرة مادة [اسم المادة]؟",
+    "answer": "",
+    "source_id": "doc_003"
+  },
+  {
+    "question_id": "q_041",
+    "question": "هل في شعبة مسائية لمادة [اسم المادة]؟",
+    "answer": "",
+    "source_id": "doc_003"
+  },
+  {
+    "question_id": "q_042",
+    "question": "شو المواد اللي بتنعطى يوم الأحد؟",
+    "answer": "",
+    "source_id": "doc_003"
+  },
+  {
+    "question_id": "q_043",
+    "question": "هل في تعارض بين شعبة مادة [أ] وشعبة مادة [ب]؟",
+    "answer": "",
+    "source_id": "doc_003"
+  }
 ]
