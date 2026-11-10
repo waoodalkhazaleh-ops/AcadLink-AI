@@ -148,5 +148,20 @@
     "file_name": "training_final_evaluation_2026_2027.docx",
     "verification_status": "Pending",
     "notes": "تعارض: يذكر 8 ملفات PDF ثم (الملفات الستة). مدة تمديد غير المكتمل تختلف عن نموذج TR-SUP-2627. خانة آخر موعد فارغة. المصدر: صفحة نماذج الطلبة في قسم نظم المعلومات الحاسوبية (CIS) على موقع الجامعة."
+  },
+  {
+    "document_id": "TR-GFORM-2627",
+    "document_title": "متطلبات وشروط التدريب الميداني لتخصص علم البيانات والذكاء الاصطناعي (نموذج Google Form)",
+    "category": "Field Training",
+    "source_url": null,
+    "source_authority": null,
+    "publication_date": null,
+    "last_updated": null,
+    "collection_date": "2026-11-10",
+    "academic_year": "2026/2027",
+    "language": "ar",
+    "file_name": "training_dsai_requirements_google_form_2026_2027.md",
+    "verification_status": "Pending",
+    "notes": "نقل حرفي للأقسام 2 و3 و4 و5 من نموذج Google Form الخاص بالتدريب الميداني؛ الصور الأصلية محفوظة في Mariam/evidence (تاريخ الالتقاط 2026-09-23). رابط النموذج والجهة المسؤولة عنه غير مسجلين بعد. القسم الخامس خاص بتخصص علم البيانات والذكاء الاصطناعي."
   }
 ]
