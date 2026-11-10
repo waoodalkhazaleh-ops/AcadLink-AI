@@ -1,0 +1,242 @@
+{
+ "8a53ada3c78c63728bec01ad2d46482627d8f6711526c86249949c8b8c3ef817": {
+  "pages": 28,
+  "chars_per_page": 2904,
+  "arabic_chars": 3610,
+  "presentation_form_chars": 0,
+  "arabic_words": 686,
+  "common_word_ratio": 0.099,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 85
+ },
+ "771eda0c7f24a0748790d493e019cee257a78fb85be9632f9f55c491bd750b5f": {
+  "pages": 4,
+  "chars_per_page": 3958,
+  "arabic_chars": 6003,
+  "presentation_form_chars": 0,
+  "arabic_words": 1164,
+  "common_word_ratio": 0.186,
+  "latin_ratio": 0.001,
+  "ligature_artifacts": 106
+ },
+ "a1d0696260433842ec9ce588205efdd6dfa6081cd4fa10e85e39f5297fb8a562": {
+  "pages": 3,
+  "chars_per_page": 2344,
+  "arabic_chars": 3322,
+  "presentation_form_chars": 0,
+  "arabic_words": 681,
+  "common_word_ratio": 0.051,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 33
+ },
+ "28e76172205415c0e33d32f2379d1fc9565d29de0493d0f2e6c6a3194e8cf2f4": {
+  "pages": 6,
+  "chars_per_page": 3259,
+  "arabic_chars": 5038,
+  "presentation_form_chars": 0,
+  "arabic_words": 899,
+  "common_word_ratio": 0.171,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 18
+ },
+ "5f7b2e6e2401bd8f2acd54c125ae6189c96c431fedf3e7906d318b0474eefe8c": {
+  "pages": 5,
+  "chars_per_page": 2938,
+  "arabic_chars": 4224,
+  "presentation_form_chars": 0,
+  "arabic_words": 774,
+  "common_word_ratio": 0.099,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 99
+ },
+ "d8fa0b86156d2f45d6a5077aff4a911aac46a1e954a44ffc5197c656c40536c0": {
+  "pages": 9,
+  "chars_per_page": 2463,
+  "arabic_chars": 3152,
+  "presentation_form_chars": 0,
+  "arabic_words": 601,
+  "common_word_ratio": 0.11,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 26
+ },
+ "a081e3b4d7ee5d22bcbf3d283752d2007c1eb201a55c5c99508d8d170a8f133b": {
+  "pages": 7,
+  "chars_per_page": 2522,
+  "arabic_chars": 3277,
+  "presentation_form_chars": 0,
+  "arabic_words": 697,
+  "common_word_ratio": 0.098,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 31
+ },
+ "16e48df515933c7aeff78cab9a5d1bdd87bfcc6317a1ad035a21f4e44b0a998b": {
+  "pages": 2,
+  "chars_per_page": 1950,
+  "arabic_chars": 1483,
+  "presentation_form_chars": 0,
+  "arabic_words": 264,
+  "common_word_ratio": 0.182,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 2
+ },
+ "d4c6bc06f04fcd557513dc27430b477206735f0b8b67cd23b004467974d26b65": {
+  "pages": 7,
+  "chars_per_page": 2744,
+  "arabic_chars": 2886,
+  "presentation_form_chars": 0,
+  "arabic_words": 679,
+  "common_word_ratio": 0.093,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 20
+ },
+ "600e5a4b15a6fd69d0a157c5c2064d9b3b7b346701dfdf20668246cf3e00e1ba": {
+  "pages": 5,
+  "chars_per_page": 2021,
+  "arabic_chars": 2775,
+  "presentation_form_chars": 0,
+  "arabic_words": 552,
+  "common_word_ratio": 0.196,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 15
+ },
+ "e471ae191bb41286a70cdd2f2ae0ae1983bb3abab32d8efb7d7f5fccd1672c9a": {
+  "pages": 2,
+  "chars_per_page": 2322,
+  "arabic_chars": 2266,
+  "presentation_form_chars": 0,
+  "arabic_words": 455,
+  "common_word_ratio": 0.108,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 7
+ },
+ "f41441358cde7874e2925e826a82faf5016587fadbdccc1cc638d1056aa797a4": {
+  "pages": 3,
+  "chars_per_page": 2568,
+  "arabic_chars": 3337,
+  "presentation_form_chars": 0,
+  "arabic_words": 700,
+  "common_word_ratio": 0.06,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 24
+ },
+ "152e864137c087846453453a1e7c737bbd6b8f2fe04cca71d380d3fb5afb66f2": {
+  "pages": 11,
+  "chars_per_page": 2239,
+  "arabic_chars": 3347,
+  "presentation_form_chars": 0,
+  "arabic_words": 620,
+  "common_word_ratio": 0.055,
+  "latin_ratio": 0.01,
+  "ligature_artifacts": 42
+ },
+ "49186acf82dd6321e830821760fdbea7e67fdd1ebd3647ce3782f9d89adf1f69": {
+  "pages": 1,
+  "chars_per_page": 674,
+  "arabic_chars": 152,
+  "presentation_form_chars": 24,
+  "arabic_words": 30,
+  "common_word_ratio": 0.033,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 0
+ },
+ "0457aa69981c41100d2ab0a180709dd75c74b73f8ebc90e1ac22077b03c77d7d": {
+  "pages": 5,
+  "chars_per_page": 0,
+  "arabic_chars": 0,
+  "presentation_form_chars": 0,
+  "arabic_words": 0,
+  "common_word_ratio": 0.0,
+  "latin_ratio": 0.0,
+  "ligature_artifacts": 0
+ },
+ "3a7c706b531c5c73eda839a52218f5998ae47773eac94498c5e136cdc309b1e2": {
+  "pages": 2,
+  "chars_per_page": 7152,
+  "arabic_chars": 2868,
+  "presentation_form_chars": 0,
+  "arabic_words": 508,
+  "common_word_ratio": 0.081,
+  "latin_ratio": 0.058,
+  "ligature_artifacts": 35
+ },
+ "4e5cd9d9411e352d9b30f632967ccca8f4e82b88df2d897458aef84843212ea8": {
+  "pages": 2,
+  "chars_per_page": 4372,
+  "arabic_chars": 1165,
+  "presentation_form_chars": 0,
+  "arabic_words": 253,
+  "common_word_ratio": 0.032,
+  "latin_ratio": 0.193,
+  "ligature_artifacts": 13
+ },
+ "776dd76cf02aafaa5c3b05f72b127e7335a809fa14c3814b7b41902c6e422692": {
+  "pages": 2,
+  "chars_per_page": 7638,
+  "arabic_chars": 3086,
+  "presentation_form_chars": 0,
+  "arabic_words": 536,
+  "common_word_ratio": 0.088,
+  "latin_ratio": 0.057,
+  "ligature_artifacts": 39
+ },
+ "e86c19bac514f9a9841b35809de8220a1c164dcd57d1a317b8fe23a494356a06": {
+  "pages": 2,
+  "chars_per_page": 7287,
+  "arabic_chars": 2910,
+  "presentation_form_chars": 0,
+  "arabic_words": 507,
+  "common_word_ratio": 0.087,
+  "latin_ratio": 0.059,
+  "ligature_artifacts": 31
+ },
+ "3426a9ef1094fd7109fafe014401ea97302475c5c4c32bd3dfd94849d851086c": {
+  "pages": 2,
+  "chars_per_page": 7132,
+  "arabic_chars": 2783,
+  "presentation_form_chars": 0,
+  "arabic_words": 489,
+  "common_word_ratio": 0.088,
+  "latin_ratio": 0.059,
+  "ligature_artifacts": 33
+ },
+ "efb54414e26db33acf63879c1418bfa456dd59eaaabe3448327832bf6e04a81b": {
+  "pages": 2,
+  "chars_per_page": 7069,
+  "arabic_chars": 2836,
+  "presentation_form_chars": 0,
+  "arabic_words": 501,
+  "common_word_ratio": 0.092,
+  "latin_ratio": 0.058,
+  "ligature_artifacts": 37
+ },
+ "09f02ec1535ba6ef38286a981405cda95b1620a10824361bb9c29a7ae9d51821": {
+  "pages": 2,
+  "chars_per_page": 7056,
+  "arabic_chars": 2824,
+  "presentation_form_chars": 0,
+  "arabic_words": 493,
+  "common_word_ratio": 0.091,
+  "latin_ratio": 0.058,
+  "ligature_artifacts": 35
+ },
+ "704832992ae4e89e75e7243ddb7e7fc9081f15504051fdc461781c4386dfad57": {
+  "pages": 2,
+  "chars_per_page": 7484,
+  "arabic_chars": 3132,
+  "presentation_form_chars": 0,
+  "arabic_words": 550,
+  "common_word_ratio": 0.095,
+  "latin_ratio": 0.053,
+  "ligature_artifacts": 31
+ },
+ "893a1c058bd07bf9820a58c6cd6117dd17d4dd8c7cc86aece4fe0b154751deaf": {
+  "pages": 7,
+  "chars_per_page": 4536,
+  "arabic_chars": 940,
+  "presentation_form_chars": 0,
+  "arabic_words": 138,
+  "common_word_ratio": 0.022,
+  "latin_ratio": 0.767,
+  "ligature_artifacts": 5
+ }
+}
