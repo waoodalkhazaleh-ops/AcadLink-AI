@@ -1,0 +1,143 @@
+| جامعة آل البيت Al al- Bayt University مركز الجودة و التطوير Quality and Development Center |  |  |
+|---|---|---|
+| Course Description/ Prince Al Hussein bin Abdullah II Faculty of Information Technology |  |  |
+
+Department of Computer science
+(Bachelor)
+معلومات مدرس المساق (Instructor)
+
+| اســـــــــــــم ( مدرس / منسق ) المسـاق : | Dr. Suhaila Abuowaida | Instructor's / Coordinator's Name: |
+|---|---|---|
+| الساعـــات المكتبيـــــــــــــــــــــــــــــة : | Sun. Tue. (10:00– 11:30 ) Mon. Wed. (10:00– 11:30 ) | Office Hours: |
+| رقم المكتب والرقـــــم الفرعــــــــــــــي : | 3385 | Office and Phone: |
+| البريـــــــــــــد الالكترونــــــــــــــــــــي : | suhila@aabu..edu.jo | Email: |
+| مساعد البحث والتدريس/المشرف/الفني (إن وجد): | ------- | Research and Teaching Assistant / Supervisor / Technical (if any): |
+
+وصف المساق ((Course Description
+
+Deep learning is a sub-field of machine learning that focuses on learning complex, hierarchical feature representations from raw data. The dominant method for achieving this, artificial neural networks, has revolutionized the processing of data (e.g. images, videos, text, and audio) as well as decision-making tasks (e.g. game-playing). Its success has enabled a tremendous amount of practical commercial applications and has had significant impact on society.
+بيانات المساق (Course Information)
+
+| رقم المساق: Course No. 908401 | اسم المساق:Course Title Deep Learning | مستوى المساق:Course Level  Bachelor, Fourth Year |
+|---|---|---|
+| طبيعة المساق: نظري/عملي Course Type: Theoretical / Practical | المتطلب السابق / المتزامن : Prerequisite / co-requisite: 908302 | Class Time:  Mon-Wed:08:30 – 10:00 |
+| العام الجامعي:2025/ 2024 Academic Year 2024 / 2025 | الفصل الدراسي: Semester First | عدد الساعات الدراسية:Study hours: 3 |
+| مستوى التسكين في الإطار الوطني الأردني للمؤهلات  (Jordan National Qualifications Framework) | المستوى السابع Seventh Level |  |
+| تاريخ الإعداد: 1/10/2024 | تاريخ التعديل: 1/10/2024 |  |
+| نوع التعلمType of Teaching:  )وجاهي )   ⊡ Face to face          ⊡تعلم مدمجBlended (⊡2:1    ⊡1:1    ⊡1:2) ⊡ عن بعد Online |  |  |
+
+الكتاب المقرر (Text Book)
+
+| المرجع الرئيس | Python Deep Learning: Understand how deep neural networks work and apply them to real-world tasks | Main Reference |
+|---|---|---|
+| المؤلف | Ivan Vasilev | Author |
+| الناشر | Packt Publishing | Publisher |
+| السنة | 2023 | Year |
+| الطبعة | Third Edition | Edition |
+| الموقع الالكتروني للمرجع | https://www.packtpub.com/en-us/product/python-deep-learning-9781837638505 | Textbook Website |
+
+المراجع (وتشمل الكتب والبحوث المنشورة في الدوريات او المواقع الالكترونية المحكمة)
+References (books, research published in periodicals or websites)
+
+| 1- | https://azure.microsoft.com/en-us/products/category/analytics |
+|---|---|
+
+مخرجات المساق Course Learning Outcomes (CLO’s) )  )
+
+|  | مخرجات المســـــــــــــــاق CLO’s | Descriptors الواصفات | PLO’s مخرجات البرنامج | الوزن Weight |
+|---|---|---|---|---|
+| 1 | Recall and explain the fundamental concepts of deep learning, including artificial neural networks, gradient descent, and loss functions. | K1 | PLO-4 PLO-5 | 3 |
+| 2 | Repeat the mathematical notation and equations used to describe deep learning algorithms. | K2 | PLO-4 PLO-5 | 3 |
+| 3 | Recognize the trends and challenges  of   deep learning model training and deployment. | K2 | PLO-4 PLO-5 | 3 |
+| 4 | Employ data preprocessing and regularization techniques to improve model accuracy and generalization. | S1 | PLO-1 | 3 |
+| 5 | Apply deep learning frameworks (TensorFlow, PyTorch, etc.) to build and train models for specific tasks. | S2, C2 | PLO-2 PLO-6 | 1 |
+| 6 | Develop a plan for evaluating and deploying a deep learning model in a real-world scenario. | S2, C2 | PLO-2 PLO-6 | 1 |
+
+محتوى المساق (Curriculum Design Outline Syllabus)
+
+| Chapter | Topic | Week # |
+|---|---|---|
+|  | Syllabus/Introductions | 1 |
+| Chapters 1,2 | Numpy and pandas | 1-2 |
+| Chapters 2,3 | Neural Network | 3-6 |
+| Chapters 4 | Sklearn, Keras and Tenserflow | 7-8 |
+|  | Midterm | 9 |
+| Chapters 5 | Convolutional Neural Network | 10-12 |
+| Chapters 5,6 | CNN Applications | 13 |
+| Chapters 7 | Transfer Learning + Advanced NLP | 12– 13 |
+|  | Project discussion | 14-15 |
+|  | Final Exam | 16 |
+
+استراتيجيات التعليم والتعلم وطرق التقويم
+(Teaching and learning Strategies and Evaluation Methods)
+
+| ت No. | مخرجات التعلم Learning Outcomes | استراتيجيات التدريس Teaching Strategies | أنشطة التعلم Learning Activities | نوع التقويم/القياس Evaluation /Measurement |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|
+| ت No. | مخرجات التعلم Learning Outcomes | استراتيجيات التدريس Teaching Strategies | أنشطة التعلم Learning Activities | عروض صفية Presentations | مناقشة Discussion | واجبات Home work | اختبارات قصيرة Quizzes | امتحان Exam |
+| 1 | Understand the basic concepts of deep learning | استراتيجية العصف الذهني  استراتيجية التعليم التفاعلي (الجماعي) Effective Learning , Brainstorming | محاضرات  المشاركة والتفاعل Lectures , participation, Interaction | - |  | - |  |  |
+| 2 | Analyze the results of deep learning experiments to identify trends and draw conclusions | استراتيجية العصف الذهني  استراتيجية التعليم التفاعلي (الجماعي) Effective Learning , Brainstorming | محاضرات  المشاركة والتفاعل Lectures , participation, Interaction | - |  | - |  |  |
+| 3 | Recognize common errors and challenges encountered during deep learning model training and deployment. | استراتيجية العصف الذهني  استراتيجية التعليم التفاعلي (الجماعي) Effective Learning , Brainstorming | محاضرات  المشاركة والتفاعل Lectures , participation, Interaction | - |  |  | - |  |
+| 4 | Collaborate effectively with teammates in a project-based setting to design, implement, and evaluate a deep learning model. | استراتيجية العصف الذهني  استراتيجية التعليم التفاعلي (الجماعي) Effective Learning , Brainstorming | محاضرات  المشاركة والتفاعل Lectures , participation, Interaction | - |  | - | - |  |
+
+تقييم الطلبة (Assessment)
+
+| الأساليب المستخدمة Methods Used | توقيت التقييم Assessment Time | توزيع الدرجات لكل أسلوب Distribution of grades |
+|---|---|---|
+| أعمال الفصل               Semester Work | During Semester | 30 |
+| امتحان منتصف الفصل           Mid Exam | Midterm Examination Period (Academic Calendar) | 30 |
+| الامتحان النهائي                  Final Exam | Final Examination Period (Academic Calendar) | 40 |
+
+علاقة التقييم بنتائج التعلم   Assessment Relationship to learning Outcomes
+
+| No. | التقييم Assessment | الدرجات | CLO_1 | CLO_2 | CLO_3 | CLO_4 | 6CLO_ | 7CLO_ |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Quiz (1) امتحان قصير (1) | 5 | 5 |  |  |  |  |  |
+| 2 | Quiz (2)امتحان قصير (2) | 5 |  | 5 |  |  |  |  |
+| 3 | مشروع    Project | 20 |  |  |  |  |  |  |
+| 4 | مشروع    Project | 20 |  |  |  |  | 5 | 5 |
+| 5 | Midterm Exam امتحان منتصف الفصل | 30 | 6 | 6 | 6 |  |  |  |
+| 6 | Final Exam الامتحان النهائي | 40 | 6 | 6 | 6 | 6 |  |  |
+|  | المجمــــــــــــــوع | 100 | 17 | 17 | 17 | 6 | 5 | 5 |
+
+مخرجات تعلم البرنامج Program Learning Outcomes (PLO’s)
+(To be added by the School)
+
+| 1PLO | S1 | Analyze complex computing problems and apply principles of computing and other relevant disciplines to identify solutions. |
+|---|---|---|
+| 2PLO | S2 | Design, implement, and evaluate a computing-based solution to meet a given set of computing requirements in the context of the program discipline. |
+| 3PLO | C1 | Communicate effectively in a variety of professional contexts. |
+| 4PLO | K1 | Recognize professional responsibilities and make informed judgments in computing practice based on legal and ethical principles. |
+| 5PLO | K2 | Function effectively as a member or leader of a team engaged in activities appropriate to the program discipline. |
+| 6PLO | C2 | Apply Artificial Intelligence theory and data science fundamentals to produce computing-based solutions. |
+
+سياسات المساق Course Policies
+Should be explained to students at the first meeting:
+يجب أن يوضح التالي للطلاب في اللقاء الأول معهم:
+12.1 Class Attendance:
+Students must attend all classes of this course.
+Any student with absence of 12.5% of the classes of any course, will be illegible to sit for the final exam and will be given the university zero (35%) in this course, and the teacher writes the word (deprived, and if a student submits an official sick report authenticated by university clinic or an accepted excuse by the Dean of his/her faculty, the student will be considered as withdrawn from the course.
+Students are not allowed to come late to classes. Any student coming late will not be allowed to attend the class and he/she will be marked absent.
+12.1 المواظبة
+أ. يجب على الطلاب حضور جميع محاضرات المساق.
+ب. أي طالب يتغيب عن 12.5٪ من محاضرات المساق يًحرم من التقدم للامتحان النهائي وسيُمنح صفرًا جامعياً (35٪) في هذا المساق، ويدون مدرس المادة كلمة (محروم)، أما إذا قدم الطالب تقريرًا مرضيًا رسميًا مصدقًا من عيادة جامعية أو عذرًا مقبولاً من قبل عميد كليته، فسيتم اعتبار الطالب منسحبًا من المساق.
+د. لا يُسمح للطلاب بالحضور متأخرًا إلى المحاضرات الدراسية، ولن يُسمح لأي طالب قد قدم متأخرًا بحضور المحاضرة وسيتم تمييزه بالغياب.
+Exams: Failure in attending the final exam will result in zero mark unless the student presents an official acceptable excuse to the Dean of his/her faculty who approves an incomplete exam, normally scheduled to be conducted during the first two weeks of the successive semester.
+12.2  الامتحانات: يؤدي عدم حضور الامتحان النهائي إلى علامة الصفر ما لم يقدم الطالب عذرًا رسميًا مقبولاً لعميد كليته / لها الذي يوافق على امتحان غير مكتمل،ومن المقرر إجراؤه عادةً خلال أول اسبوعين من الفصل الدراسي التالي.
+12.3 Assignments & Projects: Assignments and projects should be submitted to the instructor on the due date. Zero marks will be given for late submissions unless the student has an acceptable excuse approved by the instructor of the course.
+12.3 الواجبات والمشاريع: يجب تقديم الواجبات والمشاريع إلى المدرس في تاريخ الاستحقاق. سيتم منح علامة الصفر للتقديم المتأخر ما لم يكن لدى الطالب عذر مقبول معتمد من مدرس المساق.
+12.4 Exam Attendance/Punctuality:
+A student who is late more than 10 minutes will not be permitted to sit the exam (first, second or midterm exams).
+A student who is late more than 30 minutes will not be permitted to sit for the final exam, and no student will be permitted to leave the exam center before the elapse of 30 minutes.
+12.4حضور الامتحان / الالتزام بالمواعيد
+لن يسمح للطالب الذي تأخر أكثر من 10 دقائق عن الامتحان للدخول لتأدية ( منتصف الامتحان).
+لن يُسمح للطالب الذي تأخر أكثر من نصف وقت الامتحان النهائي للدخول وتأدية الامتحان، ولن يُسمح لأي طالب بمغادرة قاعة الامتحان قبل مرور نصف وقت الامتحان المحدد.
+12.5 Cheating: Cheating is an attempt to gain marks dishonestly, If the student is caught cheating while taking the exam in one of the courses, or it is proven as a result of the investigation that he attempted to cheat, participated in or attempted to cheat, the following penalties shall be imposed on him collectively:
+It is considered a failure in that Course.
+Cancel his registration in the residual of the course registered to him in that semester.
+Dismissal from the university for one semester following the semester in which he was caught.
+12.5 الغش: الغش هو محاولة للحصول على علامات بطريقة غير شرعية،وإذا ضبط الطالب في أثناء تأدية الامتحان في إحدى المساقات متلبساً بالغش أو تثبت نتيجة التحقيق انه حاول الغش أو اشترك أو شرع فيه توقع عليه العقوبات التالية مجتمعة: -
+اعتباره راسباً في تلك المادة.
+إلغاء تسجيله في بقية المواد المسجلة له في ذلك الفصل.
+فصله من الجامعة لمدة فصل دراسي واحد يلي الفصل الذي ضبط فيه.
+12.6Mobiles: Mobile phones should be kept turned off or silent while in class. Usage of mobile phones is not allowed in classes in any form (talking and/or texting).
+12.6 الهواتف المحمولة: يجب إبقاء الهواتف المحمولة مغلقة أو صامتة أثناء التواجد في الفصل. لا يُسمح باستخدام الهواتف المحمولة في الفصول بأي شكل (التحدث و / أو الرسائل النصية).
