@@ -1,0 +1,216 @@
+<<<PAGE 1>>>
+
+| مركز الجودة و التطويرQuality and Development Center Cent-QD-F26 رقم النموذج |  | جامعة آل البيتAl al- Bayt University  مركز الجودة والتطويرQuality and Development Center |
+|---|---|---|
+|  |  | Course Description/ Faculty of Information Technology |
+
+Department of Computer Science
+(Bachelor)
+) Instructor( 1. معلومات مدرس المساق
+
+| اســـــــــــــم ( مدرس / منسق )المسـاق: |  | Dr. Suhaila Abuowaida | Instructor's / Coordinator's |
+|---|---|---|---|
+|  | الساعـــاتالمكتبيـــــــــــــــــــــــــــــة: | Sun. Tue. (10:00– 11) Mon. Wed. (10:00– 11) |  |
+|  | رقم المكتب والرقـــــمالفرعــــــــــــــي : | - | Office and Phone: |
+| البريـــــــــــــدالالكترونــــــــــــــــــــي: |  | suhila@aabu.edu.jo | Email: |
+
+(Course Description( 2. وصف المساق
+Machine Learning is concerned with computer programs that automatically improve their performance through
+experience (e.g., programs that learn to recognize human faces, recommend music and movies, and drive
+autonomous robots). This course covers the theory and practical algorithms for machine learning from a variety
+of perspectives. In this course an introduction to Machine Learning (ML), its applications, foundations and
+algorithms is provided. The course focuses on the main topics in ML including Statistical Learning, Linear
+Regression, Classification, Resampling Methods, Dimensionality Reduction and Combining Multiple Learners.
+Fundamentals of programming is required, where both theoretical and practical issues related to ML are
+considered. Upon the completion of this course, the student should understand the main machine learning
+algorithms and be able to apply them to real problems.
+) Course Information( 3. بيانات المساق
+
+|  | Course No.:رقم المساق |  | Course Title:اسم المساق Machine Learning | Level:مستوى المساق Bachelor, Second Year |
+|---|---|---|---|---|
+|  | 908303 |  |  |  |
+|  |  | طبيعة المساق: نظري/عمليCours e Type: Theoretical / Practical | المتطلب السابق / المتزامن :Prerequisite / co-requisite: Artificial Intelligence and Expert Systems (901470) | Class Time:وقت المحاضرة Mon. Wed (10:00-11:00) |
+|  |  | العام الجامعي: 2026/ 2025Academic Year: 2026 / 2025 | Semester:الفصل الدراسي First | Study hours:: عدد الساعات الدراسية 3 |
+|  |  |  | مستوى التسكين في الإطار الوطني الأردني للمؤهلات)Jordan National Qualifications Framework( | المستوى السابعSeventh Level |
+|  |  |  | تاريخ الإعداد: 2026/2/23 | تاريخ التعديل: 2026/03/01 |
+
+<<<PAGE 2>>>
+
+Type of Teaching نوع التعلم
+Face to Face تعليم وجاهي
+(⊡2:1 ⊡1:1 √1:2) Blended تعلم مدمج √
+Online عن بعد
+)Text Book( 4. الكتاب المقرر
+
+| المرجع الرئي س | The Hundred-Page Machine Learning Book | Main Reference |
+|---|---|---|
+| المؤلف | Andriy Burkov | Author |
+| الناشر | Andriy Burkov | Publisher |
+| السنة | 2019 | Year |
+| الطبعة | 2nd Edition | Edition |
+| الموقع الالكتروني للمرجع |  | Textbook Website |
+
+5. المراجع (وتشمل الكتب والبحوث المنشورة في الدوريات او المواقع الالكترونية المحكمة)
+References (books, research published in periodicals or websites)
+
+| Machine Learning: A Probabilistic Perspective: A Probabilistic Perspective, Kevin P. Murphy | -1 |
+|---|---|
+| Reinforcement Learning: An Introduction, Richard S. Sutton | -2 |
+| Understanding Machine Learning, Shai Shalev-Shwartz,Shai Ben-David | -3 |
+
+) Course Learning Outcomes (CLO’s) ) 1. مخرجات المساق
+
+| CLO’s مخرجات المســـــــــــــــاق | Descriptors الواصفا ت |  | PLO’s |  | الوزنWeight |
+|---|---|---|---|---|---|
+|  |  |  | مخرجات |  |  |
+|  |  |  | البرنامج |  |  |
+| An understanding of problems solvable with Machine learning and an ability to attack them from a statistical perspective. | S1 |  |  | PLO-1 | 5 |
+| An understanding of when to use supervised and unsupervised learning methods on labeled and unlabeled data-rich problems. |  |  |  |  |  |
+| The ability to create data analytical pipelines and applications in Machine learning. |  |  |  |  |  |
+| Familiarity with the Machine learning ecosystem and the various tools needed to continue developing as a data scientist. |  |  |  |  |  |
+| Implement and analyze existing learning algorithms, including well-studied methods for classification, regression, structured prediction, clustering, and representation learning | S2 |  |  | PLO-2 | 3 |
+| Visualize and interpret results of Machine learning algorithms with respect to various data types. |  |  |  |  |  |
+
+1
+2
+3
+4
+5
+6
+
+<<<PAGE 3>>>
+
+(Curriculum Design Outline Syllabus) 6. محتوى المساق
+
+| Chapter الفصل |  |  | Subject الموضـــــوع |  |  | Week أسبوع |  |
+|---|---|---|---|---|---|---|---|
+|  | Chapter 1 |  |  | Introduction: Preliminaries and basic notions in machine learning |  |  | 1, 2 |
+|  | Chapter 2 |  |  | Introduction: Preliminaries and basic notions in machine learning |  |  | 3 |
+|  | Chapter 2 |  |  | Regression |  |  | 4 |
+|  | Chapter 3 |  |  | Supervised learning methods |  |  | 5 |
+|  | Chapter 3 |  |  | Supervised learning methods |  |  | 6 |
+|  | Chapter 4 |  |  | Supervised learning methods |  |  | 7 |
+|  |  |  | Midterm Exam |  |  |  |  |
+|  | Chapter 5 |  |  | Unsupervised Learning |  |  | 8+9 |
+|  | Chapter 5 |  |  | Unsupervised Learning |  |  | 10+11 |
+|  | Chapter 6 |  |  | Ensemble models |  |  | 12+13 |
+|  |  |  |  | Project discussion |  |  | 14 |
+
+7. استراتيجيات التعليم والتعلم وطرق التقويم
+) Teaching and learning Strategies and Evaluation Methods(
+
+| تNo. | مخرجات التعلمLearning Outcomes | استراتيجيات التدريسTeaching Strategies | أنشطة التعلمLearning Activities |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | نوع التقويم/القياس |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Evaluation /Measurement |  |
+|  |  |  |  |  | s b a L | م خ ربتتا |  |  | n o i s s u c s i D | م شقانة |  |  | k r o w e m o H | و جاتاب |  |  | s e z z iu Q | خا رابت تا ق ص رية |  |  | m a x E | ما حتنا |  |
+| 1 | An understanding of problems solvable with Machine learning and an ability to attack them from a statistical perspective. | استارتيجية العصف الذهني استارتيجية التعليم التفاعلي (الجماعي)Effective Learning , Brainstorming | محاضارت المشاركة والتفاعلLectures , participation, Interaction |  |  |  | - |  |  |  |  |  |  |  | - |  |  |  | - |  |  |  |  |
+
+<<<PAGE 4>>>
+
+| 2 | An understanding of when to use supervised and unsupervised learning methods on labeled and unlabeled data-rich problems. | استارتيجية العصف الذهني استارتيجية التعليم التفاعلي (الجماعي)Effective Learning , Brainstorming | محاضارت المشاركة والتفاعلLectures , participation, Interaction |  |  | - |  |  |
+|---|---|---|---|---|---|---|---|---|
+| 3 | The ability to create data analytical pipelines and applications in Machine learning. | استارتيجية العصف الذهني استارتيجية التعليم التفاعلي (الجماعي)Effective Learning , Brainstorming | محاضارت المشاركة والتفاعلLectures , participation, Interaction |  |  | - |  |  |
+| 4 | Familiarity with the Machine learning ecosystem and the various tools needed to continue developing as a data scientist. | استارتيجية العصف الذهني استارتيجية التعليم التفاعلي (الجماعي)Effective Learning , Brainstorming | محاضارت المشاركة والتفاعلLectures , participation, Interaction |  |  | - |  |  |
+| 5 | Implement and analyze existing learning algorithms, including well-studied methods for classification, regression, structured prediction, clustering, and representation learning | استارتيجية العصف الذهني استارتيجية التعليم التفاعلي (الجماعي)Effective Learning , Brainstorming | محاضارت المشاركة والتفاعلLectures , participation, Interaction |  |  | - | - |  |
+| 6 | Visualize and interpret results of Machine learning algorithms with respect to various data types. | استارتيجية العصف الذهني استارتيجية التعليم التفاعلي (الجماعي)Effective Learning , Brainstorming | محاضارت المشاركة والتفاعلLectures , participation, Interaction |  |  | - | - |  |
+
+) Assessment( 8. تقييم الطلبة
+
+|  | الأساليب المستخدمة |  |  | توقيت التقييم |  |  | توزيع الدرجات لكل أسلو ب |  |
+|---|---|---|---|---|---|---|---|---|
+|  | Methods Used |  |  | Assessment Time |  |  | Distribution of grades |  |
+|  |  | Semester Work أعمال الفصل |  |  | During Semester |  |  | 30 |
+|  |  | Mid Exam امتحان منتصف الفصل |  |  | Midterm Examination Period (Academic Calendar) |  |  | 30 |
+
+<<<PAGE 5>>>
+
+Final Examination Period
+40 Final Exam متحان النهائيلاا
+(Academic Calendar)
+Assessment Relationship to Learning Outcomes قة التقييم بنتائج التعلملا9. ع
+
+| No. | التقييمAssessment | الدرجات | CLO_1 | CLO_2 | CLO_3 | CLO_4 | CLO_5 | CLO_6 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Project 1 | 10 | 5 | 5 |  |  |  |  |
+| 2 | Project 2 | 10 |  |  | 2 | 4 | 2 | 2 |
+| 3 | Midterm Exam امتحان منتصف الفصل | 30 | 6 | 5 | 5 |  | 7 | 7 |
+| 4 | Final Exam الامتحان النهائي | 50 | 10 | 10 | 10 | 10 | 5 | 5 |
+|  | المجمــــــــــــــو ع | 100 | 21 | 20 | 17 | 14 | 14 | 14 |
+
+Program Learning Outcomes (PLO’s) 1. مخرجات تعلم البرنامج
+(To be added by the School)
+
+| Analyze complex computing problems and apply principles of computing and other relevant disciplines to identify solutions. | S1 | PLO1 |
+|---|---|---|
+| Design, implement, and evaluate a computing-based solution to meet a given set of computing requirements in the context of the program discipline. | S2 | PLO2 |
+| Communicate effectively in a variety of professional contexts. | C1 | PLO3 |
+| Recognize professional responsibilities and make informed judgments in computing practice based on legal and ethical principles. | K1 | PLO4 |
+| Function effectively as a member or leader of a team engaged in activities appropriate to the program discipline. | K2 | PLO5 |
+| Apply Artificial Intelligence theory and data science fundamentals to produce computing-based solutions. | C2 | PLO6 |
+
+Course Policies 2. سياسات المساق
+Should be explained to students at the first meeting:
+يجب أن يوضح التالي للطلاب في اللقاء الأول معهم:
+12.1Class Attendance:
+a. Students must attend all classes of this course.
+b. Any student with absence of 12.5% of the classes of any course, will be illegible to sit
+for the final exam and will be given the university zero (35%) in this course, and the
+teacher writes the word (deprived, and if a student submits an official sick report
+authenticated by university clinic or an accepted excuse by the Dean of his/her faculty,
+the student will be considered as withdrawn from the course.
+c. Students are not allowed to come late to classes. Any student coming late will not be
+allowed to attend the class and he/she will be marked absent.
+12.1 المواظبة
+أ. يجب على الطلاب حضور جميع محاضرات المساق.
+
+<<<PAGE 6>>>
+
+ب. أي طالب يتغيب عن 12.5٪ من محاضرات المساق يًحرم من التقد م للامتحان النهائي وسيُمنح صف ًرا جامعياً (35٪) في
+هذا المساق، ويدون مدرس المادة كلمة (محروم)، أما إذا قدم الطالب تقري ًرا مرضيًا رسميًا مصدقًا من عيادة جامعية أو عذ ًرا
+مقبولاً من قبل عميد كليته، فسيتم اعتبار الطالب منسحبًا من المساق.
+د. لا يُسمح للطلاب بالحضور متأخ ًرا إلى المحاضرات الدراسية، ولن يُسمح لأي طالب قد قدم متأخ ًرا بحضور المحاضرة
+وسيتم تمييزه بالغياب.
+1.2 Exams: Failure in attending the final exam will result in zero mark unless the student
+presents an official acceptable excuse to the Dean of his/her faculty who approves an
+incomplete exam, normally scheduled to be conducted during the first two weeks of
+the successive semester.
+12.2 الامتحانات: يؤدي عدم حضور الامتحان النهائي إلى علامة الصفر ما لم يقدم الطالب عذ ًرا رسميًا مقبولاً لعميد كليته
+/ لها الذي يوافق على امتحان غير مكتمل،و من المقرر إجراؤه عادةً خلال أول اسبوعين من الفصل الدراسي التالي.
+12.3 Assignments & Projects: Assignments and projects should be submitted to the instructor
+on the due date. Zero mark will be given for late submissions unless the student has an
+acceptable excuse approved by the instructor of the course.
+12.3الاختبارات القصيرة والواجبات: يجب تقديم الواجبات والاختبارات القصيرة إلى المدرس في تاريخ الاستحقاق. سيتم
+منح علامة الصفر للتقديم المتأخر ما لم يكن لدى الطالب عذر مقبول معتمد من مدرس المساق.
+12.4 Exam Attendance/Punctuality:
+a. A student who is late more than 10 minutes will not be permitted to sit the exam (first,
+second or mid exams).
+b. A student who is late more than 30 minutes will not be permitted to sit to final exam,
+and no student will be permitted to leave the exam center before the elapse of 30
+minutes.
+12.4حضور الامتحان / الالتزام بالمواعيد
+أ. لن يسمح للطالب الذي تأخر أكثر من 10 دقائق عن الامتحانبالدخول عليه لأدائه (الأول ، الثاني ، منتصف
+الامتحان).
+ب. لن يُسمح للطالب الذي تأخر أكثر من 30 دقيقة عن الاختبار النهائي بالدخول عليه ، ولن يُسمح لأي طالب بمغادرة
+قاعةالامتحان قبل مرور 30 دقيقة.
+12.5Cheating: Cheating is an attempt to gain marks dishonestly, If the student is caught
+cheating while taking the exam in one of the courses, or it is proven as a result of the
+investigation that he attempted to cheat, participated in or attempted to cheat, the following
+penalties shall be imposed on him collectively:
+a. It is considered a failure in that Course.
+b. Cancel his registration in the residual of the course registered to him in that
+semester.
+c. Dismissal from the university for one semester following the semester in which he
+was caught.
+12.5الغش: الغش هو محاولة للحصول على علامات بطريقة غير شرعية،وإذا ضبط الطالب في أثناء تأدية الامتحان في
+إحدى المساقات متلبساً بالغش أو تثبت نتيجة التحقيق انه حاول الغش أو اشترك أو شرع فيه توقع عليه العقوبات التالية
+مجتمعة: -
+أ. اعتباره راسباً في تلك المادة.
+ب. إلغاء تسجيله في بقية المواد المسجلة له في ذلك الفصل.
+ت. فصله من الجامعة لمدة فصل دراسي واحد يلي الفصل الذي ضبط فيه.
+
+<<<PAGE 7>>>
+
+12.6Mobiles: Mobile phones should be kept turned off or silent while in class. Usage of mobile
+phones is not allowed in classes in any form (talking and/or texting).
+12.6الهواتف المحمولة: يجب إبقاء الهواتف المحمولة مغلقة أو صامتة أثناء التواجد في الفصل. لا يُسمح باستخدام الهواتف
+المحمولة في الفصول بأي شكل (التحدث و / أو الرسائل النصية).
