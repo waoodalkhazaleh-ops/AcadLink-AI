@@ -299,6 +299,353 @@ def get_statistics(admin_id):
         return stats
 
 
+# Knowledge and announcement management
+
+import json
+
+
+def get_documents(admin_id):
+
+    with get_connection() as conn:
+        require_role(conn, admin_id, "admin")
+
+        rows = conn.execute(
+            """
+            SELECT *
+            FROM documents
+            ORDER BY document_title
+                            """
+        ).fetchall()
+
+        return [dict(row) for row in rows]
+
+
+def add_document(
+    admin_id, title, category,
+    source_url, content
+):
+
+    if not title.strip() or not content.strip():
+        raise ValueError("Title and content are required")
+
+    doc_uid = "DOC-" + secrets.token_hex(16)
+
+    metadata = json.dumps(
+        {
+            "doc_uid": doc_uid,
+            "document_title": title.strip(),
+            "category": category,
+            "source_url": source_url,
+            "verification_status": "Pending"
+        }, ensure_ascii=False
+    )
+
+    with get_connection() as conn:
+
+        require_role(conn, admin_id, "admin")
+
+        conn.execute(
+            """
+            INSERT INTO documents (doc_uid,
+                                   document_title,
+                                   category,
+                                   source_url,
+                                   verification_status,
+                                   metadata)
+            VALUES (?, ?, ?, ?, ?, ?)
+                     """, (
+                doc_uid,
+                title.strip(),
+                category,
+                source_url,
+                "Pending",
+                metadata
+            )
+        )
+
+        cursor = conn.execute(
+            """
+            INSERT INTO document_versions (doc_uid,
+                                           version_number,
+                                           document_title,
+                                           category,
+                                           source_url,
+                                           verification_status,
+                                           content,
+                                           metadata,
+                                           updated_by)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                              """, (
+                doc_uid,
+                1,
+                title.strip(),
+                category,
+                source_url,
+                "Pending",
+                content.strip(),
+                metadata,
+                admin_id
+            )
+        )
+
+        version_id = cursor.lastrowid
+
+        conn.execute(
+            """
+            INSERT INTO reindex_queue (doc_uid,
+                                       version_id)
+            VALUES (?, ?)
+                     """, (doc_uid, version_id)
+        )
+
+        return doc_uid
+
+
+def update_document(
+    admin_id, doc_uid, title,
+    category, source_url, content
+):
+
+    if not title.strip() or not content.strip():
+        raise ValueError("Title and content are required")
+
+    with get_connection() as conn:
+
+        conn.execute("BEGIN IMMEDIATE")
+
+        require_role(conn, admin_id, "admin")
+
+        document = conn.execute(
+            """
+            SELECT *
+            FROM documents
+            WHERE doc_uid = ?
+                                """, (doc_uid,)
+        ).fetchone()
+
+        if not document:
+            raise ValueError("Document not found")
+
+        version_number = conn.execute(
+            """
+            SELECT COALESCE(MAX(version_number), 0) + 1
+            FROM document_versions
+            WHERE doc_uid = ?
+                                      """, (doc_uid,)
+        ).fetchone()[0]
+
+        metadata = json.loads(document["metadata"])
+
+        metadata.update({
+            "document_title": title.strip(),
+            "category": category,
+            "source_url": source_url,
+            "verification_status": "Pending"
+        })
+
+        metadata = json.dumps(
+            metadata,
+            ensure_ascii=False
+        )
+
+        conn.execute(
+            """
+            UPDATE documents
+            SET document_title      = ?,
+                category            = ?,
+                source_url          = ?,
+                verification_status = ?,
+                metadata            = ?
+            WHERE doc_uid = ?
+                     """, (
+                title.strip(),
+                category,
+                source_url,
+                "Pending",
+                metadata,
+                doc_uid
+            )
+        )
+
+        cursor = conn.execute(
+            """
+            INSERT INTO document_versions (doc_uid,
+                                           version_number,
+                                           document_title,
+                                           category,
+                                           source_url,
+                                           verification_status,
+                                           content,
+                                           metadata,
+                                           updated_by)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                              """, (
+                doc_uid,
+                version_number,
+                title.strip(),
+                category,
+                source_url,
+                "Pending",
+                content.strip(),
+                metadata,
+                admin_id
+            )
+        )
+
+        version_id = cursor.lastrowid
+
+        conn.execute(
+            """
+            INSERT INTO reindex_queue (doc_uid,
+                                       version_id)
+            VALUES (?, ?)
+                     """, (doc_uid, version_id)
+        )
+
+        return version_number
+
+
+def get_document_versions(admin_id, doc_uid):
+
+    with get_connection() as conn:
+        require_role(conn, admin_id, "admin")
+
+        rows = conn.execute(
+            """
+            SELECT *
+            FROM document_versions
+            WHERE doc_uid = ?
+            ORDER BY version_number DESC
+                            """, (doc_uid,)
+        ).fetchall()
+
+        return [dict(row) for row in rows]
+
+
+# Academic announcements
+
+def add_announcement(admin_id, title, content):
+
+    if not title.strip() or not content.strip():
+        raise ValueError("Title and content are required")
+
+    with get_connection() as conn:
+
+        require_role(conn, admin_id, "admin")
+
+        cursor = conn.execute(
+            """
+            INSERT INTO announcements (title,
+                                       content,
+                                       admin_id)
+            VALUES (?, ?, ?)
+                              """, (
+                title.strip(),
+                content.strip(),
+                admin_id
+            )
+        )
+
+        return cursor.lastrowid
+
+
+def update_announcement(
+    admin_id, announcement_id,
+    title, content, is_active=True
+):
+
+    if not title.strip() or not content.strip():
+        raise ValueError("Title and content are required")
+
+    with get_connection() as conn:
+
+        require_role(conn, admin_id, "admin")
+
+        cursor = conn.execute(
+            """
+            UPDATE announcements
+            SET title      = ?,
+                content    = ?,
+                is_active  = ?,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE announcement_id = ?
+                              """, (
+                title.strip(),
+                content.strip(),
+                int(is_active),
+                announcement_id
+            )
+        )
+
+        if cursor.rowcount == 0:
+            raise ValueError("Announcement not found")
+
+
+def get_announcements(user_id):
+
+    with get_connection() as conn:
+
+        user = conn.execute(
+            """
+            SELECT role
+            FROM users
+            WHERE user_id = ?
+                            """, (user_id,)
+        ).fetchone()
+
+        if not user:
+            raise PermissionError("Access denied")
+
+        if user["role"] == "admin":
+
+            rows = conn.execute(
+                """
+                SELECT *
+                FROM announcements
+                ORDER BY announcement_id DESC
+                                """
+            ).fetchall()
+
+        else:
+
+            rows = conn.execute(
+                """
+                SELECT *
+                FROM announcements
+                WHERE is_active = 1
+                ORDER BY announcement_id DESC
+                                """
+            ).fetchall()
+
+        return [dict(row) for row in rows]
+
+
+# Re-indexing management
+
+def get_reindex_jobs(admin_id):
+
+    with get_connection() as conn:
+        require_role(conn, admin_id, "admin")
+
+        rows = conn.execute(
+            """
+            SELECT reindex_queue.*,
+                   documents.document_title,
+                   document_versions.version_number
+            FROM reindex_queue
+                     JOIN documents
+                          ON reindex_queue.doc_uid =
+                             documents.doc_uid
+                     JOIN document_versions
+                          ON reindex_queue.version_id =
+                             document_versions.version_id
+            ORDER BY job_id DESC
+                            """
+        ).fetchall()
+
+        return [dict(row) for row in rows]
+
+
 if __name__ == "__main__":
     with get_connection() as conn:
         print("Database connection: OK")

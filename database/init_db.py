@@ -6,12 +6,16 @@ BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "acadlink.db"
 DATA_DIR = BASE_DIR.parent / "preprocessing" / "output"
 
+
 def init_db():
+
     conn = sqlite3.connect(DB_PATH)
     conn.execute("PRAGMA foreign_keys = ON")
 
     try:
+
         conn.executescript("""
+
             CREATE TABLE IF NOT EXISTS users (
                 user_id INTEGER PRIMARY KEY AUTOINCREMENT,
                 university_id TEXT UNIQUE NOT NULL,
@@ -94,6 +98,58 @@ def init_db():
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP
             );
 
+            CREATE TABLE IF NOT EXISTS announcements (
+                announcement_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                content TEXT NOT NULL,
+                admin_id INTEGER NOT NULL,
+                is_active INTEGER NOT NULL DEFAULT 1
+                    CHECK(is_active IN (0, 1)),
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY(admin_id)
+                    REFERENCES users(user_id)
+            );
+
+            CREATE TABLE IF NOT EXISTS document_versions (
+                version_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                doc_uid TEXT NOT NULL,
+                version_number INTEGER NOT NULL
+                    CHECK(version_number >= 1),
+                document_title TEXT NOT NULL,
+                category TEXT,
+                source_url TEXT,
+                verification_status TEXT,
+                content TEXT NOT NULL,
+                metadata TEXT NOT NULL,
+                updated_by INTEGER,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE(doc_uid, version_number),
+                FOREIGN KEY(doc_uid)
+                    REFERENCES documents(doc_uid),
+                FOREIGN KEY(updated_by)
+                    REFERENCES users(user_id)
+            );
+
+            CREATE TABLE IF NOT EXISTS reindex_queue (
+                job_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                doc_uid TEXT NOT NULL,
+                version_id INTEGER NOT NULL,
+                status TEXT NOT NULL DEFAULT 'pending'
+                    CHECK(status IN (
+                        'pending',
+                        'processing',
+                        'completed',
+                        'failed'
+                    )),
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                completed_at TEXT,
+                FOREIGN KEY(doc_uid)
+                    REFERENCES documents(doc_uid),
+                FOREIGN KEY(version_id)
+                    REFERENCES document_versions(version_id)
+            );
+
             CREATE INDEX IF NOT EXISTS idx_chunks_doc
                 ON chunks(doc_uid);
 
@@ -102,6 +158,16 @@ def init_db():
 
             CREATE INDEX IF NOT EXISTS idx_requests_user
                 ON requests(user_id);
+
+            CREATE INDEX IF NOT EXISTS idx_document_versions
+                ON document_versions(doc_uid);
+
+            CREATE INDEX IF NOT EXISTS idx_reindex_status
+                ON reindex_queue(status);
+
+            CREATE INDEX IF NOT EXISTS idx_announcements_active
+                ON announcements(is_active);
+
         """)
 
         catalog = json.loads(
@@ -110,16 +176,18 @@ def init_db():
         )
 
         for doc in catalog["documents"]:
+
             conn.execute("""
-                INSERT INTO documents
+                INSERT INTO documents (
+                    doc_uid,
+                    document_title,
+                    category,
+                    source_url,
+                    verification_status,
+                    metadata
+                )
                 VALUES (?, ?, ?, ?, ?, ?)
-                ON CONFLICT(doc_uid) DO UPDATE SET
-                    document_title = excluded.document_title,
-                    category = excluded.category,
-                    source_url = excluded.source_url,
-                    verification_status =
-                        excluded.verification_status,
-                    metadata = excluded.metadata
+                ON CONFLICT(doc_uid) DO NOTHING
             """, (
                 doc["doc_uid"],
                 doc["document_title"],
@@ -134,24 +202,25 @@ def init_db():
         ) as file:
 
             for line in file:
+
                 if not line.strip():
                     continue
 
                 chunk = json.loads(line)
 
                 conn.execute("""
-                    INSERT INTO chunks
+                    INSERT INTO chunks (
+                        chunk_id,
+                        doc_uid,
+                        text,
+                        text_normalized,
+                        category,
+                        verification_status,
+                        needs_review,
+                        metadata
+                    )
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                    ON CONFLICT(chunk_id) DO UPDATE SET
-                        doc_uid = excluded.doc_uid,
-                        text = excluded.text,
-                        text_normalized =
-                            excluded.text_normalized,
-                        category = excluded.category,
-                        verification_status =
-                            excluded.verification_status,
-                        needs_review = excluded.needs_review,
-                        metadata = excluded.metadata
+                    ON CONFLICT(chunk_id) DO NOTHING
                 """, (
                     chunk["chunk_id"],
                     chunk["doc_uid"],
@@ -160,14 +229,72 @@ def init_db():
                     chunk.get("category"),
                     chunk.get("verification_status"),
                     int(chunk.get("needs_review", False)),
-                    json.dumps(chunk, ensure_ascii=False)
+                    json.dumps(
+                        chunk,
+                        ensure_ascii=False
+                    )
                 ))
+
+        documents = conn.execute("""
+            SELECT
+                doc_uid,
+                document_title,
+                category,
+                source_url,
+                verification_status,
+                metadata
+            FROM documents
+            WHERE NOT EXISTS (
+                SELECT 1
+                FROM document_versions
+                WHERE document_versions.doc_uid =
+                      documents.doc_uid
+            )
+        """).fetchall()
+
+        for doc in documents:
+
+            chunks = conn.execute("""
+                SELECT text
+                FROM chunks
+                WHERE doc_uid = ?
+                ORDER BY rowid
+            """, (doc[0],)).fetchall()
+
+            content = "\n\n".join(
+                chunk[0] for chunk in chunks
+            )
+
+            conn.execute("""
+                INSERT INTO document_versions (
+                    doc_uid,
+                    version_number,
+                    document_title,
+                    category,
+                    source_url,
+                    verification_status,
+                    content,
+                    metadata,
+                    updated_by
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                doc[0],
+                1,
+                doc[1],
+                doc[2],
+                doc[3],
+                doc[4],
+                content,
+                doc[5],
+                None
+            ))
 
         conn.commit()
 
-        print("Database created successfully!")
+        print("Database initialized successfully!")
 
-        for table in [
+        tables = [
             "users",
             "documents",
             "chunks",
@@ -175,25 +302,45 @@ def init_db():
             "messages",
             "requests",
             "request_replies",
-            "knowledge_gaps"
-        ]:
+            "knowledge_gaps",
+            "announcements",
+            "document_versions",
+            "reindex_queue"
+        ]
+
+        for table in tables:
+
             count = conn.execute(
                 f"SELECT COUNT(*) FROM {table}"
             ).fetchone()[0]
 
             print(f"{table}: {count}")
 
-        print("Database integrity:",
-              conn.execute(
-                  "PRAGMA integrity_check"
-              ).fetchone()[0])
+        print(
+            "Database integrity:",
+            conn.execute(
+                "PRAGMA integrity_check"
+            ).fetchone()[0]
+        )
+
+        foreign_key_errors = conn.execute(
+            "PRAGMA foreign_key_check"
+        ).fetchall()
+
+        print(
+            "Foreign key errors:",
+            len(foreign_key_errors)
+        )
 
     except Exception:
+
         conn.rollback()
         raise
 
     finally:
+
         conn.close()
+
 
 if __name__ == "__main__":
     init_db()
