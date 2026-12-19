@@ -1,0 +1,306 @@
+{
+  "054e3941b7b46d984555da0b4a85f7a566ed68e28b755a7e4e90c61cd19a4470": {
+    "source_path": "scraped/2026-2027_S2/documents/form_902_6.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 485,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "1a0e3444e9ad0c1ea57f06295362dc8704961c51864ff0f830979b84d55c2fe5": {
+    "source_path": "scraped/2026-2027_S2/documents/form_902_14.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 1178,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "57595c0467d694883dc61280e2a6850cfb45cd6f93aea6bdb140dfe7acaaf396": {
+    "source_path": "scraped/2026-2027_S2/documents/form_902_3.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 664,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "5bc6c07db2e5767d59b4f6026efa12654223de38875c1d1028064236df2796f5": {
+    "source_path": "scraped/2026-2027_S2/documents/form_902_9.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 266,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "41686025d67396197cc75a49b64e9421276e78dd719ca4fc3d620a09c55eb61c": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_1.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 4484,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "5b58c86a8d8031ea268c446c06f1a9dde6653702cae8786d2a2395ca0ed01623": {
+    "source_path": "scraped/2026-2027_S2/documents/form_902_4.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 691,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "1524dbf68e6c920662ebc8e364ddfc367214276bb062b0a95f4f40296f93306d": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_2.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 1012,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "53fd0752719e358a05ef57fcbbee99d6b5a07a24ded8c3fb07b81f3155713b0c": {
+    "source_path": "scraped/2026-2027_S2/documents/form_902_1.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 423,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "dee5857573fc17ad151e2f421f65de87553ab28adbc154b3b283e917ff753ca6": {
+    "source_path": "scraped/2026-2027_S2/documents/form_902_2.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 278,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "48483a57f7f05fe3829234ab9ee865fe888ca4538136d3fa769b1d1df5cdf836": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_6.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 926,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "741e8ea5f89e7791ee9f7515c183886f3ad7457efa81684b156c889cc52a6499": {
+    "source_path": "waood/university_regulations/documents/extracurricular_incentives_instructions_2009.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 2508,
+    "created": "2026-12-18",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "0457aa69981c41100d2ab0a180709dd75c74b73f8ebc90e1ac22077b03c77d7d": {
+    "source_path": "haala/documents/academic_calendar.pdf",
+    "method": "tesseract_ocr_ara+eng",
+    "quality": "low",
+    "chars": 2070,
+    "created": "2026-12-18",
+    "note": "OCR لملف ممسوح ضوئياً — التواريخ والأرقام قد تحتوي أخطاء؛ المرجع الدقيق للتقويم هو الـ scraping"
+  },
+  "4b7276b0a570e63ca932d23e8b1463899da3dba3741c311c059b87ef63813986": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_10.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 694,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "cbbb45eb9d3375e1de41c0c9184186ebe6a10f00ac06634d95900f1a2dcf79a4": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_11.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 485,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "46eb8d1abb8430f4d00da0cb9ae9ef0c6148dcaccf5e8cd7b5fe6e44156732d4": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_13.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 423,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "abed29529d570dde3d55be78530307dd31141a46c93e1b99a9e3dc1c2b62fa6a": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_14.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 1034,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "af73a726da65237fa82c6d0895a8cee2d7e04b203d3b2c4f84a34d76692e86fe": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_15.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 779,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "f471d34fa0d46627ae22760fd05c18bf92d30fba67f428e5bf9b3458bb1c4e58": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_16.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 266,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "acd7edd4bbf65ee96a30a0dac30dd9ab71fc4e70a0633f72ba6ddf4e98c4fe7f": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_18.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 278,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "f3598d94118a65a2b374b92d20169d79877b4a72e15fbf8f7c26ef8f1045e785": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_19.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 1425,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "56094286dcc47d43fae58cbe97cd5047ffd137c846c52f54954f550da524de49": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_20.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 499,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "a88156ab7b7ba8e77eef6ad5075534186e7043f5a24a65895801deabeb58b06e": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_21.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 665,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "e3a675a9383c8c29df2b0be10876ab05a8a7fd97b06152024e5796fc2f176b2d": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_22.pdf",
+    "method": "ocr_tesseract_ara_eng",
+    "quality": "low",
+    "chars": 4839,
+    "created": "2026-12-19",
+    "note": "OCR من PDF ممسوح ضوئياً — قد يحتوي أخطاء قراءة"
+  },
+  "7469a084cf20d29af794683ce6de5ebbc1f62b894d7a21850ab51da6e35d78fd": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_23.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 332,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "927838964fffcd97c7235198e73c08bc965848c1a5404de16e8c60f1a066f514": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_24.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 1426,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "084c50c8ce8da523651be550f1a7e5e7feab977ca61a569bbab679c301df6b31": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_25.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 2242,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "fd8fdf27492c0220172318a18147145dab5af0ec97d8f99f05f36ce2d982733c": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_26.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 2294,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "d5562ce4b4a264e7501b72b507997d0a59683f0558ce53a37c8c0819f8a916ae": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_3.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 692,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "034d96c9c977d5b3b7178cadff67f07a5d693dfb7600b55506495aa6865b6cec": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_4.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 327,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "afdcf179b69f4843a2f97278ac35909f93a8aa43aaed5bd0ca5d9222c04744d8": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_5.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 664,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "88ab262850d0ef57fb5b8cdab2e7e0c998f36117862743cf3533eb72cff4ee16": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_7.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 6171,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "894a6a0a8a46f22d10aee2e8ae8ce06bc560078633170f3866d67f27d9f54f8a": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_8.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 336,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "7b9e3bb9e8e150a55a17ca6c4e74c47bab800fb051eaf3394833353eb3611271": {
+    "source_path": "scraped/2026-2027_S2/documents/form_901_9.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 691,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "2a6e5342bc7a2e0b87288a554adab01ecd74d5f63805d179331bdc12f3ee887e": {
+    "source_path": "scraped/2026-2027_S2/documents/form_902_5.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 698,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "801ac0823131af4fa8c8a97ed8c8f17c36656c5d9cdc2817cd61e82bf37492bc": {
+    "source_path": "scraped/2026-2027_S2/documents/form_902_7.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 1036,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "7503f3cb85664481e9ba35ea576b0596679d06df63edc17cb9e844e12cd4bff9": {
+    "source_path": "scraped/2026-2027_S2/documents/form_902_8.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 779,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "694d26a1ecbf0110b7a35a2c701d4f7c443fed2cafbd7bc4851d746891251bd7": {
+    "source_path": "scraped/2026-2027_S2/documents/form_908_1.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 664,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "412e75957194ffc2b1dd42f086159f4e77661827cbeef77d4940f742eda318fc": {
+    "source_path": "scraped/2026-2027_S2/documents/form_908_2.doc",
+    "method": "libreoffice_doc_to_docx",
+    "quality": "good",
+    "chars": 1032,
+    "created": "2026-12-19",
+    "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  }
+}

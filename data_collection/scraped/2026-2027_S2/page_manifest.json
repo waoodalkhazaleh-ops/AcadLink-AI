@@ -1,0 +1,1426 @@
+{
+  "https://web2.aabu.edu.jo/nara/reg/MatProgram/mat_program_main.jsp": {
+    "dataset": "course_schedule",
+    "raw_file": "raw/course_schedule/mat_program_main.html",
+    "text_hash": "976c6feb47d17ca1f83d3ffb7f63216799655914fb477fc521ee8028d8a42b0c",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:12"
+  },
+  "https://web2.aabu.edu.jo/nara/reg/MatProgram/dept_list.jsp": {
+    "dataset": "departments",
+    "raw_file": "raw/departments/web2_dept_list_fac9.html",
+    "text_hash": "7ce3f726b06367ef99c777823c3fc9b8b06f9e6d52da01086c3d5a414c787a24",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:14"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/default.aspx": {
+    "dataset": "departments",
+    "raw_file": "raw/departments/college_home.html",
+    "text_hash": "5e74dd8d9e41b6dd4db1b1690144884f5ee07adb0c3911f4b2f075284e1c75ff",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:16"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/default.aspx": {
+    "dataset": "departments",
+    "raw_file": "raw/departments/dept_cs_home.html",
+    "text_hash": "74715a5415f72c833261faaa8e6c3d2282a00e953bb7cd0ca13e98ae05d1fbc0",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:18"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cis/pages/default.aspx": {
+    "dataset": "departments",
+    "raw_file": "raw/departments/dept_cis_home.html",
+    "text_hash": "9c535ef0a71515515047cb855a5e57d63452b3154895913de717217b7a7dfbc8",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:20"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/DSAI/Pages/default.aspx": {
+    "dataset": "departments",
+    "raw_file": "raw/departments/dept_dsai_home.html",
+    "text_hash": "969f650658312d64c5cfe83bbd80cefb50a9428b8e14d4268ba4ca410ded652e",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:22"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CyberSecurity/Pages/default.aspx": {
+    "dataset": "departments",
+    "raw_file": "raw/departments/dept_cybersecurity_home.html",
+    "text_hash": "d8e0f86b8a9265edf80dcd0c64800b3e30b0b369d56f2ed8662d02f63047e28b",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:24"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/default.aspx": {
+    "dataset": "departments",
+    "raw_file": "raw/departments/dept_it_home.html",
+    "text_hash": "c6d546f7a059de16ce8f55645b27a4aacb01f0664253d5c3e70e3e80d64d61f4",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:26"
+  },
+  "https://web2.aabu.edu.jo/nara/reg/MatProgram/mat_program_hash_fac_no.jsp?fac_no_list=9": {
+    "dataset": "course_schedule",
+    "raw_file": "raw/course_schedule/schedule_fac9.html",
+    "text_hash": "5bad07a86c83916e4b739a9befa26d89b6bff96bded9cddd9e9c6e4dfc1c9056",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:25:24"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cs/pages/departmentstaff.aspx?typecode=2&main=5&sectiontype=1": {
+    "dataset": "leadership",
+    "raw_file": "raw/leadership/cs_staff.html",
+    "text_hash": "c8139d700552df29e30f678008d2b6f06e976daf98bbf2b1eb6ab48570c6791b",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:32"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=i4%2bJYzC7EZscv%2bFNOvZ1yQ%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_i4_2bjyzc7ezscv_2bfnovz1yq_3d_3.html",
+    "text_hash": "dbd32addb9346b8adcb0a391fe63bb1da67bbd0fa54a4bf7bf26788f94db3ca7",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:25:49"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=1W60BOBHpflUZJOwtZr9PA%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_1w60bobhpfluzjowtzr9pa_3d_3d.html",
+    "text_hash": "e727e1f1cf5a39775076e839dfed743b370f2e8886323b805ee5bddacb0006d5",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:25:51"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=s82WFEdIV%2bIz6BLARvZYgQ%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_s82wfediv_2biz6blarvzygq_3d_3d.html",
+    "text_hash": "cd510ef57b7d8c0ec1ea70ac67429f6e2414fa5248dd4ae5280d7c2e0282913f",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:25:52"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=Ji3a1IEaZud%2fua9Pi9VARQ%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_ji3a1ieazud_2fua9pi9varq_3d_3d.html",
+    "text_hash": "e63c20b7052ba65a4f9344cd0a8571a4aaa6c046c7acfe972f6379a751eac07e",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:25:54"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=7GgZ3MY%2fllWumOyuQLK1eA%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_7ggz3my_2fllwumoyuqlk1ea_3d_3d.html",
+    "text_hash": "b57a1ecb0253dc32cc55dcb54de71359782ba3566cef7b9bb0fd89fcfef93e5d",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:25:56"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=FpcQNFp8fDC9OYE8vF9oUQ%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_fpcqnfp8fdc9oye8vf9ouq_3d_3d.html",
+    "text_hash": "dae88e50a96b16cfb35439a4ad4b015326777ce87e49935ad35fbee9af384837",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:25:58"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=GIiyE7lqfbcZeLgE9dcUCg%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_giiye7lqfbczelge9dcucg_3d_3d.html",
+    "text_hash": "89f80e76ff0a592998a02344349bec9d32b9a4f038e149fbf8636d27d1f24220",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:00"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=E5cOf4f9Ds1aj0Q2gP%2fc%2fA%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_e5cof4f9ds1aj0q2gp_2fc_2fa_3d_3.html",
+    "text_hash": "e01b38965240c39deafbfd2d73bbf30805e2988cd37e8199d6f7adfaf968c335",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:02"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=s4AqfoBzBPUJPiSQNI6PZw%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_s4aqfobzbpujpisqni6pzw_3d_3d.html",
+    "text_hash": "3e3b5899ccb0ca2b64ac6434b385adc210a293bac408b75d36cf405d3b0d4f65",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:04"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=nswhpQ%2f3kapmygp2xnMGMA%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_nswhpq_2f3kapmygp2xnmgma_3d_3d.html",
+    "text_hash": "72229b60175da55fdd8411b6abc374ef92fcd8aa7480c2987d99ca46a9034ce7",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:06"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=aevgMOR3QjLSacFk%2bBJ05Q%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_aevgmor3qjlsacfk_2bbj05q_3d_3d.html",
+    "text_hash": "15802acabfee2da25bdbc177a050b8366e33f46f2992e8ea3af8a4a11221d952",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:08"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=PftGqpFT7K6ARTG9yfelGg%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_pftgqpft7k6artg9yfelgg_3d_3d.html",
+    "text_hash": "9f8523ded454f01709ed8d6965eacb40272ecc0eb2f61c0fe333577f21d5958e",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:10"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=F1CByWcLXVxsCrzScMO3zg%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_f1cbywclxvxscrzscmo3zg_3d_3d.html",
+    "text_hash": "6cb2b7fc921b828b8aa0cd7546c5717e3e17349d0040349f474fbc490a30edd1",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:12"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=%2fFhldqT7KHqS7JQB8UnlqA%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_2ffhldqt7khqs7jqb8unlqa_3d_3d.html",
+    "text_hash": "f6b2e32a08f3a2057ca5e029e62fa4d9826b6521423292d2b7dbb112576a642d",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:14"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=KDSd9pz5dy8ZQa6jYMppoA%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_kdsd9pz5dy8zqa6jymppoa_3d_3d.html",
+    "text_hash": "536dbd313a83bb8aa45d848c55022e1044d5aa9e87788aa0ffaf8f489237b86f",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:16"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=XByuZXcrYvAXop3wBh%2brOg%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_xbyuzxcryvaxop3wbh_2brog_3d_3d.html",
+    "text_hash": "f831eae357db5cd8a1357b65c135a86fc0cb933fe7682ab08030e1d402f8d134",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:18"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=JrmbzJIURvWXog8WpKotuQ%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_jrmbzjiurvwxog8wpkotuq_3d_3d.html",
+    "text_hash": "eaa291fdb409b34f73041f61adca3605ad65816c4bd97bc7dbcca949a035c2d2",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:20"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=Kz1d5PO9W3o8vPUxXtKPyA%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_kz1d5po9w3o8vpuxxtkpya_3d_3d.html",
+    "text_hash": "6860df6f6ec6d05e827a470dc819665061ac199f177ebcc26b13f89873890567",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:22"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/ProfessorDetails.aspx?ItemId=3kdeq6EjA1%2bYDpPZbtSSyQ%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_3kdeq6eja1_2bydppzbtssyq_3d_3d.html",
+    "text_hash": "b8f2a4cf80e8559c51441140b33613c61196b9857deeb38c9180e80c8f17d981",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:24"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/departmentstaff.aspx?typecode=2&main=5&sectiontype=5": {
+    "dataset": "leadership",
+    "raw_file": "raw/leadership/dsai_staff.html",
+    "text_hash": "880cddc2c61405b6514daed141eee01097a041376cd9cb3a240ebd34fe0b6e32",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:38"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/ProfessorDetails.aspx?ItemId=BXBFPN6DVRYxaMbHcCowZA%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_bxbfpn6dvryxambhccowza_3d_3d.html",
+    "text_hash": "f6912955a12434a281c4d429cb0213c3e930d03f793283dc4300e9a2f99a8df5",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:28"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/ProfessorDetails.aspx?ItemId=WZxqgi3XtRirmBTN7HKoUA%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_wzxqgi3xtrirmbtn7hkoua_3d_3d.html",
+    "text_hash": "24505e60d8ca27d115cec17b3ed12af15a8880e61ec20f510de2a9c862d74a93",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:31"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/ProfessorDetails.aspx?ItemId=O1zLpDhfTc3IQbQETc4t2Q%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_o1zlpdhftc3iqbqetc4t2q_3d_3d.html",
+    "text_hash": "d376c45f60894e7adf1f609283711aeecf4348f54ecdcfd74ed7e947fd28e6c1",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:32"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/ProfessorDetails.aspx?ItemId=bbbBzDMCd2Sjda8xJv3XYg%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_bbbbzdmcd2sjda8xjv3xyg_3d_3d.html",
+    "text_hash": "0a16869f6214dabab24c5916b3aaf933f5054d16e8795ae644884f955cdc756c",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:34"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/ProfessorDetails.aspx?ItemId=xJnKF%2fcjv6AwYc%2fM1scJhQ%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_xjnkf_2fcjv6awyc_2fm1scjhq_3d_3.html",
+    "text_hash": "c71b09d1e3e17ecaa66a1e811f8d8de97a133ee205990d5aabacc6d6764ee0e2",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:36"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/CyberSecurity/pages/departmentstaff.aspx?typecode=2&main=5&sectiontype=6": {
+    "dataset": "leadership",
+    "raw_file": "raw/leadership/cybersecurity_staff.html",
+    "text_hash": "29e8c6da5d942bbfadcb9412609fcd4e616f57adbbaf1211f7bae1efe5f9a598",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:40"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CyberSecurity/Pages/ProfessorDetails.aspx?ItemId=ex0%2bz8kDOlwqiZmI%2bRBp8g%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_ex0_2bz8kdolwqizmi_2brbp8g_3d_3.html",
+    "text_hash": "d40cec4ab4f0854f52eb2d55a5c04ab75fbe3712fe92774049321d836b92c315",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:40"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CyberSecurity/Pages/ProfessorDetails.aspx?ItemId=gQ133N2dF7dCF7jX7v03Fg%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_gq133n2df7dcf7jx7v03fg_3d_3d.html",
+    "text_hash": "e7b050a8875e44103552ca9ce4d6b54d84e038a1ef8ac3b60d435f4e322a5e79",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:42"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CyberSecurity/Pages/ProfessorDetails.aspx?ItemId=JAGoLF7QYEguR09Qv2T6Fg%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_jagolf7qyegur09qv2t6fg_3d_3d.html",
+    "text_hash": "fd51b8661f47fec1481961124c41dcdd0faf40676b3792a7e934b5db896049a0",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:44"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CyberSecurity/Pages/ProfessorDetails.aspx?ItemId=pA7jLfaDqe1IbBccVOSvww%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_pa7jlfadqe1ibbccvosvww_3d_3d.html",
+    "text_hash": "ee1e22c3c746c66409feefd2f920e7866b72e5162865504ca82d68b50d35f334",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:46"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/departmentstaff.aspx?typecode=2&main=5&sectiontype=7": {
+    "dataset": "leadership",
+    "raw_file": "raw/leadership/it_staff.html",
+    "text_hash": "349dd5a3ad1c4601e0dd5ff64059a442a81a7e55fe2570b3c08e2a5f24262fda",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:42"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/ProfessorDetails.aspx?ItemId=W%2feYR0ro5mOtqAaGgbckjQ%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_w_2feyr0ro5motqaaggbckjq_3d_3d.html",
+    "text_hash": "bac756312a95e6298c2461e2bf777cd7a472a03220953d0441f7514f1ba8a23e",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:50"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/ProfessorDetails.aspx?ItemId=y6nMdxP%2fTZv7JOtJ2Gx7dQ%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_y6nmdxp_2ftzv7jotj2gx7dq_3d_3d.html",
+    "text_hash": "4b99c56db318f9f95211fedeb8d74ab4a5586f50822650f78b3055193e20086e",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:52"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/ProfessorDetails.aspx?ItemId=idkiZL9ZYLEt9A1Qzj6LsQ%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_idkizl9zylet9a1qzj6lsq_3d_3d.html",
+    "text_hash": "d91e3ba34dd8f67865e28762582c1a853bac970ae84a662f17baa305e1dd08e3",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:54"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/ProfessorDetails.aspx?ItemId=76Fimp78kFbQwpdVlm0gzA%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_76fimp78kfbqwpdvlm0gza_3d_3d.html",
+    "text_hash": "532926bcb7c58b5d81a90b13f946af3ee185c5484b2f824011c7fd2299b6889c",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:56"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/ProfessorDetails.aspx?ItemId=p3VtJKsWkhUMqOgCk9ZLpg%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_p3vtjkswkhumqogck9zlpg_3d_3d.html",
+    "text_hash": "96780b76eef1a37bc655c856926f907f17e42f5f4902d73a15d07de6a8088999",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:26:58"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/ProfessorDetails.aspx?ItemId=IhD5oZnkzv0lFo2R3LNm9A%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_ihd5oznkzv0lfo2r3lnm9a_3d_3d.html",
+    "text_hash": "fb380a1e2ec9284a7d170c94fa7210a588c6de3ee56702aebd52a222d79ac8a3",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:00"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/ProfessorDetails.aspx?ItemId=3jMJUT8FLkm3gwpXzPU4Pg%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_3jmjut8flkm3gwpxzpu4pg_3d_3d.html",
+    "text_hash": "c981964dd944d513047289a13d0c2bc7ed5cf5fdc1c2f2434ad4a861a59795b9",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:02"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/ProfessorDetails.aspx?ItemId=e%2f5GsMHFCvRtBLRSR%2bGqww%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_e_2f5gsmhfcvrtblrsr_2bgqww_3d_3.html",
+    "text_hash": "da8f840efe7c438fd2b1ace850720162c8dccab647c4515b4add7b78f1100fa0",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:04"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/ProfessorDetails.aspx?ItemId=fjDy%2bNJEvVl0VUmqijpNqA%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_fjdy_2bnjevvl0vumqijpnqa_3d_3d.html",
+    "text_hash": "2183a6b1ad5b8775f751c67251230e1f1d3889539cb71b8f6fc3283b8d09db4c",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:06"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/ProfessorDetails.aspx?ItemId=cfA1oNczLv%2f4MKVFBF%2bolw%3d%3d": {
+    "dataset": "faculty_members",
+    "raw_file": "raw/faculty_members/professordetails_aspx_itemid_cfa1onczlv_2f4mkvfbf_2bolw_3d_3.html",
+    "text_hash": "874d9c24b29d5faacbe4dfdc3a682c016fb09e2b854beb47850cd92694db6443",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:08"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/collegeadministration.aspx": {
+    "dataset": "leadership",
+    "raw_file": "raw/leadership/college_administration.html",
+    "text_hash": "83e5d3a943c3412381d911dda7c24f0cf1eed23452162bea23fad8cb1e20f892",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:28"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/contactus.aspx": {
+    "dataset": "leadership",
+    "raw_file": "raw/leadership/cs_contact.html",
+    "text_hash": "f1a3be289b245e1ce3d73e2e1ccf71742379a2978ae6e2ef8bb41e8e37c26686",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:30"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CIS/Pages/ContactUs.aspx": {
+    "dataset": "leadership",
+    "raw_file": "raw/leadership/cis_contact.html",
+    "text_hash": "f45a4a2c1f44ffc275d3f4ee4a00522926fd586fe7e14bf5af8bc56596c34c85",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:34"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/ContactUs.aspx": {
+    "dataset": "leadership",
+    "raw_file": "raw/leadership/dsai_contact.html",
+    "text_hash": "715815e42eee3f6d41f2e47adfb30e8c2ff96f75486444b752574a66e356d616",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:36"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cs/pages/deanmessage.aspx": {
+    "dataset": "department_governance",
+    "raw_file": "raw/department_governance/cs_head_message_url.html",
+    "text_hash": "c2d71730f6b4e7868bff723451063b394ad6cedaf19835f00146310e997df0b9",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:44"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CIS/Pages/DeanMessage.aspx": {
+    "dataset": "department_governance",
+    "raw_file": "raw/department_governance/cis_head_message_url.html",
+    "text_hash": "87808e8576d9f3489763251bc277ed11d687ca6448356494bbfa358fc6872a43",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:46"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/boardandcommitees.aspx": {
+    "dataset": "department_governance",
+    "raw_file": "raw/department_governance/dsai_committees.html",
+    "text_hash": "d3b50e199efd9022086421e6ca62dd5f7285f7d1f36ac2b19652ccb01d8ae87b",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:48"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/DeanMessage.aspx": {
+    "dataset": "department_governance",
+    "raw_file": "raw/department_governance/dsai_head_message_url.html",
+    "text_hash": "fa453fc36ed944d189e394bc03c14e4dda598ab16536a5a6dc18d4f955bc7ae2",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:50"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/About-Department.aspx": {
+    "dataset": "department_governance",
+    "raw_file": "raw/department_governance/dsai_about_url.html",
+    "text_hash": "3f4c9b33bc37eaf08501e81bbf7205e30ddb64a7d37cba10a6497bffaba62321",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T11:23:52"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cs/pages/coursedescription.aspx?facno=9&deptid=901": {
+    "dataset": "course_descriptions",
+    "raw_file": "raw/course_descriptions/courses_901.html",
+    "text_hash": "07c66e9042d26604036270e5d13529fd43daff929db417f3dbf6fd2a604cb7ce",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:28"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cs/pages/coursedescription.aspx?facno=9&deptid=902": {
+    "dataset": "course_descriptions",
+    "raw_file": "raw/course_descriptions/courses_902.html",
+    "text_hash": "ed3b338fa1e030a00fdf4362362b66d35f08dcf2399d070e69d85c48eafef238",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:30"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cs/pages/coursedescription.aspx?facno=9&deptid=908": {
+    "dataset": "course_descriptions",
+    "raw_file": "raw/course_descriptions/courses_908.html",
+    "text_hash": "da2fa15e1ead12368eb35e7b7aab0c1d9828e5ce130ac84392b71e2ee02379e6",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:32"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cs/pages/coursedescription.aspx?facno=9&deptid=906": {
+    "dataset": "course_descriptions",
+    "raw_file": "raw/course_descriptions/courses_906.html",
+    "text_hash": "9c84d2f10c22efa6f34c5d3da67c88ac57bfa729de553f685b8a7ddf32373f23",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:34"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cs/pages/coursedescription.aspx?facno=9&deptid=910": {
+    "dataset": "course_descriptions",
+    "raw_file": "raw/course_descriptions/courses_910.html",
+    "text_hash": "440fe9661803cc5a72cb6bc5d9a1999666eb01b7c4dc1d754be6b088aa180bf9",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:36"
+  },
+  "https://web2.aabu.edu.jo/plan/sec_list.jsp?fac_no=9": {
+    "dataset": "study_plans",
+    "raw_file": "raw/study_plans/plan_sec_list_fac9.html",
+    "text_hash": "f0c3076add37b5da2698b86dd8099140c4956623bdeb7b5c6dac5cde3295b44b",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:39"
+  },
+  "https://web2.aabu.edu.jo/plan/plan_mat.jsp?a=9&b=901&c=2026&d=%D9%83%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA&e=%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%AD%D8%A7%D8%B3%D9%88%D8%A8&f=0&g=0": {
+    "dataset": "study_plans",
+    "raw_file": "raw/study_plans/plan_901_2026.html",
+    "text_hash": "f621eb44b15cc944ff792f0b5a7cab2e4e610e8a87f662c0e526a7ae357a9b21",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:40"
+  },
+  "https://web2.aabu.edu.jo/plan/plan_mat.jsp?a=9&b=902&c=2026&d=%D9%83%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA&e=%D9%86%D8%B8%D9%85%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D8%A7%D8%B3%D9%88%D8%A8%D9%8A%D8%A9&f=0&g=0": {
+    "dataset": "study_plans",
+    "raw_file": "raw/study_plans/plan_902_2026.html",
+    "text_hash": "0af2aacee8ccf3d48f58141e0959a88f94a0848f63023826dd9d741bd9f83b28",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:42"
+  },
+  "https://web2.aabu.edu.jo/plan/plan_mat.jsp?a=9&b=903&c=2026&d=%D9%83%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA&e=%D8%A7%D9%84%D8%AD%D8%A7%D8%B3%D9%88%D8%A8%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A&f=0&g=0": {
+    "dataset": "study_plans",
+    "raw_file": "raw/study_plans/plan_903_2026.html",
+    "text_hash": "0654636fec8f71b501b6d10dba6970a70e0ef5dbbb487026ada6a838294f8b37",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:44"
+  },
+  "https://web2.aabu.edu.jo/plan/plan_mat.jsp?a=9&b=904&c=2026&d=%D9%83%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA&e=%D9%86%D8%B8%D9%85%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%AF%D8%A7%D8%B1%D9%8A%D8%A9&f=0&g=0": {
+    "dataset": "study_plans",
+    "raw_file": "raw/study_plans/plan_904_2026.html",
+    "text_hash": "d3fb86821c50b092e0e962173f59fec6565829ee6d49c80ef7f92f1099ca8143",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:46"
+  },
+  "https://web2.aabu.edu.jo/plan/plan_mat.jsp?a=9&b=905&c=2026&d=%D9%83%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA&e=%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9&f=0&g=0": {
+    "dataset": "study_plans",
+    "raw_file": "raw/study_plans/plan_905_2026.html",
+    "text_hash": "ee338f1bab0adfbcb62c577579e7aed7a01c06209eb7d363fd60f76fae04c4a6",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:48"
+  },
+  "https://web2.aabu.edu.jo/plan/plan_mat.jsp?a=9&b=906&c=2026&d=%D9%83%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA&e=%D8%A7%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A&f=0&g=0": {
+    "dataset": "study_plans",
+    "raw_file": "raw/study_plans/plan_906_2026.html",
+    "text_hash": "4f39d92a43ccbff754b0a87a14bfed49c7f8348d8813ed698f2452232294aed1",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:50"
+  },
+  "https://web2.aabu.edu.jo/plan/plan_mat.jsp?a=9&b=907&c=2026&d=%D9%83%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA&e=%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A%D8%A9&f=0&g=0": {
+    "dataset": "study_plans",
+    "raw_file": "raw/study_plans/plan_907_2026.html",
+    "text_hash": "e054efe73632e5b28a1e64fd0d6aee53e33d51af42ed4b37b7648e8d5cac8068",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:52"
+  },
+  "https://web2.aabu.edu.jo/plan/plan_mat.jsp?a=9&b=908&c=2026&d=%D9%83%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA&e=%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A&f=0&g=0": {
+    "dataset": "study_plans",
+    "raw_file": "raw/study_plans/plan_908_2026.html",
+    "text_hash": "d8adabf6e1794aa41954577fca8fa6a9f435731408d8d699475508f5d3b1ff94",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:54"
+  },
+  "https://web2.aabu.edu.jo/plan/plan_mat.jsp?a=9&b=909&c=2026&d=%D9%83%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA&e=%D9%86%D8%B8%D9%85%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9&f=0&g=0": {
+    "dataset": "study_plans",
+    "raw_file": "raw/study_plans/plan_909_2026.html",
+    "text_hash": "3d67e902a9c7bd7ab1f53a396aa63e8ad55e52abd4187cb352b58ca3a214896e",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:56"
+  },
+  "https://web2.aabu.edu.jo/plan/plan_mat.jsp?a=9&b=910&c=2026&d=%D9%83%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA&e=%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84&f=0&g=0": {
+    "dataset": "study_plans",
+    "raw_file": "raw/study_plans/plan_910_2026.html",
+    "text_hash": "286dd6fc509bc9c1e2552734b64bad6fb7012253c889416787604e1aa53d319d",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:27:58"
+  },
+  "https://aabu.edu.jo/AR/Pages/AllAnnouncements.aspx": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/list_university.html",
+    "text_hash": "d70c799f91e74ed431e565df82da32f7a99696fbd42eac6deccdb2b58af3757c",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:01"
+  },
+  "https://aabu.edu.jo/ar/Departments/registrationunit/Pages/Announcements.aspx": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/list_registration.html",
+    "text_hash": "741026206c31913656e18cd7f02a9d78d4cfe0c61b64c457b3185a2e895ee9ad",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:02"
+  },
+  "https://aabu.edu.jo/AR/DeanShips/StudentAffairs/Pages/NewsAndAnnouncements.aspx": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/list_student_affairs.html",
+    "text_hash": "248a909621bb9477bf1232b593516f76ef28fae1369ac4ed94fc15491f283e78",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:04"
+  },
+  "https://aabu.edu.jo/AR/Departments/finance/Pages/Announcements.aspx": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/list_finance.html",
+    "text_hash": "10abfecaf5be04f3228813d569742d5717869ca679b20f5c7aba14d8aded5eca",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:06"
+  },
+  "https://aabu.edu.jo/AR/Pages/AnnouncementsDetails.aspx?ItemId=785": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/announcementsdetails_aspx_itemid_785.html",
+    "text_hash": "abb0a6470da40b049df2d3aa0734b309c4a68fb8bce1ab5fa90f0e0987ad7d16",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:08"
+  },
+  "https://aabu.edu.jo/AR/Pages/AnnouncementsDetails.aspx?ItemId=784": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/announcementsdetails_aspx_itemid_784.html",
+    "text_hash": "dfa01e2ce67c0ba722a415ab2d1382b7276d453c6bd8dd4b2271cb10012d54de",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:13"
+  },
+  "https://aabu.edu.jo/AR/Pages/AnnouncementsDetails.aspx?ItemId=783": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/announcementsdetails_aspx_itemid_783.html",
+    "text_hash": "57cd27f79c17b67c82cc17916e323bf9aa9c34b45376b2697d299b7e52303634",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:15"
+  },
+  "https://aabu.edu.jo/AR/Pages/AnnouncementsDetails.aspx?ItemId=782": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/announcementsdetails_aspx_itemid_782.html",
+    "text_hash": "a28eb90ae0e1a76b4678b133c393a79b1020dc7c0aa7358cd3e46566db926a67",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:17"
+  },
+  "https://aabu.edu.jo/AR/Pages/AnnouncementsDetails.aspx?ItemId=781": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/announcementsdetails_aspx_itemid_781.html",
+    "text_hash": "23c368c1c96c527cca2e1e9ac49c00f50d95a6bdb270203887ae67eb902274b0",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:19"
+  },
+  "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/AnnouncementsDetails.aspx?ItemId=200": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/announcementsdetails_aspx_itemid_200.html",
+    "text_hash": "6f879a55d68acd843c5f1c2aa5d46b346517099be631da58ed2c2bd7de4daa0f",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:21"
+  },
+  "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/AnnouncementsDetails.aspx?ItemId=199": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/announcementsdetails_aspx_itemid_199.html",
+    "text_hash": "b2ae45fe29753d6877ca8cb70e439d77f5b9f5ed43ea1a1ddad92799fa9cc233",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:25"
+  },
+  "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/AnnouncementsDetails.aspx?ItemId=198": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/announcementsdetails_aspx_itemid_198.html",
+    "text_hash": "b2c58d24a45413351f30596e8d89ad70c1055e850c8fffb7ef6e8c6664ba55ba",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:28"
+  },
+  "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/AnnouncementsDetails.aspx?ItemId=197": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/announcementsdetails_aspx_itemid_197.html",
+    "text_hash": "3ff5a5587c46e30074eb9948b58c58c7426ff61358ee09898440ddd312ce188b",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:32"
+  },
+  "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/AnnouncementsDetails.aspx?ItemId=196": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/announcementsdetails_aspx_itemid_196.html",
+    "text_hash": "ebddbf0c441212077a309d294a64c252fff3f41d4136a05f70dda4da94de3077",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:37"
+  },
+  "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/AnnouncementsDetails.aspx?ItemId=195": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/announcementsdetails_aspx_itemid_195.html",
+    "text_hash": "a5b4d125acd5699f4e3a8855c0cc34d005ff53940973130287d1d568ebdb1fa0",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:42"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/NewsDetails.aspx?ItemId=63": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/newsdetails_aspx_itemid_63.html",
+    "text_hash": "9470d7a2cba826b2b12f84c0cde90e1c9ef2396a8b4f9e4735715cb265cacf5a",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:46"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/NewsDetails.aspx?ItemId=62": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/newsdetails_aspx_itemid_62.html",
+    "text_hash": "ca260cb9b1ac5299161dae163f338310be5048b8fce505c50ee0c7b71fcf32e9",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:48"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/NewsDetails.aspx?ItemId=61": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/newsdetails_aspx_itemid_61.html",
+    "text_hash": "3e5d5aaf5d00b7c7070a9ca315d154e91df5b37c7c633ed07cceb27f11b5fbcb",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:50"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/NewsDetails.aspx?ItemId=57": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/newsdetails_aspx_itemid_57.html",
+    "text_hash": "7a1e41fba7048dcb573a0e13327a06abc0c3757dc2995d62ca846183aa7acd1a",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:52"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/NewsDetails.aspx?ItemId=58": {
+    "dataset": "announcements",
+    "raw_file": "raw/announcements/newsdetails_aspx_itemid_58.html",
+    "text_hash": "3443e993cba9a7590710463ef70a12c667c64954e80b3dba20c3d2fbb74b0ba1",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:54"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CS/Pages/DepartmentBrief.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/departmentbrief_aspx.html",
+    "text_hash": "e88eeb20adaf51c57fdba47c36e0302f004621784bfa35ee15debad675f5d7d4",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:56"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CS/Pages/Mission.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/mission_aspx.html",
+    "text_hash": "35a61bc6498c52cfd9a1ca4c1e2b95d120d2a53d3ff592143f9ff526004849d4",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:28:58"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CS/Pages/Objectives.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/objectives_aspx.html",
+    "text_hash": "9ea4fc9692af322e6db4b3cdec130fcc587a611f6d4ae44d221b1efaa10a2014",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:29:00"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/programstudyplan.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/programstudyplan_aspx.html",
+    "text_hash": "eff067a4110bd835188873fc4c0b183f2aa73c8abca3d10797d484aecb5992f6",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:29:02"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/aboutprog.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/aboutprog_aspx.html",
+    "text_hash": "a2b05a7e1bf56fd61f28437f85aa9ac5baa29b68af4af9c1519294dccccfec21",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:29:37"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/progvisionandmission.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/progvisionandmission_aspx.html",
+    "text_hash": "037a2bf72689ed8d02b4f5c0bb9ff6d454e76ffecca57e436c91d9661ccff60c",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:29:39"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/peos.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/peos_aspx.html",
+    "text_hash": "5e94e9e45a43148bcee7ef81e1492eb4f8ad440a545e7ecb406c28b06ddccd54",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:29:41"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/learningoutcomes.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/learningoutcomes_aspx.html",
+    "text_hash": "88f7ced15362e669154240b57553f8c3ccf6497f47fe913eec7027c09ed5e8f7",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:29:43"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/admisionrequirements.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/admisionrequirements_aspx.html",
+    "text_hash": "6d2caaa57538a6eff243e3161676d9846c0cbe07f74b0ff9fae2d70a39bc1271",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:29:45"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/teachingstrategiesandmethods.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/teachingstrategiesandmethods_aspx.html",
+    "text_hash": "a4bb7961ff2a6fc8b411cbe8f28745ab783ca7634dbacd0a87c6fd5157141651",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:29:47"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/evaluationmethods.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/evaluationmethods_aspx.html",
+    "text_hash": "fb424ae0392a0243bb216bc689f4a41d5fb27a343ff549a72108d2e79509f5bb",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:29:51"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/bachelorprog.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/bachelorprog_aspx.html",
+    "text_hash": "5beb7e54ebc89d0077dd87797ff4f435544170c46cb9dcf2de022895af8316e4",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:29:55"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/masterprogs.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/masterprogs_aspx.html",
+    "text_hash": "5d56bc2ef60bfff097ff69db9378cab0d05c7c1d292aabf743a324e2535ae59e",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:29:57"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cs/pages/studyplans.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/studyplans_aspx.html",
+    "text_hash": "1c857b54fab50dbc06705835cf31c6ba3105db2080d5daafd4d74aab48ffc6a4",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:29:59"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/boardsandcommitees.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/boardsandcommitees_aspx.html",
+    "text_hash": "739ee8cbc85c76c7710c8641a6afce2ea8ce76f1684935fb14d3fb38d2bc9c3f",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:30:09"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/scientefictheses.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/scientefictheses_aspx.html",
+    "text_hash": "e105138e37ac1eed4848ec08f9425996fb4d0ba39a5e783423b840cbfd46a25d",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:30:11"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CS/Pages/academicstaffresearchs.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/academicstaffresearchs_aspx.html",
+    "text_hash": "7d48e3f7f14fa84ee64fc84237b9fdf468813012b2087d1fd660b435200f5e54",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:30:13"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CS/Pages/researchprojects.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/researchprojects_aspx.html",
+    "text_hash": "52da36b580ea6c9222d19c58eb8fd64fee769ee8649431943b98d9d0fc56f871",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:30:15"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/academicadvising.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/academicadvising_aspx.html",
+    "text_hash": "7bb56263aa74b73548e69e45a26451de520798d23d6f382af37435b4f254609e",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:30:17"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CS/Pages/GraduationProjects.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/graduationprojects_aspx.html",
+    "text_hash": "7ff1c3239a691d311ba6734a94be7296144959d7fcfa3f0be9f950b660f0add1",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:30:19"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CS/Pages/Facilities.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/facilities_aspx.html",
+    "text_hash": "641e01e0411f6fb55ba1923d9da52c0bc543db41961b1d065c354785a88b34b6",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:30:21"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CIS/Pages/DepartmentInBrief.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/departmentinbrief_aspx.html",
+    "text_hash": "d90b49eb91a45879e5522ab6e1c042b7484cabc876fd04516f66b8088aa22632",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:30:23"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/visionandmission.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/visionandmission_aspx.html",
+    "text_hash": "89ea505d09c0f476980ad7cdff8bdee717667d8c4b5c512aa794c2d307cd5bb9",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:30:25"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/objectivesandvalues.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/objectivesandvalues_aspx.html",
+    "text_hash": "2665ca69aa7219f8ad23f0feb7001dfb1a4a2660820640655be6c4f0501312ae",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:30:27"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/programstudyplan.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/programstudyplan_aspx.html",
+    "text_hash": "3a263733bbde786948c9acd2017aa51eb5f1428532eaf7fed851ec713a6e966c",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:30:29"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/aboutprog.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/aboutprog_aspx.html",
+    "text_hash": "cf6cc829e25fcad3f411250fce70ac02467f5645468835d3113c0a8c3f292a0d",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:19"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/progvisionandmission.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/progvisionandmission_aspx.html",
+    "text_hash": "ddd07f561e531e10accb1d46a877236d13148b646b9f95889aaa50f10246c4be",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:21"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/peos.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/peos_aspx.html",
+    "text_hash": "a5eb549e469d0aac24597d59882b08f2befef108fe9da584bb5de30172f78fe9",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:23"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/learningoutcomes.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/learningoutcomes_aspx.html",
+    "text_hash": "92fb76e634667fa2994a49ea1eb6fa7cd9acd812d175591e75309b1b3396f556",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:25"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/admisionrequirements.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/admisionrequirements_aspx.html",
+    "text_hash": "2c95c3285df692575018c9edbb736316846a056c405ec1b1763f389653e84fec",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:27"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/teachingstrategiesandmethods.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/teachingstrategiesandmethods_aspx.html",
+    "text_hash": "3b4fc045dacfa3f4487e2de563690b41bc75daf963f24600838922f1ce48129a",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:29"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/bachelorprog.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/bachelorprog_aspx.html",
+    "text_hash": "a4def26b98e20dc56c7f6f47216065e47d609703bef0944ab8df0b11a04056e6",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:33"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/masterprogs.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/masterprogs_aspx.html",
+    "text_hash": "e239e440b0caab6e8c5f18dfcff3e9a2ab711b4d86be3be2d10a58e06ae18d0a",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:35"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/guidenceplans.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/guidenceplans_aspx.html",
+    "text_hash": "cd30a3486e56360dc53468458423a728d9e1009c13ceb88e65e698d2953e9e79",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:37"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cis/pages/facultymember.aspx?typecode=2&main=5&sectiontype=2": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/facultymember_aspx_typecode_2_main_5_sectiontype_2.html",
+    "text_hash": "3a6ea563fcc786c4add60e05ee6f61bd7cf6babf9ae0cacd73c4a779162f34e4",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:43"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/boardsandcommitees.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/boardsandcommitees_aspx.html",
+    "text_hash": "2d3c49b1b29e2c4038ca54caed68b8a366959be072ce119cca88ec900e4f55dd",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:45"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/scientefictheses.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/scientefictheses_aspx.html",
+    "text_hash": "129332ff451407c91b0c0fd17aa98c70e3d1aadfd7117b4fcc6d72134f9346d0",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:47"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/academicstaffresearchs.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/academicstaffresearchs_aspx.html",
+    "text_hash": "cc0c3a240269358da21b01f94dc4ecf92e64b6bddd5f2739892460599f9416c5",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:49"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/researchprojects.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/researchprojects_aspx.html",
+    "text_hash": "30638cd72337b7d008b66341dc2d51c7c7356626f923555e6ccfea33893fa590",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:51"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cis/pages/academicadvising.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/academicadvising_aspx.html",
+    "text_hash": "1ada171a42a643de06a294114efa5ed08d3ee5696818dd1b50a84225b4e46f45",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:53"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CIS/Pages/Announcements.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/announcements_aspx.html",
+    "text_hash": "10aa84711bd97ac1f7928fd6324b4e928e562c1b3c1c5c0ec62b49afcd565b82",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:55"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/statistics.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/statistics_aspx.html",
+    "text_hash": "9d7c7fb80e47ffd7fcc366bdba3f039c5b0009fa782d2fca869b46f787dee990",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:57"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CIS/Pages/itcompexam.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/itcompexam_aspx.html",
+    "text_hash": "26e57788c4bf1a6133bc6079992ed8b4688b4064950441b133b7835d17e271e6",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:31:59"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cis/pages/departmentinbrief.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/departmentinbrief_aspx.html",
+    "text_hash": "d90b49eb91a45879e5522ab6e1c042b7484cabc876fd04516f66b8088aa22632",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:01"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/Vision-and-Mission.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/vision_and_mission_aspx.html",
+    "text_hash": "6c55bd61a6c23cfc4f6c1b7c313d959e78d30ffb7c9e6eab533de55b3644e2d0",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:03"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/Objectives-and-Values.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/objectives_and_values_aspx.html",
+    "text_hash": "72bdd40a4a11b319ba83ff6ff83eb95cc3d0aac78352b9856b81bb8ad7d05dd2",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:05"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/programStudyPlan.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/programstudyplan_aspx.html",
+    "text_hash": "994d6514492b75273859a096daf7e430998a6551759a97508e772a96ed612d9a",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:07"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/aboutProgram.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/aboutprogram_aspx.html",
+    "text_hash": "4abbb3ae550d8d9b69f82ff187119a73ef80643df80509f4fef653adc5acdc33",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:21"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/ProgVisionandMision.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/progvisionandmision_aspx.html",
+    "text_hash": "543f4d6891999cad599d39e2825bcd14eb4bd9a84518e27ffca769551ae0049e",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:23"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/Peos.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/peos_aspx.html",
+    "text_hash": "5e4fe9c5055c6f7a1bf151787359a11220ff8c6bac68598fadafb5d0808c203c",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:25"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/LearningOutcomes.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/learningoutcomes_aspx.html",
+    "text_hash": "11d479e71dbe3eb8a273a6378da91826474820b13e986b1404b33721b41a8bf5",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:27"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/admisionReq.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/admisionreq_aspx.html",
+    "text_hash": "4ca7965d801a6703bd93f8a179cccb74fa06438ae2f792af2bd15e0106a50250",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:29"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/TeachingStraandmeth.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/teachingstraandmeth_aspx.html",
+    "text_hash": "c70eafe0358b3af797f40352ab66824b3837fc8c002a7acad0942a06d6a29532",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:31"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/EvaluationMethods.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/evaluationmethods_aspx.html",
+    "text_hash": "0fcdbb8fc05f0a2cdb6bec93fff5f9c5b5144859cf926a2046cfcb88967d6177",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:33"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/bachelorProg.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/bachelorprog_aspx.html",
+    "text_hash": "576589e81e7d5538f566214256b44e77f36def7d8c0b07a64284d08072c2f8c0",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:35"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/Program-Guide.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/program_guide_aspx.html",
+    "text_hash": "17a9d6ab8aee9e1ee328fa8021e82bb91755a9fff041653c1be4239916aefa4a",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:37"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/scienteficTheses.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/scientefictheses_aspx.html",
+    "text_hash": "3a9ed65dca2df6f6c4a7364fa9bd175861ff0ea76b90edb07f2a6b6878302b6d",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:41"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/AcademicStaffResearches.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/academicstaffresearches_aspx.html",
+    "text_hash": "fa45b0b690c3081c831c7dc9cb3d63df9be5f04eadff8bb4fbcf8451ceaf10b2",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:43"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/ResearchProjects.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/researchprojects_aspx.html",
+    "text_hash": "904da2b6272867c550a0dbdb0f1ca20c16bf5169fab21cadabd45548cc1b6c85",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:45"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/AcademicAdvising.aspx": {
+    "dataset": "department_pages",
+    "raw_file": "raw/department_pages/academicadvising_aspx.html",
+    "text_hash": "7796a3dc3df0cc3e4120bacbf304c79cd6d33c23af70ccc03aaa2d7ed04d1c07",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:47"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/FacultyBrief.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/facultybrief_aspx.html",
+    "text_hash": "20126b748f93c4eb83d5513128ce744e9c6112be991b955723496337f885ce35",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:49"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/Mission.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/mission_aspx.html",
+    "text_hash": "c7207531a865f6a99868e8e225f229a7396fc380ac2aeedc12fb897be197530b",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:51"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/undergraduateprogs.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/undergraduateprogs_aspx.html",
+    "text_hash": "35ed8d6f0aea6c20ecc502aff535157eaeb6d542919fb623d06e395943bd88e8",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:53"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/masterprogs.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/masterprogs_aspx.html",
+    "text_hash": "fb16c1f3db78d5787d7c012d9f8c2545724a21990d8f9c22580db441382a124a",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:55"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/collegecommittees.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/collegecommittees_aspx.html",
+    "text_hash": "fec880ea881b3502db71bd46c469102ee695cf8041bc41653d54c5024990702f",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:57"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/faculityboard.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/faculityboard_aspx.html",
+    "text_hash": "383760f716405b5d42baad4a37a6928756fdcdea276aa818d1b4d87c598014cf",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:32:59"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/statistics.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/statistics_aspx.html",
+    "text_hash": "558a56b0b0d162988667d4bf3f06d1ceee105f1998d8f8d042f690814f83a3f8",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:33:01"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/Contactus.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/contactus_aspx.html",
+    "text_hash": "10aff2bd25dbd015a522b58b8f7c87fd793148b765f725ab1159fa65d4c5efbd",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:33:03"
+  },
+  "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/InstructionsMove.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/instructionsmove_aspx.html",
+    "text_hash": "0b76319aced095e3dcf7acb28a25fdc368d7b64996bcc7c16af41936613d06f4",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:33:05"
+  },
+  "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/PapersRequired.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/papersrequired_aspx.html",
+    "text_hash": "b64a3dc509eaaf66d4cc4bee74e25ad024fe92ff44ab23864262d52eab4aeac2",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:33:07"
+  },
+  "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/Guidelines.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/guidelines_aspx.html",
+    "text_hash": "aae56194d1fcfc15a0ea26e434a1fccab9f647f1b3ae2954a5f47d58b6ad039e",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:33:09"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CS/Pages/Forms.aspx": {
+    "dataset": "student_forms",
+    "raw_file": "raw/student_forms/forms_901.html",
+    "text_hash": "d2798fe1b742217e3fd45a4dcca34d9b77d7233544bc236f8695f7214b973987",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:33:20"
+  },
+  "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CIS/Pages/StudentsForms.aspx": {
+    "dataset": "student_forms",
+    "raw_file": "raw/student_forms/forms_902.html",
+    "text_hash": "3d6e1b3c610a0a038f4a764c626a583601f74e470ca520d0bf3617ff0bd7c724",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:34:18"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/DSAI/Pages/Forms.aspx": {
+    "dataset": "student_forms",
+    "raw_file": "raw/student_forms/forms_908.html",
+    "text_hash": "ea71764608f8132a07bffa4c6427699edcb0eb2e6d61ee377b98ed63d8ae3dcd",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:34:48"
+  },
+  "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/forms.aspx": {
+    "dataset": "student_forms",
+    "raw_file": "raw/student_forms/forms_college.html",
+    "text_hash": "3e730dc0475a0bc4d19827ffe7bff764276c1d32bbbc449e240deb2d2c310305",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:34:56"
+  },
+  "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/Forms.aspx": {
+    "dataset": "student_forms",
+    "raw_file": "raw/student_forms/forms_registration.html",
+    "text_hash": "e516857b7302d0d50c71554a8705d802bb44220de1a4fe1c4b75be7d910d5a20",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:35:02"
+  },
+  "https://aabu.edu.jo/AR/Departments/legalaffairs/Pages/Students.aspx": {
+    "dataset": "regulations",
+    "raw_file": "raw/regulations/legal_students.html",
+    "text_hash": "a8ce8a0b2a529e04808758857d48b96c293d8861ade6b71c5e97591f51a5a7b8",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:37:06"
+  },
+  "https://aabu.edu.jo/AR/Departments/legalaffairs/Pages/Degrees.aspx": {
+    "dataset": "regulations",
+    "raw_file": "raw/regulations/legal_degrees.html",
+    "text_hash": "52edb2394b579ba0406a5a48865f9edf563fbf1d3472d28158e04ed90d49b0ec",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:37:08"
+  },
+  "https://aabu.edu.jo/AR/Departments/legalaffairs/Pages/Laws.aspx": {
+    "dataset": "regulations",
+    "raw_file": "raw/regulations/legal_laws.html",
+    "text_hash": "c69bf0a04ce19585a525e5a9fadaf2f847d9b37b958eb871d8b3f33b8105c619",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:37:10"
+  },
+  "https://aabu.edu.jo/AR/Departments/legalaffairs/Pages/financialaffairs.aspx": {
+    "dataset": "regulations",
+    "raw_file": "raw/regulations/legal_financial.html",
+    "text_hash": "08c1abdf5044cec439671c564ca0f45d95bb3156802e10db18a4bc43943087b2",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:37:12"
+  },
+  "https://aabu.edu.jo/AR/Departments/legalaffairs/Pages/Misc.aspx": {
+    "dataset": "regulations",
+    "raw_file": "raw/regulations/legal_misc.html",
+    "text_hash": "25ec05b7ef3d3c0ffaa9f980e660ce4d100939d8a173fcf76e64a25772a57e6d",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:37:14"
+  },
+  "https://aabu.edu.jo/ar/Departments/finance/Pages/hourfeesforundergraduate.aspx": {
+    "dataset": "fees",
+    "raw_file": "raw/fees/fees_hourfeesforundergraduate_aspx.html",
+    "text_hash": "e9d4478f74b5633e410dedbd24e888526dcb9275c697201e7f55c4b1517d3d4e",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-19T09:37:16"
+  }
+}
