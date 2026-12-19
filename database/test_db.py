@@ -129,8 +129,12 @@ def test_database():
 
             stats = db.get_statistics(admin)
 
-            assert stats["documents"] == 47
-            assert stats["chunks"] == 312
+            with open(Path(__file__).resolve().parent.parent / "data_collection" / "corpus" / "documents.jsonl", encoding="utf-8") as file:
+                expected_documents = sum(1 for line in file if line.strip())
+            assert stats["documents"] == expected_documents
+            with open(Path(__file__).resolve().parent.parent / "data_collection" / "preprocessed" / "chunks.jsonl", encoding="utf-8") as file:
+                expected_chunks = sum(1 for line in file if line.strip())
+            assert stats["chunks"] == expected_chunks
 
             print("PASS: Knowledge base statistics")
 

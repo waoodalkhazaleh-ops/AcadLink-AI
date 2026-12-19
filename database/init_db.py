@@ -4,7 +4,9 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "acadlink.db"
-DATA_DIR = BASE_DIR.parent / "preprocessing" / "output"
+DATA_DIR = BASE_DIR.parent / "data_collection"
+CORPUS_PATH = DATA_DIR / "corpus" / "documents.jsonl"
+CHUNKS_PATH = DATA_DIR / "preprocessed" / "chunks.jsonl"
 
 
 def init_db():
@@ -170,125 +172,62 @@ def init_db():
 
         """)
 
-        catalog = json.loads(
-            (DATA_DIR / "documents_catalog.json")
-            .read_text(encoding="utf-8")
-        )
-
-        for doc in catalog["documents"]:
-
-            conn.execute("""
-                INSERT INTO documents (
-                    doc_uid,
-                    document_title,
-                    category,
-                    source_url,
-                    verification_status,
-                    metadata
-                )
-                VALUES (?, ?, ?, ?, ?, ?)
-                ON CONFLICT(doc_uid) DO NOTHING
-            """, (
-                doc["doc_uid"],
-                doc["document_title"],
-                doc.get("category"),
-                doc.get("source_url"),
-                doc.get("verification_status"),
-                json.dumps(doc, ensure_ascii=False)
-            ))
-
-        with (DATA_DIR / "chunks.jsonl").open(
-            encoding="utf-8"
-        ) as file:
-
+        # The new corpus uses kb_id instead of doc_uid.
+        # Keep all corpus records for traceability, including excluded records.
+        with CORPUS_PATH.open(encoding="utf-8") as file:
             for line in file:
-
                 if not line.strip():
                     continue
-
-                chunk = json.loads(line)
-
+                doc = json.loads(line)
+                status = doc.get("effective_status") or doc.get("verification_status")
+                metadata = json.dumps(doc, ensure_ascii=False)
+                values = (
+                    doc["kb_id"], doc["title"], doc.get("category"),
+                    doc.get("source_url"), status, metadata
+                )
                 conn.execute("""
-                    INSERT INTO chunks (
-                        chunk_id,
-                        doc_uid,
-                        text,
-                        text_normalized,
-                        category,
-                        verification_status,
-                        needs_review,
-                        metadata
-                    )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                    ON CONFLICT(chunk_id) DO NOTHING
+                    INSERT INTO documents (
+                        doc_uid, document_title, category, source_url,
+                        verification_status, metadata
+                    ) VALUES (?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(doc_uid) DO NOTHING
+                """, values)
+
+                # The first version contains the corpus text, not joined chunks.
+                conn.execute("""
+                    INSERT INTO document_versions (
+                        doc_uid, version_number, document_title,
+                        category, source_url, verification_status,
+                        content, metadata, updated_by
+                    ) VALUES (?, 1, ?, ?, ?, ?, ?, ?, NULL)
+                    ON CONFLICT(doc_uid, version_number) DO NOTHING
                 """, (
-                    chunk["chunk_id"],
-                    chunk["doc_uid"],
-                    chunk["text"],
-                    chunk["text_normalized"],
-                    chunk.get("category"),
-                    chunk.get("verification_status"),
-                    int(chunk.get("needs_review", False)),
-                    json.dumps(
-                        chunk,
-                        ensure_ascii=False
-                    )
+                    doc["kb_id"], doc["title"], doc.get("category"),
+                    doc.get("source_url"), status, doc.get("text") or "",
+                    metadata
                 ))
 
-        documents = conn.execute("""
-            SELECT
-                doc_uid,
-                document_title,
-                category,
-                source_url,
-                verification_status,
-                metadata
-            FROM documents
-            WHERE NOT EXISTS (
-                SELECT 1
-                FROM document_versions
-                WHERE document_versions.doc_uid =
-                      documents.doc_uid
-            )
-        """).fetchall()
-
-        for doc in documents:
-
-            chunks = conn.execute("""
-                SELECT text
-                FROM chunks
-                WHERE doc_uid = ?
-                ORDER BY rowid
-            """, (doc[0],)).fetchall()
-
-            content = "\n\n".join(
-                chunk[0] for chunk in chunks
-            )
-
-            conn.execute("""
-                INSERT INTO document_versions (
-                    doc_uid,
-                    version_number,
-                    document_title,
-                    category,
-                    source_url,
-                    verification_status,
-                    content,
-                    metadata,
-                    updated_by
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """, (
-                doc[0],
-                1,
-                doc[1],
-                doc[2],
-                doc[3],
-                doc[4],
-                content,
-                doc[5],
-                None
-            ))
+        # Only the prepared retrieval chunks are imported.
+        with CHUNKS_PATH.open(encoding="utf-8") as file:
+            for line in file:
+                if not line.strip():
+                    continue
+                chunk = json.loads(line)
+                status = chunk.get("effective_status") or chunk.get("verification_status")
+                if status not in ("Verified", "Pending"):
+                    raise ValueError("Unexpected retrieval chunk status: " + str(status))
+                conn.execute("""
+                    INSERT INTO chunks (
+                        chunk_id, doc_uid, text, text_normalized, category,
+                        verification_status, needs_review, metadata
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(chunk_id) DO NOTHING
+                """, (
+                    chunk["chunk_id"], chunk["kb_id"], chunk["text"],
+                    " ".join(chunk["tokens"]), chunk.get("category"),
+                    status, int(status != "Verified"),
+                    json.dumps(chunk, ensure_ascii=False)
+                ))
 
         conn.commit()
 
