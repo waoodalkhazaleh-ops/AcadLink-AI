@@ -1,11 +1,14 @@
 import streamlit as st
 import sys
+import base64
+import streamlit.components.v1 as components
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "database"))
 
 import db_manager as db
+import account_requests as accounts
 
 
 # Page configuration
@@ -17,66 +20,83 @@ st.set_page_config(
 )
 
 
-# Interface design
+# Shared visual theme and supplied university photographs.
+ASSETS = Path(__file__).resolve().parent / "assets"
+st.markdown("<style>" + (ASSETS / "theme.css").read_text(encoding="utf-8") + "</style>", unsafe_allow_html=True)
 
-st.markdown("""
-<style>
+def asset_url(name):
+    path = ASSETS / name
+    mime = "image/png" if path.suffix == ".png" else "image/webp"
+    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
 
-.stApp {
-    background-color: #f0f4f8;
-    color: #123347;
-}
+def brand():
+    st.markdown("""
+    <div class="brand">
+      <div class="brand-name">AcadLink–AI</div>
+      <div class="brand-sub">جامعة آل البيت<br>قسم علم البيانات والذكاء الاصطناعي</div>
+    </div>""", unsafe_allow_html=True)
 
-h1, h2, h3 {
-    color: #123347 !important;
-}
+def team():
+    st.markdown("""
+    <div class="team"><h3>فريق التطوير</h3>
+    <div class="team-names"><span>وعود الخزاعلة</span><span>شهد غفار</span><span>هالة ابوشندي</span><span>مريم غزاوي</span></div></div>
+    """, unsafe_allow_html=True)
 
-[data-testid="stSidebar"] {
-    background-color: #e2eaf2;
-}
+def guide():
+    st.subheader("دليل الاستخدام")
+    st.markdown("""
+    <style>
+    .guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;direction:rtl;margin:4px 0 8px;}
+    .guide-step{padding:12px 14px;border:1px solid #d6c6af;border-radius:12px;background:#fffdf8;text-align:right;}
+    .guide-step b{color:#073d39;display:block;margin-bottom:4px;}
+    .guide-step span{color:#52665c;font-size:14px;line-height:1.55;}
+    @media(max-width:700px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    </style>
+    <div class="guide-grid">
+      <div class="guide-step"><b>١. تسجيل الدخول</b><span>ادخل بحسابك أو اطلب إنشاء حساب.</span></div>
+      <div class="guide-step"><b>٢. المحادثة</b><span>اكتب استفسارك أو أرسل طلبًا لرئيسة القسم.</span></div>
+      <div class="guide-step"><b>٣. متابعة الطلب</b><span>تابع الحالة واقرأ الرد من صفحة طلباتي.</span></div>
+      <div class="guide-step"><b>٤. الإعلانات</b><span>اطّلع على أحدث تنبيهات القسم.</span></div>
+    </div>
+    """, unsafe_allow_html=True)
+    components.html("""
+    <div dir="rtl" style="font-family:Segoe UI,Tahoma,sans-serif">
+    <button id="speak" style="background:#073d39;color:white;border:none;padding:12px 19px;border-radius:10px;cursor:pointer;font-size:15px">🔊 استمع إلى الدليل</button>
+    <button id="stop" style="background:#f8f3eb;color:#073d39;border:1px solid #ae884e;padding:12px;border-radius:10px;cursor:pointer">إيقاف</button>
+    <p id="note" style="color:#635944;font-size:12px"></p>
+    <script>
+    const note=document.getElementById("note");
+    document.getElementById("speak").onclick=()=>{
+      if(!("speechSynthesis" in window)){note.textContent="المتصفح لا يدعم القراءة الصوتية. اقرأ الدليل أعلاه.";return;}
+      const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("ar"));
+      if(!v){note.textContent="لا يوجد صوت عربي متاح في المتصفح. اقرأ الدليل أعلاه.";return;}
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance("أهلاً بك في أكاد لينك. سجّل الدخول، ثم اكتب استفسارك الأكاديمي. إذا كنت تحتاج إلى قرار من رئيسة القسم، أرسل طلباً من القائمة. تابع حالة طلبك من صفحة طلباتي، وراجع الإعلانات الأكاديمية.");
+      u.lang=v.lang;u.voice=v;u.rate=0.9;u.onerror=()=>note.textContent="تعذر تشغيل الصوت. اقرأ الدليل أعلاه.";
+      speechSynthesis.speak(u);
+    };
+    document.getElementById("stop").onclick=()=>{if("speechSynthesis" in window)speechSynthesis.cancel();};
+    </script></div>""", height=65)
 
-[data-testid="stForm"] {
-    background-color: white;
-    border-radius: 16px;
-    padding: 25px;
-    border: 1px solid #dbe3ec;
-}
-
-.stButton button,
-.stFormSubmitButton button {
-    background-color: #123347;
-    color: white;
-    border-radius: 10px;
-    border: none;
-    min-height: 42px;
-}
-
-.stButton button:hover,
-.stFormSubmitButton button:hover {
-    background-color: #24617c;
-    color: white;
-}
-
-[data-testid="stMetric"] {
-    background-color: white;
-    padding: 20px;
-    border-radius: 14px;
-    border: 1px solid #dbe3ec;
-}
-
-[data-testid="stChatMessage"],
-[data-testid="stExpander"] {
-    background-color: white;
-    border-radius: 12px;
-}
-
-[data-testid="stWidgetLabel"] p {
-    color: #123347;
-}
-
-</style>
-""", unsafe_allow_html=True)
-
+def hero():
+    campus=asset_url("university.webp")
+    mascot=asset_url("mascot-art.png")
+    st.markdown(f"""
+    <section class="hero">
+      <div class="campus-photo" role="img" aria-label="بوابة جامعة آل البيت" style="background-image:url('{campus}')"></div>
+      <div class="hero-content">
+        <div class="mascot" role="img" aria-label="المرشد الأكاديمي الآلي" style="background-image:url('{mascot}')"></div>
+        <div class="hero-text"><span class="eyebrow">أهلاً بك في AcadLink-AI</span>
+        <h1>رحلتك الأكاديمية، بذكاء</h1>
+        <p>المساعد الأكاديمي لقسم علم البيانات والذكاء الاصطناعي. اطرح استفسارك، تواصل مع رئيسة القسم، وتابع طلباتك الأكاديمية.</p></div>
+      </div>
+    </section>
+    <div class="services">
+      <div class="service"><div class="service-icon">◌</div><strong>المحادثة الأكاديمية</strong><small>اسأل عن المعلومات الأكاديمية</small></div>
+      <div class="service"><div class="service-icon">✎</div><strong>إرسال طلب</strong><small>تواصل مع رئيسة القسم</small></div>
+      <div class="service"><div class="service-icon">✓</div><strong>متابعة الطلبات</strong><small>تابع الحالات والردود</small></div>
+      <div class="service"><div class="service-icon">◎</div><strong>الإعلانات</strong><small>اطلع على تنبيهات القسم</small></div>
+    </div>""", unsafe_allow_html=True)
 
 # Session management
 
@@ -112,68 +132,76 @@ def notify(message):
 # Login page
 
 def login_page():
-
-    left, center, right = st.columns([1, 2, 1])
-
-    with center:
-
-        st.markdown("""
-        <div style="
-            text-align:center;
-            background-color:#123347;
-            color:white;
-            padding:30px;
-            border-radius:16px;
-            margin-bottom:20px;
-        ">
-            <div style="font-size:45px;">🎓</div>
-            <div style="font-size:32px;font-weight:bold;">
-                AcadLink-AI
-            </div>
-            <p>المساعد الأكاديمي الذكي</p>
-            <p>جامعة آل البيت</p>
-            <p>قسم علم البيانات والذكاء الاصطناعي</p>
-        </div>
-        """, unsafe_allow_html=True)
-
-        with st.form("login_form"):
-
-            st.subheader("تسجيل الدخول")
-
-            university_id = st.text_input(
-                "الرقم الجامعي أو المعرّف الوظيفي"
-            )
-
-            password = st.text_input(
-                "كلمة المرور",
-                type="password"
-            )
-
-            submitted = st.form_submit_button(
-                "تسجيل الدخول",
-                use_container_width=True
-            )
-
-            if submitted:
-
-                if not university_id.strip() or not password:
-                    st.warning("يرجى إدخال جميع البيانات")
-
-                else:
-
-                    user = db.login(
-                        university_id.strip(),
-                        password
-                    )
-
-                    if user:
-                        st.session_state.user = user
-                        st.rerun()
-
+    brand()
+    hero()
+    left, right = st.columns([1, 1], gap="large")
+    with right:
+        st.subheader("بوابة الدخول")
+        login_tab, signup_tab = st.tabs(["تسجيل الدخول", "طلب إنشاء حساب"])
+        with login_tab:
+            with st.form("login_form"):
+                university_id = st.text_input("الرقم الجامعي أو معرّف رئيسة القسم")
+                password = st.text_input("كلمة المرور الخاصة بالمشروع", type="password")
+                if st.form_submit_button("تسجيل الدخول", use_container_width=True):
+                    if not university_id.strip() or not password:
+                        st.warning("يرجى إدخال جميع البيانات")
                     else:
-                        st.error("بيانات الدخول غير صحيحة")
+                        user = db.login(university_id.strip(), password)
+                        if user:
+                            st.session_state.user = user
+                            st.rerun()
+                        else:
+                            st.error("تعذر تسجيل الدخول. تحققي من البيانات أو اعتماد الحساب.")
+        with signup_tab:
+            st.info("حساب مستقل عن بوابة الجامعة. يتم تفعيله بعد أن تتحقق رئيسة القسم من هويتك وتعتمد الطلب.")
+            with st.form("signup_form", clear_on_submit=True):
+                name = st.text_input("الاسم الكامل")
+                uid = st.text_input("الرقم الجامعي", key="signup_uid")
+                pwd = st.text_input("كلمة مرور جديدة للمشروع", type="password", key="signup_pwd")
+                confirm = st.text_input("تأكيد كلمة المرور", type="password", key="signup_confirm")
+                if st.form_submit_button("إرسال طلب إنشاء الحساب", use_container_width=True):
+                    if pwd != confirm:
+                        st.warning("كلمتا المرور غير متطابقتين.")
+                    else:
+                        try:
+                            accounts.submit(uid, name, pwd)
+                            st.success("تم إرسال طلب الحساب. يمكنك تسجيل الدخول بعد اعتماده.")
+                        except ValueError as error:
+                            st.error(str(error))
+        st.caption("لا تستخدم كلمة مرور حسابك الجامعي في هذا النظام.")
+    with left:
+        faculty = asset_url("faculty.webp")
+        st.markdown(f'''<div class="faculty" role="img" aria-label="كلية الأمير الحسين بن عبدالله الثاني لتكنولوجيا المعلومات" style="background-image:url('{faculty}')"></div>''', unsafe_allow_html=True)
+        st.subheader("كليتنا")
+        st.write("كلية الأمير الحسين بن عبدالله الثاني لتكنولوجيا المعلومات")
+    guide()
+    team()
 
-        st.caption("AcadLink-AI | Academic Support System | 2026")
+
+def account_approval_page(admin_id):
+    st.subheader("طلبات إنشاء حسابات الطلاب")
+    st.info("تحققي من هوية الطالب ورقمه الجامعي عبر سجلات القسم المعتمدة قبل الموافقة. لا يعرض النظام كلمات المرور.")
+    rows = accounts.pending(admin_id)
+    if not rows:
+        st.info("لا توجد طلبات حسابات بانتظار الاعتماد.")
+    for row in rows:
+        rid = row["request_id"]
+        with st.expander(f'{row["full_name"]} — {row["university_id"]}'):
+            st.caption(row["created_at"])
+            verified = st.checkbox("تحققت من هوية الطالب ورقمه الجامعي", key=f"verify_account_{rid}")
+            yes, no = st.columns(2)
+            if yes.button("اعتماد الحساب", key=f"approve_{rid}", disabled=not verified):
+                try:
+                    accounts.decide(admin_id, rid, True)
+                    notify("تم اعتماد الحساب.")
+                except (ValueError, PermissionError) as error:
+                    st.error(str(error))
+            if no.button("رفض الطلب", key=f"reject_{rid}"):
+                try:
+                    accounts.decide(admin_id, rid, False)
+                    notify("تم رفض الطلب.")
+                except (ValueError, PermissionError) as error:
+                    st.error(str(error))
 
 
 # Student chat
@@ -370,6 +398,7 @@ def student_page(user):
 
     user_id = user["user_id"]
 
+    brand()
     st.title("المساعد الأكاديمي الذكي")
 
     st.write("أهلًا، " + user["full_name"])
@@ -380,7 +409,8 @@ def student_page(user):
             "المحادثة",
             "إرسال طلب",
             "طلباتي",
-            "الإعلانات الأكاديمية"
+            "الإعلانات الأكاديمية",
+            "دليل الاستخدام وفريق التطوير"
         ],
         key="student_navigation"
     )
@@ -400,6 +430,10 @@ def student_page(user):
     elif page == "الإعلانات الأكاديمية":
 
         student_announcements_page(user_id)
+
+    elif page == "دليل الاستخدام وفريق التطوير":
+        guide()
+        team()
 
 
 # Admin dashboard
@@ -546,12 +580,11 @@ def documents_page(admin_id):
 
         search = st.text_input("البحث عن وثيقة")
 
-        for document in documents:
-
-            if search.lower() not in (
-                document["document_title"].lower()
-            ):
-                continue
+        filtered = [doc for doc in documents if search.casefold() in doc["document_title"].casefold()]
+        page_count = max(1, (len(filtered) + 19) // 20)
+        page_number = st.selectbox("صفحة النتائج", list(range(1, page_count + 1)), key=f"doc_page_{search}")
+        st.caption(f"عدد النتائج: {len(filtered)}")
+        for document in filtered[(page_number - 1)*20:page_number*20]:
 
             with st.expander(document["document_title"]):
 
@@ -946,6 +979,7 @@ def admin_page(user):
 
     admin_id = user["user_id"]
 
+    brand()
     st.title("لوحة تحكم رئيسة القسم")
 
     page = st.sidebar.radio(
@@ -955,7 +989,9 @@ def admin_page(user):
             "إدارة الوثائق",
             "إدارة الإعلانات",
             "إصدارات الوثائق",
-            "مهام إعادة الفهرسة"
+            "مهام إعادة الفهرسة",
+            "طلبات إنشاء الحسابات",
+            "دليل الاستخدام وفريق التطوير"
         ],
         key="admin_navigation"
     )
@@ -979,6 +1015,13 @@ def admin_page(user):
     elif page == "مهام إعادة الفهرسة":
 
         reindex_page(admin_id)
+
+    elif page == "طلبات إنشاء الحسابات":
+        account_approval_page(admin_id)
+
+    elif page == "دليل الاستخدام وفريق التطوير":
+        guide()
+        team()
 
 
 # Main application

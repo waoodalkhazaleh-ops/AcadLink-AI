@@ -1,71 +1,27 @@
-# AcadLink-AI — User Interface
+# AcadLink-AI UI — Academic edition
 
-## Overview
-
-The user interface provides academic support services
-for students and the Head of Department at
-Al al-Bayt University.
-
-## Technologies
-
-- Python
-- Streamlit
-- SQLite
-
-## Student Features
-
-- User authentication.
-- Academic chat interface.
-- Submit academic requests.
-- Track request status.
-- View department replies.
-
-## Head of Department Features
-
-- View student requests.
-- Filter requests by status.
-- Update request status.
-- Respond to student requests.
-- View system statistics.
-
-## Database Integration
-
-The interface connects to the SQLite database
-through the db_manager.py module.
-
-## Installation
-
-Run the following command from the project root:
-
-```bash
-pip install -r user_interface/requirements.txt
-```
-
-## Initialize the Database
-
-```bash
-python database/init_db.py
-```
-
-## Run the Application
-
-```bash
+## Getting started
+Copy both provided folders into the existing project root; merge folders and replace the UI app and README when prompted. Preserve the existing database and backend. Run from the project root:
+```powershell
 python -m streamlit run user_interface/app.py
 ```
+Run database/init_db.py first if the database has not yet been initialized. Existing demo accounts work unchanged. Do not upload acadlink.db or actual student credentials to GitHub.
 
-## Current Status
+## What's new
+- Ivory, emerald and gold interface; original university photos supplied by the team; animated mascot and team attribution.
+- Arabic usage guide; optional browser speech synthesis requires an installed Arabic voice.
+- Student account requests: local account and separate password, pending administrative verification. A new SQLite table account_requests is created when account features are first used. Existing users and their data remain intact.
+- Only authenticated admin users may view or approve requests. Password hashes are not returned in the review listing. Approval creates a student account; rejection removes the pending request. The department must independently validate the student identity against authorized records.
+- Pagination for document browsing.
 
-- Database integration: Completed.
-- Authentication prototype: Completed.
-- Request management: Tested.
-- User interface design: Implemented.
-- Official university authentication: Pending.
-- AI engine integration: Pending.
-- Knowledge management: Pending.
+## Scope
+Microsoft SSO is not implemented. Keep the local password separate from university credentials. This is a classroom prototype (not production authentication); it does not verify enrollment automatically. AI generation, automatic reindexing, and fully API-mediated UI integration remain pending. Existing chat and request flows are retained.
 
-## Security
+## Test
+```powershell
+python database/test_account_requests.py
+```
+The test uses a disposable copy of the existing database.
 
-Passwords are stored as salted hashes.
-Student and administrator permissions are separated.
-The local database and demo credentials must not
-be uploaded to GitHub.
+## Team
+وعود الخزاعلة · شهد غفار · هالة البردان · مريم غزاوي
