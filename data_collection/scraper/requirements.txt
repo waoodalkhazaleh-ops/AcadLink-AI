@@ -1,0 +1,10 @@
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+PyYAML>=6.0
+# اختياري: للتقويم (صفحة JavaScript) وكاحتياط لحماية F5 في web2
+playwright>=1.44
+# للاختبارات
+pytest>=8.0
+# استخراج نص ملفات PDF (الأنظمة والتعليمات)
+pypdf>=4.0
