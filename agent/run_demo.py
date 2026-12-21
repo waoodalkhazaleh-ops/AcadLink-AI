@@ -55,28 +55,45 @@ def scripted(agent: AcademicAgent, chair: ChairService, trace: bool) -> None:
               "تدريب",                       # unclear -> clarification
               "التدريب الميداني، كم تقرير لازم أسلم؟",  # reply to the clarification
               "بدي استثناء من شرط ال90 ساعة عشان ظرف خاص",
-              "متى بتنزل علامات مشروع التخرج على البوابة؟",  # knowledge gap
+              "متى آخر موعد لتسليم مقترح مشروع التخرج هالفصل؟",  # knowledge gap
               "شو سعر الدولار اليوم",
               "شو صار بطلبي؟"]:
         print(f"> {q}")
         show(agent.handle(student, q), trace)
 
+    other = "student_2021002"
+    print("> (طالب ثاني يسأل نفس السؤال قبل ما ترد رئيسة القسم)")
+    print("> امتى آخر موعد لتسليم مقترح المشروع؟")
+    show(agent.handle(other, "امتى آخر موعد لتسليم مقترح المشروع؟"), trace)
+
     print("=" * 70 + "\nرئيسة القسم\n" + "=" * 70)
     queue = chair.review_queue()
     print(f"طلبات قيد المراجعة: {len(queue)}")
     for i in queue:
-        print(f"  #{i.id} [{i.student_id}] {i.question}\n      السبب: {i.escalation_reason}")
-    if queue:
-        first = queue[0]
-        chair.reply(first.id, "راجعي مكتب القسم يوم الأحد مع ورقة تثبت الظرف، ومنقرر حسب الحالة.")
-        print(f"\nردّت رئيسة القسم على الطلب #{first.id}.\n")
+        linked = chair.linked_students(i.id)
+        print(f"  #{i.id} [{i.student_id}] {i.question}\n      السبب: {i.escalation_reason}"
+              + (f"\n      طلاب آخرون ينتظرون نفس الرد: {linked}" if linked else ""))
+    for i in queue:
+        if "human_decision" in i.flags:
+            chair.reply(i.id, "راجع مكتب القسم يوم الأحد مع ورقة تثبت الظرف، ونقرر حسب الحالة.")
+            print(f"\nردّت على #{i.id} (قرار شخصي: لا يُحفظ في قاعدة المعرفة).")
+        elif "knowledge_gap" in i.flags:
+            chair.reply(i.id, "آخر موعد لتسليم مقترح مشروع التخرج (نموذج A) هو نهاية الأسبوع الثالث من الفصل.")
+            print(f"ردّت على #{i.id} (معلومة جديدة: حُفظت في قاعدة المعرفة ووصلت لكل الطلاب المرتبطين).")
 
+    print("\n> (الطالب الأول يسأل عن طلباته)")
     print("> شو صار بطلبي؟")
     show(agent.handle(student, "شو صار بطلبي؟"), trace)
 
+    print("> (طالب ثالث، بعد أسبوع، يسأل نفس السؤال بصيغة مختلفة)")
+    print("> شو آخر موعد لتسليم مقترح مشروع التخرج؟")
+    show(agent.handle("student_2021003", "شو آخر موعد لتسليم مقترح مشروع التخرج؟"), trace)
+
     print("إحصائيات لوحة التحكم:")
     print(json.dumps(chair.stats(), ensure_ascii=False, indent=2))
-    print("\nفجوات المعرفة:", [i.question for i in chair.knowledge_gaps()])
+    print("\nفجوات المعرفة المفتوحة:", [i.question for i in chair.knowledge_gaps()])
+    print("الإجابات المحفوظة:", [(e["id"], e["question"], e["times_used"])
+                                for e in chair.learned_answers()])
     print("إجابات تحتاج تأكيد رئيسة القسم:", [i.id for i in chair.answers_to_check()])
 
 

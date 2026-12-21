@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Callable
+
+from .text import question_similarity as lexical_similarity
 
 
 @dataclass
@@ -14,7 +17,7 @@ class AgentConfig:
     # Evidence is "sufficient" when the best chunk covers enough of the
     # question's content terms. Coverage does not depend on the scale of
     # the retriever's score, so it works for BM25, dense or hybrid.
-    min_coverage: float = 0.5
+    min_coverage: float = 0.66      # about two thirds of the question terms
     min_score: float = 0.0            # optional absolute floor on the score
     # No academic category and coverage below this -> out of scope
     out_of_scope_coverage: float = 0.34
@@ -28,6 +31,16 @@ class AgentConfig:
 
     # Grouping repeated questions (FR-17)
     similar_question_threshold: float = 0.6
+
+    # Learned answers: a new question this similar to a question the chair
+    # already answered gets her approved answer (no new escalation).
+    learned_match_threshold: float = 0.7
+    # How two questions are compared. Default: word overlap. Can be replaced
+    # by e.g. cosine similarity of bge-m3 embeddings from Part 2, without
+    # changing anything else: f(question_a, question_b) -> 0..1
+    question_similarity: Callable[[str, str], float] = lexical_similarity
+    # Same question already waiting for the chair -> link, don't duplicate
+    duplicate_escalation_threshold: float = 0.7
 
     # Statuses of sources that need a caveat in the answer (FR-06)
     caution_statuses: tuple[str, ...] = ("Pending", "Conflicting", "Outdated")

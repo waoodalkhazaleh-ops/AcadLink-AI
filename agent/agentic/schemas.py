@@ -148,3 +148,4 @@ class Inquiry:
     created_at: str
     updated_at: str
     answered_at: str | None
+    parent_id: int | None = None

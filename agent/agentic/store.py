@@ -61,7 +61,8 @@ CREATE TABLE IF NOT EXISTS inquiries (
     flags             TEXT NOT NULL DEFAULT '[]',
     created_at        TEXT NOT NULL,
     updated_at        TEXT NOT NULL,
-    answered_at       TEXT
+    answered_at       TEXT,
+    parent_id         INTEGER REFERENCES inquiries(id)  -- same question already under review
 );
 CREATE INDEX IF NOT EXISTS idx_inq_student ON inquiries(student_id);
 CREATE INDEX IF NOT EXISTS idx_inq_status  ON inquiries(status);
@@ -77,6 +78,20 @@ CREATE TABLE IF NOT EXISTS inquiry_events (
     created_at  TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_evt_inquiry ON inquiry_events(inquiry_id);
+
+-- Answers approved by the chair, reused for future students
+CREATE TABLE IF NOT EXISTS learned_answers (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    question          TEXT NOT NULL,
+    answer            TEXT NOT NULL,
+    category          TEXT,
+    source_inquiry_id INTEGER REFERENCES inquiries(id),
+    approved_by       TEXT NOT NULL DEFAULT 'chair',
+    active            INTEGER NOT NULL DEFAULT 1,
+    times_used        INTEGER NOT NULL DEFAULT 0,
+    created_at        TEXT NOT NULL,
+    updated_at        TEXT NOT NULL
+);
 """
 
 
@@ -85,6 +100,23 @@ class InquiryStore:
         self.conn = sqlite3.connect(path)
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(_SCHEMA)
+        self._migrate()
+
+    def close(self) -> None:
+        self.conn.close()
+
+    def __del__(self):
+        try:
+            self.conn.close()
+        except Exception:
+            pass
+
+    def _migrate(self) -> None:
+        """Add columns introduced after a database file was first created."""
+        cols = {r["name"] for r in self.conn.execute("PRAGMA table_info(inquiries)")}
+        if "parent_id" not in cols:
+            self.conn.execute("ALTER TABLE inquiries ADD COLUMN parent_id INTEGER")
+            self.conn.commit()
 
     # ------------------------------------------------------------ helpers
     def _row(self, row: sqlite3.Row) -> Inquiry:
@@ -95,6 +127,7 @@ class InquiryStore:
             escalation_reason=row["escalation_reason"],
             flags=json.loads(row["flags"]), created_at=row["created_at"],
             updated_at=row["updated_at"], answered_at=row["answered_at"],
+            parent_id=row["parent_id"],
         )
 
     def _log(self, inquiry_id: int, actor: str, event: str, *,
@@ -145,6 +178,13 @@ class InquiryStore:
             (student_id,)).fetchall()
         return [self._row(r) for r in rows]
 
+    def children(self, parent_id: int) -> list[Inquiry]:
+        """Inquiries linked to an earlier inquiry with the same question."""
+        rows = self.conn.execute(
+            "SELECT * FROM inquiries WHERE parent_id=? ORDER BY id",
+            (parent_id,)).fetchall()
+        return [self._row(r) for r in rows]
+
     def list_by_status(self, *statuses: S) -> list[Inquiry]:
         marks = ",".join("?" * len(statuses))
         rows = self.conn.execute(
@@ -188,7 +228,7 @@ class InquiryStore:
 
     def update_fields(self, inquiry_id: int, **fields) -> Inquiry:
         """Update columns that are not the status (question, action, flags)."""
-        allowed = {"question", "category", "action", "flags"}
+        allowed = {"question", "category", "action", "flags", "parent_id"}
         unknown = set(fields) - allowed
         if unknown:
             raise ValueError(f"cannot update {unknown}")
@@ -219,3 +259,45 @@ class InquiryStore:
         limit = (now or _now()) - timedelta(hours=sla_hours)
         return [i for i in self.list_by_status(S.UNDER_REVIEW)
                 if datetime.fromisoformat(i.updated_at) < limit]
+
+    # ------------------------------------------------------------ learned answers
+    def add_learned(self, question: str, answer: str, *, category: str | None,
+                    source_inquiry_id: int | None = None,
+                    approved_by: str = "chair") -> dict:
+        ts = _iso(_now())
+        cur = self.conn.execute(
+            "INSERT INTO learned_answers (question, answer, category, source_inquiry_id,"
+            " approved_by, created_at, updated_at) VALUES (?,?,?,?,?,?,?)",
+            (question, answer, category, source_inquiry_id, approved_by, ts, ts))
+        self.conn.commit()
+        return self.get_learned(cur.lastrowid)
+
+    def get_learned(self, learned_id: int) -> dict:
+        row = self.conn.execute("SELECT * FROM learned_answers WHERE id=?",
+                                (learned_id,)).fetchone()
+        if row is None:
+            raise KeyError(f"learned answer {learned_id} not found")
+        return dict(row)
+
+    def list_learned(self, active_only: bool = True) -> list[dict]:
+        sql = "SELECT * FROM learned_answers"
+        if active_only:
+            sql += " WHERE active=1"
+        return [dict(r) for r in self.conn.execute(sql + " ORDER BY id")]
+
+    def update_learned(self, learned_id: int, **fields) -> dict:
+        allowed = {"question", "answer", "category", "active"}
+        unknown = set(fields) - allowed
+        if unknown:
+            raise ValueError(f"cannot update {unknown}")
+        fields["updated_at"] = _iso(_now())
+        cols = ", ".join(f"{k}=?" for k in fields)
+        self.conn.execute(f"UPDATE learned_answers SET {cols} WHERE id=?",
+                          [*fields.values(), learned_id])
+        self.conn.commit()
+        return self.get_learned(learned_id)
+
+    def count_learned_use(self, learned_id: int) -> None:
+        self.conn.execute("UPDATE learned_answers SET times_used = times_used + 1"
+                          " WHERE id=?", (learned_id,))
+        self.conn.commit()

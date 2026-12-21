@@ -212,6 +212,101 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(stats["auto_answer_rate"], 0.75)
 
 
+class LearningTests(unittest.TestCase):
+    """The chair answers a new question once; later students get it directly."""
+
+    GAP = "متى بتنزل علامات مشروع التخرج على البوابة؟"
+    ANSWER = "بتنزل بعد اعتماد لجنة المناقشة، عادة خلال أسبوع."
+
+    def test_chair_answer_is_reused_for_next_student(self):
+        agent, chair, _ = make_agent()
+        first = agent.handle("s1", self.GAP)
+        self.assertIn("knowledge_gap", first.flags)
+        chair.reply(first.inquiry_id, self.ANSWER)
+        self.assertEqual(len(chair.learned_answers()), 1)
+
+        later = agent.handle("s2", "امتى بتنزل علامات المشروع عالبوابة؟")
+        self.assertEqual(later.action, Action.ANSWER)
+        self.assertIn("learned_answer", later.flags)
+        self.assertIn(self.ANSWER, later.message)
+        self.assertEqual(chair.review_queue(), [])
+        self.assertEqual(chair.learned_answers()[0]["times_used"], 1)
+
+    def test_different_question_is_not_matched(self):
+        agent, chair, _ = make_agent()
+        first = agent.handle("s1", self.GAP)
+        chair.reply(first.inquiry_id, self.ANSWER)
+        other = agent.handle("s2", "كيف بتنحسب علامات مشروع التخرج؟")
+        self.assertNotIn("learned_answer", other.flags)
+
+    def test_same_open_question_is_linked_not_duplicated(self):
+        agent, chair, store = make_agent()
+        first = agent.handle("s1", self.GAP)
+        second = agent.handle("s2", "امتى بتنزل علامات المشروع عالبوابة؟")
+        self.assertIn("duplicate", second.flags)
+        self.assertEqual([i.id for i in chair.review_queue()], [first.inquiry_id])
+        self.assertEqual(chair.linked_students(first.inquiry_id), ["s2"])
+        chair.reply(first.inquiry_id, self.ANSWER)
+        self.assertEqual(store.get(second.inquiry_id).status, S.ANSWERED)
+        self.assertEqual(store.get(second.inquiry_id).chair_answer, self.ANSWER)
+
+    def test_personal_decision_is_not_learned(self):
+        agent, chair, _ = make_agent()
+        r = agent.handle("s1", "بدي استثناء من شرط ال90 ساعة عشان ظرف خاص")
+        chair.reply(r.inquiry_id, "تمت الموافقة على طلبك.")
+        self.assertEqual(chair.learned_answers(), [])
+        again = agent.handle("s2", "بدي استثناء من شرط ال90 ساعة عشان ظرف خاص")
+        self.assertEqual(again.action, Action.ESCALATE)
+
+    def test_chair_can_force_or_skip_learning(self):
+        agent, chair, _ = make_agent()
+        r = agent.handle("s1", self.GAP)
+        chair.reply(r.inquiry_id, self.ANSWER, add_to_knowledge=False)
+        self.assertEqual(chair.learned_answers(), [])
+
+    def test_chair_manages_knowledge(self):
+        agent, chair, _ = make_agent()
+        entry = chair.add_knowledge("هل في تدريب عن بعد؟", "لا، التدريب حضوري فقط.",
+                                    category="field_training")
+        r = agent.handle("s1", "هل في تدريب عن بعد اونلاين؟")
+        self.assertIn("حضوري", r.message)
+        chair.edit_knowledge(entry["id"], "نعم بموافقة القسم.")
+        self.assertIn("بموافقة", agent.handle("s2", "هل في تدريب عن بعد؟").message)
+        chair.remove_knowledge(entry["id"])
+        self.assertNotIn("learned_answer", agent.handle("s3", "هل في تدريب عن بعد؟").flags)
+
+    def test_export_in_chunks_format(self):
+        import json, tempfile
+        _, chair, _ = make_agent()
+        chair.add_knowledge(self.GAP, self.ANSWER, category="graduation_projects")
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "learned_chunks.jsonl"
+            self.assertEqual(chair.export_knowledge(path), 1)
+            chunk = json.loads(path.read_text(encoding="utf-8").splitlines()[0])
+        self.assertEqual(chunk["chunk_id"], "learned:LA-001#000")
+        self.assertEqual(chunk["verification_status"], "Verified")
+        self.assertIn(self.ANSWER, chunk["text"])
+        # Part 2 can load it like any other chunk
+        hits = KeywordRetriever([chunk]).search("علامات مشروع التخرج البوابة")
+        self.assertEqual(hits[0].chunk_id, chunk["chunk_id"])
+
+    def test_learning_survives_restart(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            db = str(Path(d) / "inq.db")
+            store = InquiryStore(db)
+            agent = AcademicAgent(KeywordAnalyzer(), KeywordRetriever(CHUNKS),
+                                  FakeGenerator(), store)
+            r = agent.handle("s1", self.GAP)
+            ChairService(store).reply(r.inquiry_id, self.ANSWER)
+            store.conn.close()
+            store2 = InquiryStore(db)
+            agent2 = AcademicAgent(KeywordAnalyzer(), KeywordRetriever(CHUNKS),
+                                   FakeGenerator(), store2)
+            self.assertIn("learned_answer", agent2.handle("s2", self.GAP).flags)
+            store2.conn.close()
+
+
 class ContractTests(unittest.TestCase):
     """Any Part 1/2/3 component that follows interfaces.py plugs in."""
 
