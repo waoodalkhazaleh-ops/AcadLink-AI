@@ -1,36 +1,19 @@
-#جمع البيانات
-المشروع: AcadLink-AI
-السنة الدراسية: 2026/2027 (الفصل الأول)
+## Syllabus Data Collection
 
-## نظرة عامة
-يحتوي هذا المجلد على وثائق أكاديمية أصلية تم جمعها لقاعدة معرفة مشروع AcadLink-AI.
-جميع الملفات محفوظة بصيغتها الأصلية دون أي تعديل.
+**Prepared by:** Shahd Abed
+**Project:** AcadLink-AI
+**Academic Semester:** First Semester (2026/2027)
 
-## الوثائق المجمعة (9 ملفات)
+### Collected Course Files
 
-| النوع | العدد | المصدر |
-|—|—|—|
-| خطط المواد (NLP، التعلم العميق، تعلم الآلة) | 3 | صفحات المواد على Moodle |
-| الخطط الدراسية للتخصصات | 6 | الموقع الرسمي لجامعة آل البيت |
+- Natural Language Processing (NLP)
+- Deep Learning
+- Machine Learning
 
-التخصصات: الأمن السيبراني، علم الحاسوب، علم البيانات والذكاء الاصطناعي،
-نظم المعلومات الحاسوبية، نظم المعلومات الصحية، تكنولوجيا معلومات الأعمال.
+### Important Note
 
-## تنظيم المجلد
-- مجلد documents ← الملفات الأصلية
-- ملف sources.json ← وصف كل وثيقة (13 حقل)
+The information contained in these syllabus files is specific to the first semester and should not be assumed to apply to other semesters or academic years.
 
-## طريقة تسمية الملفات
-جميع الملفات بالإنجليزية، بأحرف صغيرة، وبنفس النمط:
-النوع_الموضوع_السنة الدراسية
+The NLP and Machine Learning syllabi refer to the first semester of the 2026/2027 academic year, while the Deep Learning syllabus is dated for the first semester of 2026/2027.
 
-مثال: study_plan_computer_science_2026_2027.pdf
-
-## ملف الوصف (sources.json)
-لكل وثيقة 13 حقل، منها: اسم الملف، النوع، المصدر، السنة الدراسية، اللغة، تاريخ الجمع، وحالة التحقق.
-القيمة null تعني أن المعلومة غير مذكورة في الوثيقة الأصلية.
-
-## ملاحظات
-- خطط المواد خاصة بالفصل الأول من 2026/2027 فقط.
-- خطة علم البيانات والذكاء الاصطناعي صورة ممسوحة، وتوجد نسخة نصية منها في مجلد هالة.
-- جميع الوثائق حالتها "قيد التحقق" (Pending) لحين مراجعتها.
+These files were collected and uploaded in their original formats by Shahd Abed as part of the AcadLink-AI data collection phase.

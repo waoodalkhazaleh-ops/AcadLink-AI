@@ -221,3 +221,14 @@ __marimo__/
 
 # Agent local databases
 agent/*.db
+# ============ AcadLink-AI ============
+# نسخ HTML والملفات المنزّلة من موقع الجامعة: كبيرة (~100MB) وبتنعاد بالـ scraping
+# (وفيها ملفات مستبعدة لأنها فيها بيانات شخصية لطلبة — ما بترتفع)
+data_collection/scraped/*/raw/
+data_collection/scraped/*/documents/
+data_collection/scraped/*/logs/
+# الفهرس بينبني لحاله من chunks.jsonl
+retrieval/index/
+data_collection/preprocessed/search_results.md
+.vscode/
+.vs/

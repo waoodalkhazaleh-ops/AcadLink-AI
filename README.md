@@ -102,9 +102,37 @@ All decisions requiring official approval remain under human supervision.
 
 ## Project Status
 
-**Current Phase:** Planning and Requirements Analysis
+**Current Phase:** Data layer and retrieval completed — next: LLM answer generation (RAG) and the agent workflow.
 
-The project idea and initial scope have been defined. System design, technology selection, implementation, and evaluation will follow.
+| Stage | Status |
+|---|---|
+| Data collection (team, manual) | ✅ Done |
+| Automated scraping of the university website | ✅ Done (scheduled every semester) |
+| Unified knowledge corpus | ✅ Done |
+| Preprocessing for BM25 | ✅ Done |
+| BM25 retrieval + evaluation (Recall@5 = 100% on 16 questions) | ✅ Done |
+| LLM answer generation with citations | ⏳ Next |
+| Agent workflow + department chair dashboard | ⏳ Planned |
+
+## Repository Structure
+
+```text
+AcadLink-AI/
+├── docs/                         Project scope, requirements, user stories
+├── data_collection/
+│   ├── Mariam/ haala/ shahd/ waood/   Manually collected sources (one folder per member)
+│   ├── scraper/                  University-website scraper + manual overrides (see scraper/README.md)
+│   ├── scraped/<semester>/       Scraped data per semester (JSON + CSV + changes report)
+│   ├── static_text_cache/        Extracted text for old .doc files and scanned PDFs
+│   ├── corpus/                   ⭐ Unified knowledge corpus (documents.jsonl) — see DATA_LAYER.md
+│   ├── preprocessing/            Arabic normalization, chunking, tokenization for BM25
+│   ├── preprocessed/             chunks.jsonl — BM25-ready chunks
+│   └── DATA_LAYER.md             How the data layer is built and merged
+├── retrieval/                    BM25 retriever, evaluation, and the LLM hand-off guide (HANDOFF_LLM.md)
+└── .github/workflows/            Scheduled scraping → corpus → preprocessing → evaluation
+```
+
+**Data flow:** `university website + team sources → corpus/documents.jsonl → preprocessed/chunks.jsonl → retrieval → LLM`
 
 ## Team
 
