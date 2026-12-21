@@ -219,6 +219,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# Agent local databases
+agent/*.db
 # ============ AcadLink-AI ============
 # نسخ HTML والملفات المنزّلة من موقع الجامعة: كبيرة (~100MB) وبتنعاد بالـ scraping
 # (وفيها ملفات مستبعدة لأنها فيها بيانات شخصية لطلبة — ما بترتفع)
