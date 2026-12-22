@@ -9,6 +9,30 @@ sys.path.insert(0, str(ROOT / "database"))
 
 import db_manager as db
 import account_requests as accounts
+import init_db as schema
+
+
+@st.cache_resource
+def prepare_database():
+    """On a fresh server (e.g. Streamlit Cloud) the database file does not
+    exist yet: create it, then add any accounts listed in the app's secrets
+    (Settings > Secrets) so someone can log in."""
+    if not db.DB_PATH.exists():
+        schema.init_db()
+    try:
+        seed_users = st.secrets.get("seed_users", [])
+    except Exception:
+        seed_users = []
+    for user in seed_users:
+        try:
+            db.create_user(user["university_id"], user["full_name"],
+                           user["password"], user["role"])
+        except Exception:
+            pass  # already exists
+    return True
+
+
+prepare_database()
 
 sys.path.insert(0, str(ROOT))
 from integration.engine import ask as ask_engine
