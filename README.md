@@ -204,15 +204,15 @@ All decisions requiring official approval remain under human supervision.
 | Preprocessing for BM25 | Completed |
 | BM25 retrieval and evaluation | Completed |
 | SQLite database | Implemented |
-| Backend API | Implemented — final integration testing pending |
+| Backend API | Implemented — connected to the agent and BM25 retrieval |
 | Student interface | Implemented |
 | Department chair dashboard | Implemented |
 | Local authentication | Implemented |
 | Student account approval | Implemented |
-| LLM answer generation with citations | Pending integration |
-| Agent workflow | Pending integration |
+| Agent workflow (routing, escalation, request tracking) | Integrated (`integration/engine.py`) |
+| LLM answer generation with citations | Pending — answers are currently extractive (copied from the sources, never invented) |
 | Automatic re-indexing | Pending |
-| Final system integration | Pending |
+| End-to-end flow (UI / API → agent → BM25 → database) | Working; LLM to be plugged in |
 
 BM25 evaluation reported Recall@5 = 100% on 16 questions.
 
@@ -233,7 +233,12 @@ AcadLink-AI/
 │   ├── preprocessing/
 │   ├── preprocessed/
 │   └── DATA_LAYER.md
-├── retrieval/
+├── retrieval/                    BM25 retriever + agent adapter + evaluation
+├── agent/                        Agentic workflow (routing, escalation, chair services)
+├── integration/
+│   └── engine.py                 ask(user_id, question): the single entry point used by the UI and the API
+├── main.py                       FastAPI backend
+├── requirements.txt              Backend requirements
 ├── database/
 │   ├── init_db.py
 │   ├── db_manager.py
@@ -242,10 +247,6 @@ AcadLink-AI/
 │   ├── test_db.py
 │   ├── test_knowledge.py
 │   └── test_account_requests.py
-├── backend/
-│   ├── main.py
-│   ├── requirements.txt
-│   └── README.md
 ├── user_interface/
 │   ├── app.py
 │   ├── assets/
@@ -256,7 +257,7 @@ AcadLink-AI/
 
 **Knowledge data flow:**
 
-University website and team sources → Unified corpus → Preprocessing → BM25 retrieval → LLM (planned integration).
+University website and team sources → Unified corpus → Preprocessing → BM25 retrieval → Agent → answer with sources, or a request to the department chair.
 
 ## Installation
 
@@ -265,8 +266,7 @@ Run the following commands from the project root.
 ### Install dependencies
 
 ```bash
-pip install -r user_interface/requirements.txt
-pip install -r backend/requirements.txt
+pip install -r requirements.txt -r user_interface/requirements.txt -r data_collection/scraper/requirements.txt
 ```
 
 ### Initialize the database
@@ -290,12 +290,30 @@ python -m streamlit run user_interface/app.py
 ### Run the backend
 
 ```bash
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
 ### API Documentation
 
 http://127.0.0.1:8000/docs
+
+### Try the agent from the terminal
+
+```bash
+cd agent
+python run_demo.py           # scripted demo on the real data
+python run_demo.py --chat    # chat with the assistant yourself
+cd ..
+```
+
+### Run all tests
+
+```bash
+cd data_collection/scraper && python -m pytest -q && cd ../..
+python -m pytest retrieval -q
+python retrieval/evaluate.py
+cd agent && python -m unittest discover -s tests && python evaluation/evaluate_routing.py && cd ..
+```
 
 ### Run database tests
 
@@ -307,7 +325,7 @@ python database/test_account_requests.py
 
 ## Current Limitations
 
-- LLM and agent integration are pending.
+- LLM answer generation is pending: `integration/engine.py` → `make_generator()` is the single place to plug it in.
 - Streamlit currently accesses database functions directly; full API integration is pending.
 - The re-indexing queue records required updates, but automatic re-indexing is pending.
 - Official university authentication is not implemented.

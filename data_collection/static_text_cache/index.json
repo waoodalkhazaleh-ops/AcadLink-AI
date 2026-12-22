@@ -302,5 +302,45 @@
     "chars": 1032,
     "created": "2026-12-19",
     "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+  },
+  "a1d0696260433842ec9ce588205efdd6dfa6081cd4fa10e85e39f5297fb8a562": {
+    "source_path": "waood/university_regulations/documents/fee_refund_and_crediting_foundations_2025.pdf",
+    "method": "ocr_tesseract_ara",
+    "quality": "good",
+    "chars": 4291,
+    "created": "2026-12-22",
+    "note": "نص PDF المضمّن مشوّه (ترميز خطوط) — استُبدل بـ OCR"
+  },
+  "f41441358cde7874e2925e826a82faf5016587fadbdccc1cc638d1056aa797a4": {
+    "source_path": "waood/university_regulations/documents/student_trips_instructions_2017.pdf",
+    "method": "ocr_tesseract_ara",
+    "quality": "good",
+    "chars": 4017,
+    "created": "2026-12-22",
+    "note": "نص PDF المضمّن مشوّه (ترميز خطوط) — استُبدل بـ OCR"
+  },
+  "a081e3b4d7ee5d22bcbf3d283752d2007c1eb201a55c5c99508d8d170a8f133b": {
+    "source_path": "waood/university_regulations/documents/student_discipline_bylaw_72_2000.pdf",
+    "method": "ocr_tesseract_ara",
+    "quality": "good",
+    "chars": 8547,
+    "created": "2026-12-22",
+    "note": "نص PDF المضمّن مشوّه (ترميز خطوط) — استُبدل بـ OCR"
+  },
+  "16e48df515933c7aeff78cab9a5d1bdd87bfcc6317a1ad035a21f4e44b0a998b": {
+    "source_path": "waood/university_regulations/documents/student_fund_bylaw_75_1998.pdf",
+    "method": "ocr_tesseract_ara",
+    "quality": "good",
+    "chars": 1954,
+    "created": "2026-12-22",
+    "note": "نص PDF المضمّن مشوّه (ترميز خطوط) — استُبدل بـ OCR"
+  },
+  "d4c6bc06f04fcd557513dc27430b477206735f0b8b67cd23b004467974d26b65": {
+    "source_path": "waood/university_regulations/documents/student_fund_grants_loans_employment_instructions.pdf",
+    "method": "ocr_tesseract_ara",
+    "quality": "good",
+    "chars": 7771,
+    "created": "2026-12-22",
+    "note": "نص PDF المضمّن مشوّه (ترميز خطوط) — استُبدل بـ OCR"
   }
 }

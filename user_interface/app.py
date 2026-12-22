@@ -10,6 +10,9 @@ sys.path.insert(0, str(ROOT / "database"))
 import db_manager as db
 import account_requests as accounts
 
+sys.path.insert(0, str(ROOT))
+from integration.engine import ask as ask_engine
+
 
 # Page configuration
 
@@ -252,11 +255,14 @@ def chat_page(user_id):
             question.strip()
         )
 
-        answer = (
-            "محرك الذكاء الاصطناعي غير متصل حاليًا. "
-            "يمكنك إرسال استفسارك إلى رئيسة القسم "
-            "من صفحة إرسال طلب."
-        )
+        with st.spinner("عم دوّر بالوثائق..."):
+            try:
+                answer = ask_engine(user_id, question.strip())["answer"]
+            except Exception as exc:  # المحادثة ما بتوقف إذا صار خطأ بالمحرك
+                answer = (
+                    "صار خطأ بمحرك الإجابة، جرّب كمان مرة أو "
+                    f"أرسل استفسارك لرئيسة القسم من صفحة إرسال طلب. ({exc})"
+                )
 
         db.save_message(
             user_id,

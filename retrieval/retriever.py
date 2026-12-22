@@ -30,6 +30,9 @@ from arabic_text import preprocess  # noqa: E402  (نفس معالجة الوث�
 # ------------------------------------------------------------------ الإعدادات
 K1, B = 1.5, 0.75                 # إعدادات BM25 القياسية
 VERIFIED_BOOST = 1.15             # المعلومة المعتمدة (Verified) بتطلع قبل اللي لسا بدها مراجعة
+DEPT_BOOST = 1.2                  # المنصة لقسم علم البيانات والذكاء الاصطناعي: معلوماته بتطلع قبل الأقسام التانية
+DEPT_MARKERS = ("علم البيانات", "908")
+LOW_QUALITY_PENALTY = 0.7
 MIN_SCORE = 8.0                   # أقل من هيك = ما في جواب كافي (معايَر على test_questions.txt)
 MIN_COVERAGE = 0.5                # لازم نص كلمات السؤال المهمة على الأقل تكون موجودة بأحسن نتيجة
 SNIPPET_CHARS = 1200              # أقصى طول للمقطع بالسياق اللي بيروح للـ LLM
@@ -105,6 +108,11 @@ class Retriever:
                 continue
             if c.get("verification_status") == "Verified":
                 s *= VERIFIED_BOOST
+            if c.get("text_quality") == "low":           # نص من OCR ضعيف → أولوية أقل
+                s *= LOW_QUALITY_PENALTY
+            head = f"{c.get('title') or ''} {c['text'][:300]}"
+            if any(m in head for m in DEPT_MARKERS):
+                s *= DEPT_BOOST
             scored.append((s, c))
         scored.sort(key=lambda x: -x[0])
         results, seen_units, seen_text = [], set(), set()

@@ -56,7 +56,7 @@ python evaluation/evaluate_routing.py --show-errors
 
 لحفظ الطلبات والإجابات المتعلَّمة بين التشغيلات: `--db inquiries.db` (الملف مستثنى من git).
 
-يستخدم العرض `preprocessing/output/chunks.jsonl` إذا كان موجودًا، وإلا يستخدم `examples/sample_chunks.jsonl`.
+يستخدم العرض البحث الحقيقي (BM25، مجلد `retrieval/`) على `data_collection/preprocessed/chunks.jsonl` إذا كان موجودًا، وإلا يستخدم `examples/sample_chunks.jsonl`. الربط مع الواجهة والـ API بملف `integration/engine.py`.
 
 ---
 

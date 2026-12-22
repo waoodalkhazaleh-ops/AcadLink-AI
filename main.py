@@ -7,11 +7,14 @@ from fastapi import FastAPI, HTTPException, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, Field
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent  # main.py at the repo root
 
 sys.path.insert(0, str(ROOT / "database"))
 
 import db_manager as db
+
+sys.path.insert(0, str(ROOT))
+from integration.engine import ask as ask_engine
 
 
 app = FastAPI(
@@ -293,12 +296,10 @@ def send_message(
         question
     )
 
-    # Integration point for NLP, BM25, RAG and Agent
+    # NLP + BM25 + Agent (integration/engine.py)
 
-    answer = (
-        "محرك الذكاء الاصطناعي غير متصل حاليًا. "
-        "يمكنك إرسال طلب إلى رئيسة القسم."
-    )
+    result = ask_engine(user["user_id"], question)
+    answer = result["answer"]
 
     execute(
         db.save_message,
@@ -311,7 +312,9 @@ def send_message(
     return {
         "conversation_id": conversation_id,
         "answer": answer,
-        "ai_connected": False
+        "ai_connected": True,
+        "escalated": result["escalated"],
+        "request_id": result["request_id"]
     }
 
 

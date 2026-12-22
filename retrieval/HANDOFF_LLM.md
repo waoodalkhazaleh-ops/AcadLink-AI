@@ -2,6 +2,16 @@
 
 هاد الملف للي رح تربط البحث بالشات (الـ LLM). البحث جاهز ومختبَر، والمطلوب منك إنك تستدعي دالة وحدة.
 
+## 0) وين بتربطي الـ LLM
+
+البحث والـ Agent والواجهة صاروا مربوطين ببعض بملف `integration/engine.py`. الـ LLM بينربط بمكان واحد: الدالة `make_generator()` بنفس الملف، اللي لازم ترجّع كائن فيه:
+
+```python
+generate(question, chunks) -> GeneratedAnswer(text, citations=[chunk_id...], abstained=False)
+```
+
+الشكل موجود بملف `agent/agentic/interfaces.py` (AnswerGenerator). حالياً الدالة بترجّع `ExtractiveGenerator`، اللي بينسخ جمل من المصادر بس. الـ `chunks` اللي بتوصلك هي نتائج البحث نفسها (النص + المصدر + التاريخ + حالة التحقق).
+
 ## 1) الاستدعاء
 ```python
 from retrieval.retriever import Retriever

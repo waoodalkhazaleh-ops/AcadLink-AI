@@ -232,3 +232,6 @@ retrieval/index/
 data_collection/preprocessed/search_results.md
 .vscode/
 .vs/
+
+# قواعد البيانات المحلية (فيها حسابات وكلمات سر) — ما بترتفع
+database/*.db

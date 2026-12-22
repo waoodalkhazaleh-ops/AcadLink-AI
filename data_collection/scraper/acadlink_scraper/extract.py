@@ -108,14 +108,15 @@ def extract_with_fallbacks(path: Path, cache: "TextCache | None" = None) -> tupl
     status: ok | from_cache | needs_conversion | needs_ocr | missing_file | unsupported | error"""
     if not path.exists():
         return None, {"status": "missing_file", "method": None, "quality": None, "note": f"الملف غير موجود: {path.name}"}
-    text, why = extract_file(path)
-    if text:
-        return text, {"status": "ok", "method": f"direct_{path.suffix.lower().lstrip('.')}", "quality": "good", "note": None}
+    # النص الجاهز بالـ cache أولاً: هو قرار مقصود (تحويل .doc، أو OCR لـ PDF نصه المضمّن مشوّه)
     if cache:
         t, meta = cache.get(path)
         if t:
             return t, {"status": "from_cache", "method": meta.get("method"), "quality": meta.get("quality"),
                        "note": meta.get("note")}
+    text, why = extract_file(path)
+    if text:
+        return text, {"status": "ok", "method": f"direct_{path.suffix.lower().lstrip('.')}", "quality": "good", "note": None}
     if path.suffix.lower() == ".doc":
         t, _ = convert_doc_with_libreoffice(path)
         if t:

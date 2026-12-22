@@ -4,8 +4,9 @@
     python run_demo.py --chat          # chat with the agent yourself
     python run_demo.py --chat --trace  # also print every decision step
 
-Uses preprocessing/output/chunks.jsonl when it exists, otherwise the
-small examples/sample_chunks.jsonl.
+Uses the real BM25 retriever (retrieval/) over data_collection/preprocessed/chunks.jsonl
+when it exists, otherwise the small examples/sample_chunks.jsonl with the keyword baseline.
+--chunks <file> forces the keyword baseline on that file.
 """
 
 from __future__ import annotations
@@ -19,17 +20,22 @@ from agentic import AcademicAgent, ChairService, InquiryStore
 from agentic.baselines import ExtractiveGenerator, KeywordAnalyzer, KeywordRetriever
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_CHUNKS = HERE.parent / "preprocessing" / "output" / "chunks.jsonl"
+DEFAULT_CHUNKS = HERE.parent / "data_collection" / "preprocessed" / "chunks.jsonl"
 SAMPLE_CHUNKS = HERE / "examples" / "sample_chunks.jsonl"
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 
-def build(chunks_path: Path, db: str):
+def build(chunks_path: Path | None, db: str):
     store = InquiryStore(db)
-    agent = AcademicAgent(KeywordAnalyzer(), KeywordRetriever.from_jsonl(chunks_path),
-                          ExtractiveGenerator(), store)
+    if chunks_path is None:                       # الداتا الحقيقية + BM25 (retrieval/)
+        sys.path.insert(0, str(HERE.parent))
+        from retrieval.agent_adapter import AgentRetriever
+        retriever = AgentRetriever()
+    else:
+        retriever = KeywordRetriever.from_jsonl(chunks_path)
+    agent = AcademicAgent(KeywordAnalyzer(), retriever, ExtractiveGenerator(), store)
     return agent, ChairService(store)
 
 
@@ -124,8 +130,13 @@ def main() -> None:
     parser.add_argument("--trace", action="store_true")
     args = parser.parse_args()
 
-    chunks = args.chunks or (DEFAULT_CHUNKS if DEFAULT_CHUNKS.exists() else SAMPLE_CHUNKS)
-    print(f"knowledge base: {chunks}\n")
+    if args.chunks:
+        chunks = args.chunks
+    elif DEFAULT_CHUNKS.exists():
+        chunks = None
+    else:
+        chunks = SAMPLE_CHUNKS
+    print(f"knowledge base: {chunks or 'BM25 retriever on ' + str(DEFAULT_CHUNKS)}\n")
     agent, chair = build(chunks, args.db)
     if args.chat:
         chat(agent, args.trace)
