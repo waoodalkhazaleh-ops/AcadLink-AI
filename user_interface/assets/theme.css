@@ -1,0 +1,43 @@
+:root {color-scheme: light; --green:#073d39; --gold:#ac8244; --cream:#f8f3eb; --line:#dbcdb9;}
+.stApp {background:radial-gradient(ellipse at top right,#fffaf2 0,#f7f1e8 60%,#eee5d8 100%);color:#153632;}
+[data-testid="stHeader"]{background:#f8f3ebcc;}
+[data-testid="stMainBlockContainer"]{max-width:1400px;padding-top:2.4rem;padding-bottom:2rem;}
+html,body,[class*="st-"]{font-family: "Segoe UI", Tahoma, Arial, sans-serif;}
+h1,h2,h3,h4,[data-testid="stWidgetLabel"] p {color:#073d39!important;}
+[data-testid="stMarkdownContainer"] p,[data-testid="stMarkdownContainer"] li {color:#24443e;}
+[data-testid="stMarkdownContainer"],[data-testid="stWidgetLabel"],[data-testid="stForm"] {direction:rtl;text-align:right;}
+[data-testid="stSidebar"]{background:#eadecb;border-right:1px solid #d8c9b3;}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"]{color:#073d39;}
+[data-testid="stSidebar"] [role="radiogroup"] label{padding:8px 5px;}
+[data-testid="stForm"],[data-testid="stMetric"],[data-testid="stExpander"],[data-testid="stChatMessage"] {background:#fffdf8;border:1px solid #e0d6c7;border-radius:16px;}
+[data-testid="stForm"]{padding:23px;}
+[data-testid="stMetric"]{padding:20px;box-shadow:0 5px 18px #4530190a;direction:rtl;}
+[data-testid="stTextInput"] input,[data-testid="stTextArea"] textarea{background:#fffdf8;color:#143c36;text-align:right;}
+[data-testid="stTextInput"] [data-baseweb="input"],[data-testid="stTextArea"] [data-baseweb="textarea"]{border:1px solid #d9c9b4;background:#fffdf8;border-radius:10px;}
+.stButton button,.stFormSubmitButton button{background:linear-gradient(145deg,#145c51,#073d39);color:#fff!important;border:1px solid #073d39;border-radius:10px;min-height:44px;box-shadow:0 4px 10px #073d3916;}
+.stButton button p,.stFormSubmitButton button p{color:white!important;}
+.stButton button:hover,.stFormSubmitButton button:hover{background:#25695f;border-color:#ac8244;}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #cbb690;padding:0 0 14px;margin-bottom:14px;direction:rtl;}
+.brand-name{font-size:clamp(24px,3vw,34px);font-family:Georgia,serif;font-weight:bold;color:#073d39;direction:ltr;}
+.brand-sub{color:#6a5b43;font-size:13px;line-height:1.55;}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;min-height:320px;gap:28px;align-items:center;margin-bottom:18px;direction:ltr;}
+.campus-photo{height:340px;background-position:center;background-size:cover;border-radius:18px 110px 18px 18px;border-right:5px solid #c29b5a;box-shadow:0 14px 35px #624d2820;}
+.hero-content{direction:rtl;text-align:right;display:flex;align-items:center;gap:10px;}
+.hero-text{flex:1;min-width:0;}
+.hero-text h1{font-size:clamp(26px,3.7vw,45px);line-height:1.35;margin:10px 0;}
+.hero-text p{font-size:16px;line-height:1.8;margin:0;color:#4e6258;}
+.eyebrow{color:#9c783f;font-weight:650;font-size:14px;}
+.mascot{width:150px;aspect-ratio:215/246;background-repeat:no-repeat;background-size:691.6% auto;background-position:93.55% 21.4%;border-radius:22px;animation:float-bot 3.4s ease-in-out infinite;flex:none;mix-blend-mode:multiply;}
+@keyframes float-bot{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.mascot{animation:none;}}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;direction:rtl;margin:14px 0 26px;}
+.service{border:1px solid #d6c6af;background:#fffcf7a8;border-radius:14px;padding:19px 14px;text-align:center;min-height:115px;}
+.service strong{display:block;color:#073d39;font-size:17px;margin:5px 0;}
+.service small{color:#52665c;}
+.service-icon{font-size:25px;color:#9c783f;}
+.faculty{height:225px;border-radius:15px;background-size:190% auto;background-position:100% 50%;background-repeat:no-repeat;background-color:#e0d5c5;}
+.team{background:linear-gradient(135deg,#0a3734,#14564b);border-top:3px solid #c39b55;border-radius:18px;color:white;padding:24px;margin-top:25px;text-align:center;direction:rtl;}
+.team h3{color:#fff!important;margin:0 0 14px;}
+.team-names{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.team-names span{background:#f8f3eb;border:1px solid #d3b47d;color:#073d39;border-radius:9px;padding:12px;font-weight:650;}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:12px}.campus-photo{height:230px;border-radius:18px 70px 18px 18px}.services,.team-names{grid-template-columns:repeat(2,1fr)}.mascot{width:115px}.brand{flex-wrap:wrap}}

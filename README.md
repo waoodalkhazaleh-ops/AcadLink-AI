@@ -1,4 +1,3 @@
-
 # AcadLink-AI
 
 An Intelligent Academic Assistant for the Data Science and Artificial Intelligence Department.
@@ -11,7 +10,7 @@ The system aims to reduce repetitive academic inquiries, improve access to relia
 
 Students can ask questions in natural language about course registration, course sections, study plans, academic requirements, graduation projects, deadlines, and other department-related matters.
 
-The assistant provides answers based on approved academic documents and knowledge sources. When an inquiry requires a decision or human intervention, the system organizes and forwards the request to the department chair for review and response.
+The assistant is designed to provide answers based on approved academic documents and knowledge sources. When an inquiry requires a decision or human intervention, the system organizes and forwards the request to the department chair for review and response.
 
 ## Project Objectives
 
@@ -27,11 +26,13 @@ The assistant provides answers based on approved academic documents and knowledg
 ## Key Features
 
 ### 1. Intelligent Question Understanding
+
 - Process students' questions expressed in natural language.
 - Classify inquiries according to their intent and category.
 - Identify questions that require direct answers or human intervention.
 
 ### 2. Retrieval-Augmented Generation (RAG)
+
 - Retrieve relevant information from approved academic documents.
 - Generate answers grounded in the available knowledge base.
 - Provide source references and information update dates when available.
@@ -39,6 +40,7 @@ The assistant provides answers based on approved academic documents and knowledg
 - Avoid generating unsupported academic information.
 
 ### 3. Agentic Inquiry Management
+
 - Determine the appropriate workflow for each inquiry.
 - Forward inquiries requiring academic decisions to the department chair.
 - Track inquiry status through stages such as New, Under Review, and Answered.
@@ -46,32 +48,50 @@ The assistant provides answers based on approved academic documents and knowledg
 - Allow students to follow up on their requests through the same interface.
 
 ### 4. Academic Knowledge Management
+
 - Allow the department chair to add and update approved academic information.
 - Manage changes to academic documents and their versions.
-- Update the searchable knowledge base when information changes.
+- Support future updates to the searchable knowledge base when information changes.
 - Identify unanswered and frequently repeated questions.
 
 ### 5. Dashboard and Analytics
+
 - Provide a dedicated dashboard for the department chair.
-- Display frequently asked questions and unresolved inquiries.
+- Display unresolved inquiries.
 - Identify gaps in the academic knowledge base.
-- Monitor inquiry statistics and average response time.
+- Monitor inquiry statistics.
+- Support future analytics for frequently asked questions and average response time.
 
-## Proposed Technologies
+### 6. Student and Administrator Interfaces
 
-The final technology stack will be determined during the system design and development phases.
+- Academic conversational interface.
+- Student account registration requests.
+- Administrative approval of student accounts.
+- Student request submission and tracking.
+- Department chair dashboard.
+- Academic announcements.
+- Interactive usage guide.
+- Animated academic assistant.
+- Optional voice guidance.
+- Responsive academic interface featuring university photographs.
+
+## Technologies
 
 - **Programming Language:** Python
-- **Natural Language Processing:** NLP techniques for question understanding and classification
-- **Retrieval-Augmented Generation:** RAG pipelines for knowledge-grounded responses
-- **Agentic AI:** Workflow orchestration and inquiry management
-- **Information Retrieval:** Semantic search and/or keyword-based retrieval
-- **Database:** For managing users, inquiries, responses, and academic information
-- **Backend:** API-based communication between system components
-- **User Interface:** Conversational interface and administrative dashboard
-- **Testing and Evaluation:** Metrics for classification, retrieval, answer reliability, and workflow effectiveness
+- **Natural Language Processing:** NLP techniques
+- **Information Retrieval:** BM25
+- **Answer Generation:** Retrieval-Augmented Generation (planned integration)
+- **Workflow Management:** Agentic AI (planned integration)
+- **Database Management:** SQLite
+- **Backend:** FastAPI
+- **Backend Server:** Uvicorn
+- **User Interface:** Streamlit
+- **Testing:** Python database and retrieval tests
+- **Version Control:** Git and GitHub
 
 ## System Workflow
+
+The intended integrated system workflow is:
 
 1. The student submits an academic question through the conversational interface.
 2. The system processes the question and identifies its intent.
@@ -81,6 +101,63 @@ The final technology stack will be determined during the system design and devel
 6. The department chair reviews the inquiry and submits a response through the administrative dashboard.
 7. The system updates the inquiry status and delivers the response to the appropriate student.
 8. Unanswered questions and recurring knowledge gaps can be collected for future review.
+
+## Database Management
+
+The project uses SQLite to manage academic information and application data.
+
+The database includes:
+
+- users
+- documents
+- chunks
+- conversations
+- messages
+- requests
+- request_replies
+- knowledge_gaps
+- announcements
+- document_versions
+- reindex_queue
+- account_requests
+
+The account_requests table is initialized when the account registration feature is first used.
+
+Primary and foreign keys are used to identify records and maintain relationships between tables.
+
+The database initialization imports processed knowledge units and text chunks from the updated academic corpus.
+
+## Security and Privacy
+
+The local authentication prototype includes:
+
+- Password hashing.
+- Random password salts.
+- PBKDF2-HMAC-SHA256.
+- Authentication and role-based authorization.
+- Student data isolation.
+- Administrative account approval.
+- Parameterized SQL queries.
+- Temporary authentication tokens in the backend.
+- Database integrity and foreign key checks.
+
+Students create separate passwords for AcadLink-AI. The application does not request or store Microsoft account passwords.
+
+Administrative verification is required before approving new student accounts.
+
+Official university authentication integration remains a future improvement.
+
+## Backend
+
+The FastAPI backend provides application programming interfaces for:
+
+- Authentication and role-based authorization.
+- Conversation management.
+- Student requests and administrative replies.
+- Document management and version history.
+- Academic announcements.
+- Dashboard statistics.
+- Re-indexing queue management.
 
 ## Evaluation Plan
 
@@ -94,6 +171,23 @@ The system will be evaluated using appropriate metrics, including:
 
 The evaluation methods and datasets will be finalized during development.
 
+## Database Testing
+
+Database tests cover:
+
+- User account creation.
+- Successful and unsuccessful login.
+- Conversation and message management.
+- Request creation and status updates.
+- Administrative replies.
+- Student data isolation.
+- Administrator access protection.
+- Knowledge management and statistics.
+- Document versioning.
+- Academic announcement management.
+- Student registration approval.
+- Duplicate account prevention.
+
 ## Project Scope
 
 The initial scope focuses on academic inquiries related to the Data Science and Artificial Intelligence Department. The system is intended to support academic communication rather than replace the department chair or make independent academic decisions.
@@ -102,51 +196,139 @@ All decisions requiring official approval remain under human supervision.
 
 ## Project Status
 
-**Current Phase:** Data layer and retrieval completed — next: LLM answer generation (RAG) and the agent workflow.
-
 | Stage | Status |
 |---|---|
-| Data collection (team, manual) | ✅ Done |
-| Automated scraping of the university website | ✅ Done (scheduled every semester) |
-| Unified knowledge corpus | ✅ Done |
-| Preprocessing for BM25 | ✅ Done |
-| BM25 retrieval + evaluation (Recall@5 = 100% on 16 questions) | ✅ Done |
-| LLM answer generation with citations | ⏳ Next |
-| Agent workflow + department chair dashboard | ⏳ Planned |
+| Data collection (team, manual) | Completed |
+| Automated scraping of the university website | Completed (scheduled every semester) |
+| Unified knowledge corpus | Completed |
+| Preprocessing for BM25 | Completed |
+| BM25 retrieval and evaluation | Completed |
+| SQLite database | Implemented |
+| Backend API | Implemented — final integration testing pending |
+| Student interface | Implemented |
+| Department chair dashboard | Implemented |
+| Local authentication | Implemented |
+| Student account approval | Implemented |
+| LLM answer generation with citations | Pending integration |
+| Agent workflow | Pending integration |
+| Automatic re-indexing | Pending |
+| Final system integration | Pending |
+
+BM25 evaluation reported Recall@5 = 100% on 16 questions.
 
 ## Repository Structure
 
 ```text
 AcadLink-AI/
-├── docs/                         Project scope, requirements, user stories
+├── docs/
 ├── data_collection/
-│   ├── Mariam/ haala/ shahd/ waood/   Manually collected sources (one folder per member)
-│   ├── scraper/                  University-website scraper + manual overrides (see scraper/README.md)
-│   ├── scraped/<semester>/       Scraped data per semester (JSON + CSV + changes report)
-│   ├── static_text_cache/        Extracted text for old .doc files and scanned PDFs
-│   ├── corpus/                   ⭐ Unified knowledge corpus (documents.jsonl) — see DATA_LAYER.md
-│   ├── preprocessing/            Arabic normalization, chunking, tokenization for BM25
-│   ├── preprocessed/             chunks.jsonl — BM25-ready chunks
-│   └── DATA_LAYER.md             How the data layer is built and merged
-├── retrieval/                    BM25 retriever, evaluation, and the LLM hand-off guide (HANDOFF_LLM.md)
-└── .github/workflows/            Scheduled scraping → corpus → preprocessing → evaluation
+│   ├── Mariam/
+│   ├── haala/
+│   ├── shahd/
+│   ├── waood/
+│   ├── scraper/
+│   ├── scraped/
+│   ├── static_text_cache/
+│   ├── corpus/
+│   ├── preprocessing/
+│   ├── preprocessed/
+│   └── DATA_LAYER.md
+├── retrieval/
+├── database/
+│   ├── init_db.py
+│   ├── db_manager.py
+│   ├── account_requests.py
+│   ├── create_demo_users.py
+│   ├── test_db.py
+│   ├── test_knowledge.py
+│   └── test_account_requests.py
+├── backend/
+│   ├── main.py
+│   ├── requirements.txt
+│   └── README.md
+├── user_interface/
+│   ├── app.py
+│   ├── assets/
+│   ├── requirements.txt
+│   └── README.md
+└── .github/workflows/
 ```
 
-**Data flow:** `university website + team sources → corpus/documents.jsonl → preprocessed/chunks.jsonl → retrieval → LLM`
+**Knowledge data flow:**
 
-## Team
+University website and team sources → Unified corpus → Preprocessing → BM25 retrieval → LLM (planned integration).
 
-Developed by a team of four students as an academic AI project.
+## Installation
+
+Run the following commands from the project root.
+
+### Install dependencies
+
+```bash
+pip install -r user_interface/requirements.txt
+pip install -r backend/requirements.txt
+```
+
+### Initialize the database
+
+```bash
+python database/init_db.py
+```
+
+### Create demo accounts
+
+```bash
+python database/create_demo_users.py
+```
+
+### Run the user interface
+
+```bash
+python -m streamlit run user_interface/app.py
+```
+
+### Run the backend
+
+```bash
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+### API Documentation
+
+http://127.0.0.1:8000/docs
+
+### Run database tests
+
+```bash
+python database/test_db.py
+python database/test_knowledge.py
+python database/test_account_requests.py
+```
+
+## Current Limitations
+
+- LLM and agent integration are pending.
+- Streamlit currently accesses database functions directly; full API integration is pending.
+- The re-indexing queue records required updates, but automatic re-indexing is pending.
+- Official university authentication is not implemented.
+- Local authentication is intended for the academic prototype.
+- Final system integration and acceptance testing are required.
+
+## Development Team
+
+- Waood Alkhazaleh — وعود الخزاعلة
+- Shahd Ghaffar — شهد غفار
+- Hala Abu Shandi — هالة أبو شندي
+- Mariam Ghazawi — مريم غزاوي
 
 ## Future Improvements
-
-Potential future improvements may include:
 
 - Expanding the academic knowledge base.
 - Improving retrieval and answer evaluation.
 - Supporting additional academic workflows.
 - Enhancing multilingual question understanding.
 - Integrating with authorized university systems, subject to access and approval.
+- Improving system security, usability, and scalability.
 
 ---
 
