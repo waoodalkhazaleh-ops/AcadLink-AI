@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}الدخول{% endblock %}
+{% block page %}door{% endblock %}
+{% block main %}
+<section class="enter">
+  <p class="brand">{{ self.mark() }}<span dir="ltr">AcadLink</span></p>
+  <h1>اسأل القسم،<br>والجواب معه مصدره.</h1>
+  <p class="intro">مواعيد، وشعب، وخطة، وتعليمات. من وثائق جامعة آل البيت الرسمية. وما ليس فيها يصل إلى رئيسة القسم.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if error %}<p class="problem" role="alert" id="login-error">{{ error }}</p>{% endif %}
+    <label>اسم المستخدم
+      <input name="username" value="{{ username }}" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" required {% if error %}aria-describedby="login-error"{% else %}autofocus{% endif %}>
+    </label>
+    <label>كلمة المرور
+      <input name="password" type="password" autocomplete="current-password" dir="ltr" required {% if error %}autofocus{% endif %}>
+    </label>
+    <button class="main-action">ادخل واسأل</button>
+  </form>
+  {% for e in upcoming %}
+  <p class="next"><span>أقرب موعد</span><strong>{{ e.title }}</strong> {{ e.start|day }}{% if e.end %} إلى {{ e.end|day }}{% endif %}</p>
+  {% endfor %}
+</section>
+<div class="gate"><img src="{{ url_for('static', filename='img/gate.svg', v=v) }}" alt="بوابة جامعة آل البيت: قباب ومداميك من الحجر الأبيض والبازلت" width="640" height="406"></div>
+{% endblock %}
+{% block mark %}<svg class="icon mark" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#mark"/></svg>{% endblock %}

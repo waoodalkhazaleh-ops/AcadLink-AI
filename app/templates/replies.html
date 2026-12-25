@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}الردود المحفوظة{% endblock %}
+{% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
+{% block main %}
+<div class="sheet">
+  <h1>الردود المحفوظة</h1>
+  {% if not rows %}
+  <div class="empty"><p>لا توجد ردود عامة بعد. عندما تختارين «رد عام» يظهر الرد هنا، ويصل تلقائياً لمن يسأل السؤال نفسه.</p>
+  <p><a class="button" href="{{ url_for('desk') }}">{{ ico('requests') }}الأسئلة المحوّلة</a></p></div>
+  {% else %}
+  <p class="intro">هذه الردود يستعملها النظام للأسئلة المشابهة حتى تاريخ انتهائها.</p>
+  <ol class="ledger">
+    {% for r in rows %}
+    {% set live = r.expires_on >= today %}
+    <li class="{{ 'done' if live else 'over' }}">
+      <span class="no">{{ r.request_id }}</span>
+      <div>
+        <h2>{{ r.question }}</h2>
+        <blockquote>{% for p in r.text.split('\n') if p.strip() %}<p>{{ p }}</p>{% endfor %}</blockquote>
+        <p class="meta"><strong class="state">{{ 'مستعمل' if live else 'انتهى' }}</strong> {{ 'حتى' if live else 'في' }} {{ r.expires_on|day }}</p>
+        <details class="answering">
+          <summary class="button">عدّل أو أوقف</summary>
+          <form method="post" action="{{ url_for('edit_reply', reply_id=r.id) }}" class="stack">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <label>نص الرد<textarea name="text" rows="4" maxlength="2000" required>{{ r.text }}</textarea></label>
+            <label class="expiry">ينتهي استعماله في <input type="date" name="expires_on" value="{{ r.expires_on }}" required></label>
+            <p class="pair"><button class="main-action" name="do" value="save">احفظ التعديل</button>
+            <button class="button" name="do" value="retire" formnovalidate>أوقف استعماله</button></p>
+          </form>
+        </details>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</div>
+{% endblock %}

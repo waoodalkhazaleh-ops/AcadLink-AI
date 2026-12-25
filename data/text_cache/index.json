@@ -1,0 +1,1024 @@
+{
+ "054e3941b7b46d984555da0b4a85f7a566ed68e28b755a7e4e90c61cd19a4470": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_6.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 485,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "1a0e3444e9ad0c1ea57f06295362dc8704961c51864ff0f830979b84d55c2fe5": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_14.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 1178,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "57595c0467d694883dc61280e2a6850cfb45cd6f93aea6bdb140dfe7acaaf396": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_3.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 664,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "5bc6c07db2e5767d59b4f6026efa12654223de38875c1d1028064236df2796f5": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_9.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 266,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "41686025d67396197cc75a49b64e9421276e78dd719ca4fc3d620a09c55eb61c": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_1.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 4484,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "5b58c86a8d8031ea268c446c06f1a9dde6653702cae8786d2a2395ca0ed01623": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_4.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 691,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "1524dbf68e6c920662ebc8e364ddfc367214276bb062b0a95f4f40296f93306d": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_2.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 1012,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "53fd0752719e358a05ef57fcbbee99d6b5a07a24ded8c3fb07b81f3155713b0c": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_1.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 423,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "dee5857573fc17ad151e2f421f65de87553ab28adbc154b3b283e917ff753ca6": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_2.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 278,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "48483a57f7f05fe3829234ab9ee865fe888ca4538136d3fa769b1d1df5cdf836": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_6.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 926,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "741e8ea5f89e7791ee9f7515c183886f3ad7457efa81684b156c889cc52a6499": {
+  "source_path": "waood/university_regulations/documents/extracurricular_incentives_instructions_2009.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 2508,
+  "created": "2026-12-18",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "0457aa69981c41100d2ab0a180709dd75c74b73f8ebc90e1ac22077b03c77d7d": {
+  "source_path": "haala/documents/academic_calendar.pdf",
+  "method": "tesseract_ocr_ara+eng",
+  "quality": "low",
+  "chars": 2070,
+  "created": "2026-12-18",
+  "note": "OCR لملف ممسوح ضوئياً — التواريخ والأرقام قد تحتوي أخطاء؛ المرجع الدقيق للتقويم هو الـ scraping"
+ },
+ "4b7276b0a570e63ca932d23e8b1463899da3dba3741c311c059b87ef63813986": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_10.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 694,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "cbbb45eb9d3375e1de41c0c9184186ebe6a10f00ac06634d95900f1a2dcf79a4": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_11.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 485,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "46eb8d1abb8430f4d00da0cb9ae9ef0c6148dcaccf5e8cd7b5fe6e44156732d4": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_13.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 423,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "abed29529d570dde3d55be78530307dd31141a46c93e1b99a9e3dc1c2b62fa6a": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_14.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 1034,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "af73a726da65237fa82c6d0895a8cee2d7e04b203d3b2c4f84a34d76692e86fe": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_15.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 779,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "f471d34fa0d46627ae22760fd05c18bf92d30fba67f428e5bf9b3458bb1c4e58": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_16.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 266,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "acd7edd4bbf65ee96a30a0dac30dd9ab71fc4e70a0633f72ba6ddf4e98c4fe7f": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_18.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 278,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "f3598d94118a65a2b374b92d20169d79877b4a72e15fbf8f7c26ef8f1045e785": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_19.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 1425,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "56094286dcc47d43fae58cbe97cd5047ffd137c846c52f54954f550da524de49": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_20.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 499,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "a88156ab7b7ba8e77eef6ad5075534186e7043f5a24a65895801deabeb58b06e": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_21.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 665,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "e3a675a9383c8c29df2b0be10876ab05a8a7fd97b06152024e5796fc2f176b2d": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_22.pdf",
+  "method": "ocr_tesseract_ara_eng",
+  "quality": "low",
+  "chars": 4839,
+  "created": "2026-12-19",
+  "note": "OCR من PDF ممسوح ضوئياً — قد يحتوي أخطاء قراءة"
+ },
+ "7469a084cf20d29af794683ce6de5ebbc1f62b894d7a21850ab51da6e35d78fd": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_23.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 332,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "927838964fffcd97c7235198e73c08bc965848c1a5404de16e8c60f1a066f514": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_24.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 1426,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "084c50c8ce8da523651be550f1a7e5e7feab977ca61a569bbab679c301df6b31": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_25.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 2242,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "fd8fdf27492c0220172318a18147145dab5af0ec97d8f99f05f36ce2d982733c": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_26.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 2294,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "d5562ce4b4a264e7501b72b507997d0a59683f0558ce53a37c8c0819f8a916ae": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_3.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 692,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "034d96c9c977d5b3b7178cadff67f07a5d693dfb7600b55506495aa6865b6cec": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_4.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 327,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "afdcf179b69f4843a2f97278ac35909f93a8aa43aaed5bd0ca5d9222c04744d8": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_5.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 664,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "88ab262850d0ef57fb5b8cdab2e7e0c998f36117862743cf3533eb72cff4ee16": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_7.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 6171,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "894a6a0a8a46f22d10aee2e8ae8ce06bc560078633170f3866d67f27d9f54f8a": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_8.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 336,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "7b9e3bb9e8e150a55a17ca6c4e74c47bab800fb051eaf3394833353eb3611271": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_9.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 691,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "2a6e5342bc7a2e0b87288a554adab01ecd74d5f63805d179331bdc12f3ee887e": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_5.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 698,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "801ac0823131af4fa8c8a97ed8c8f17c36656c5d9cdc2817cd61e82bf37492bc": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_7.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 1036,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "7503f3cb85664481e9ba35ea576b0596679d06df63edc17cb9e844e12cd4bff9": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_8.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 779,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "694d26a1ecbf0110b7a35a2c701d4f7c443fed2cafbd7bc4851d746891251bd7": {
+  "source_path": "scraped/2026-2027_S2/documents/form_908_1.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 664,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "412e75957194ffc2b1dd42f086159f4e77661827cbeef77d4940f742eda318fc": {
+  "source_path": "scraped/2026-2027_S2/documents/form_908_2.doc",
+  "method": "libreoffice_doc_to_docx",
+  "quality": "good",
+  "chars": 1032,
+  "created": "2026-12-19",
+  "note": "تحويل تلقائي من .doc إلى .docx ثم استخراج النص"
+ },
+ "a1d0696260433842ec9ce588205efdd6dfa6081cd4fa10e85e39f5297fb8a562": {
+  "source_path": "waood/university_regulations/documents/fee_refund_and_crediting_foundations_2025.pdf",
+  "method": "ocr_tesseract_ara",
+  "quality": "good",
+  "chars": 4291,
+  "created": "2026-12-22",
+  "note": "النسب المئوية قُرئت خطأ بالـ OCR (مثل 650؟9 بدل 50%) وصُححت من صورة الصفحة في 2026-12-25"
+ },
+ "f41441358cde7874e2925e826a82faf5016587fadbdccc1cc638d1056aa797a4": {
+  "source_path": "waood/university_regulations/documents/student_trips_instructions_2017.pdf",
+  "method": "ocr_tesseract_ara",
+  "quality": "good",
+  "chars": 4017,
+  "created": "2026-12-22",
+  "note": "نص PDF المضمّن مشوّه (ترميز خطوط) — استُبدل بـ OCR"
+ },
+ "a081e3b4d7ee5d22bcbf3d283752d2007c1eb201a55c5c99508d8d170a8f133b": {
+  "source_path": "waood/university_regulations/documents/student_discipline_bylaw_72_2000.pdf",
+  "method": "ocr_tesseract_ara",
+  "quality": "good",
+  "chars": 8547,
+  "created": "2026-12-22",
+  "note": "نص PDF المضمّن مشوّه (ترميز خطوط) — استُبدل بـ OCR"
+ },
+ "16e48df515933c7aeff78cab9a5d1bdd87bfcc6317a1ad035a21f4e44b0a998b": {
+  "source_path": "waood/university_regulations/documents/student_fund_bylaw_75_1998.pdf",
+  "method": "ocr_tesseract_ara",
+  "quality": "good",
+  "chars": 1954,
+  "created": "2026-12-22",
+  "note": "نص PDF المضمّن مشوّه (ترميز خطوط) — استُبدل بـ OCR"
+ },
+ "d4c6bc06f04fcd557513dc27430b477206735f0b8b67cd23b004467974d26b65": {
+  "source_path": "waood/university_regulations/documents/student_fund_grants_loans_employment_instructions.pdf",
+  "method": "ocr_tesseract_ara",
+  "quality": "good",
+  "chars": 7771,
+  "created": "2026-12-22",
+  "note": "نص PDF المضمّن مشوّه (ترميز خطوط) — استُبدل بـ OCR"
+ },
+ "89932a2476dceb7fac335af9b2bad4c0c814e5c68f7b2d720c89ac399f2669ba": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_evaluationmethods.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "911c5fdbcf8859b3c46d91f8dac4eebc59edc614d5051c8c7e87f7c172fc4d5b": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_19.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "49186acf82dd6321e830821760fdbea7e67fdd1ebd3647ce3782f9d89adf1f69": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_27.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "4652248c4e385e257f130b5b43fc226e164a24048a3f39756fa6e4e2ea5ae4a7": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_5.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "9382ac400898923c7fbae347161c6e773efa144c61377a724c6bef0a97808bdb": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_15.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "05d4ef927e10aaab032b5b8aa3bac0241050f52b78d8aa0406649d399c26b5ea": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_13.docx",
+  "method": "direct_docx",
+  "quality": "good",
+  "note": null
+ },
+ "4bbcef1ea4956675913de28529ee3a3e84df76999b5c1442dd86a6bf28575bd7": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_12.docx",
+  "method": "direct_docx",
+  "quality": "good",
+  "note": null
+ },
+ "fe029ec82e3ef83671b01a25d4e2050d1e838568959cb41f7cb5ce088d30c2ea": {
+  "source_path": "scraped/2026-2027_S2/documents/form_college_1.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "3bff82141b606959ff424ebaa640c9d35ad73c6e46daf8647e4be5098139d8fa": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_28.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "e3d8044551c745bbd07e2eb85be0beb5d8f9712274d0e2c4b5f48302033be7ad": {
+  "source_path": "scraped/2026-2027_S2/documents/form_901_17.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "08dde47a1df924414d186e95265480898a8569090ecf37bd64e150b907f6b043": {
+  "source_path": "scraped/2026-2027_S2/documents/form_college_2.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "33118a10dcad1c9ec2a30fad0bb0d2d213821293b2a55d04e209668fbf689163": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_studyplans_1.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "49b5879f83fbc3e2005aee789708d6f7a9ef02e1dab349baaafc5c3081ac7f1a": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_40.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "d19326a5a1419e46023243dd3896ec23e5bf1c65a07e62fc35c533b823d7885c": {
+  "source_path": "scraped/2026-2027_S2/documents/page_ar_departments_registrationunit_pages_guidelines_aspx_3.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "2be5ce11d171a65455c19a8a9b673bef2ba3a6a8503f01c923074864aea63b05": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_27.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "9f61b6fda6775ae83992818728c418993d7af44359fe91a0e7691d59aeafb215": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_43.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "c10ef6e3781546c0c1ba2e286e64cb1d78b2770e674047b1f3aa51570f10ee51": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_8.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "6997a5da4f67b081475193e9fbf7edcd65deb337a154a13cf800f88fb4893fe5": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_studyplans_2.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "ea6885bf8bef43ed2909e2809989912441809e1968f80f8514c72e8d6f391431": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_34.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "28a4200b44d81ff31b6ac76cf0a2ac64ea01dd2e48a2a07a32935c978931477b": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_studyplans_4.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "d7ebfdef4222fe10b90d1aed36fdb1322457b4121f4e698c88137be8f49b6c07": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_teachingstrategiesandmethods.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "04f49e5f10d81735cc85b138f18fdc4e96a9d1225cfa3a2a85f303d16fdb0ae8": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_32.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "ff706f25d2e5a7afd40e6e0f1e5e15ba91195a8851dd3c21f210b234d0a01214": {
+  "source_path": "scraped/2026-2027_S2/documents/page_ar_departments_registrationunit_pages_guidelines_aspx_1.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "3643967015409f2f5722c8c046eff0bca948a1f9ff9ac0f021d7a6f026e345bd": {
+  "source_path": "scraped/2026-2027_S2/documents/announcement_reg_ann_196.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "aae04e820b63aafc9f0655b4325ba8c1f3919caa96d9e74b91f636095dc0d13f": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_23.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "2296a48d5d1f24978fbdadd30cd4fa1b5459f82b4613baec41289e96e1414d45": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_13.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "8d36bc8bf4d539ea970a562b32b72d0fb546664ee16935754864522cb2f7bc97": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_17.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "e63af818b8a2cb0ee20fabefcc130b4cf89562e499abd1213a5887c285470f8a": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_44.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "ed7fc9f8b61d645f195e0fb4bb52c2c412819f08f304d429e4c0fda8b250ba89": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_21.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "bd8053adafd8239807ac983dfb7359d61adf927639a8193ffef53d9fde769c80": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_guidenceplans_1.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "66578d10de5d5f9e1d1516a90a54d3e2208c2901f4ed3e21212e4a795998e030": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_7.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "cadd456b034262b5fe1509e9654691a6b8a17deceb252b57042d9546502b4ef0": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_24.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "6e85df391acfaa429bba7d11cd1591a09cc50956b0eb2e9ac14d4122eb302a02": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_38.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "9a2628247701b3494c2ab23ea89986a679a575dd6900d605f82667af933f8d41": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_26.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "cb742896c7a5c2dd425eeb53fbb33e77147ef585a159679ca866bfb545d4473a": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_33.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "8591ff468366ec2df0852844a2030509a4ee98b65332d0c0d6684c72d76db3a3": {
+  "source_path": "scraped/2026-2027_S2/documents/page_ar_departments_registrationunit_pages_guidelines_aspx_2.docx",
+  "method": "direct_docx",
+  "quality": "good",
+  "note": null
+ },
+ "219a3dd32259d454f9bb7da1dd3f4c47191016600afac64254463d60e9f7a472": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_guidenceplans_2.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "6e6e47b2b79a431936ed3e381e1ec4c94a29a7246ba5270bd0a57984d65b22d3": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_42.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "0b635ded7bd48306e5ce2f24874b3990d7ca5b22a703a7f7dfa66029850b6f86": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_41.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "a9b9f7773c33ae3beae1d0810347d2abf6fd92d8a60fd24b3f614cbf32017547": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_20.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "48b3f22e00e42d635fd01901871d48e60f6171db2390b5d1fbbf607150e171bb": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_29.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "6d911a122e70c3a2bd850308cebf4ae685db97f78280173147e8c86c52cd8a3e": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_36.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "62f6c1439d080bf64d2387afa17efa7aec86aba6bd4ccdeb12c152face1eb385": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_studyplans_3.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "ef10482aa9b42244990e241de4c5ece5fb567b501b433c0487e9fd61e7e79907": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_2.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "cfb8e339d7419167a9862cd5a3fdaf2905f736f75d09a42d83d88835b7eba27c": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_25.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "a78fcb05a570f24d850610f7b949f962d7caf147830599c023f523bfae557f3c": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_1.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "a30c3de52bb5db739895ac4b8da61066c0cf333db84435a9c572e8233158a1b3": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_3.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "1acf0e06a3a14e1bb160044cd5a8e763ceee409cbbc7302daba9d48bab6c1f34": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_39.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "3ea883fe0753bc125460ce644d4fb8e423e246285c5d95d8a09ec5d1570f58f6": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_12.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "4f3ef4124d96c06e658be327c8800e3c745e0beebc1a802f2963011f5bfee625": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_14.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "b391e848b6cfa1161040ff0d2534f2682beb51a3c3c0e25b2f38dd46b4ba66aa": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_37.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "87b927321efe3e09ea95a294deb74d8fce072aaa331d0557179a9491eff24898": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_9.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "4f08b4bd02fd2525e2548c2bfc859ba078cf882861a02fd1c837ebda5fb0694d": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_31.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "dbacac218fc40f6e18992cd8516fd70f801647c6d81ec11bce195df5c0b35503": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_30.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "a367169d3084518aea1322b3b98e1ee3ce0a7e0066af6bb6a4214bea74a4fd68": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_10.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "d5d8e8a2c35652aa5c30e36c4d968be9ad36e703d54d81cb29f7649d9bd813dc": {
+  "source_path": "scraped/2026-2027_S2/documents/form_902_11.docx",
+  "method": "direct_docx",
+  "quality": "good",
+  "note": null
+ },
+ "bc9c82496d859ffed35c40961516410c5ad73ebcb4bc2cf9e7eca7665d6f527c": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_22.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "e39f594be7d15edf026dffa0586dfbb3711ababbf32aa1041d6fc4cc26c1be71": {
+  "source_path": "scraped/2026-2027_S2/documents/form_908_3.docx",
+  "method": "direct_docx",
+  "quality": "good",
+  "note": null
+ },
+ "5649bd10adb9ee1687eaee561cba94549f66fc6f8013378750283110ff1e2d46": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_18.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "45230cb205c1362f5f5e4cf336592485929853fb78efc471e08101a60b6f9264": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_35.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "96bddf9a154fd9da6a8c777e957d1eeb1e3f97a147343ad95584055065ba9263": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_28.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "892c9310fab4d438aefaa8b4356c864792ef56e903016e9fa640381317c28f1e": {
+  "source_path": "scraped/2026-2027_S2/documents/form_registration_16.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "2bdde28c31905ab12e11dbcf7493a4e64fd150b71cb7872e29e5fe2ddc143bd3": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_4.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "9c117ba0361cff28b463b7ae643227b3661e42bdf21c925d10bfa86d8337bf4b": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_15.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "199fb63d565de2dd2af588736a4af9369ce7f4b5327ba161c238c1a9bb769f62": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_5.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "4f722ef81d98b2a9c6095a0c3cb16e3828c5d5e3654a3ef8235159710e675ce6": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_3.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "0aa4e2ef217a66e7250137ebb8d3f9d371ec4bdc91ef2ae0f913cc670de567ba": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_908_program_guide.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "62f0a26f0b6325fdfee2c7b50ea28e3ab7d510edcd70eed4d262538866ad5a44": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_8.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "d5bb05838fabe0ffae6d35a7d0a1da595810ce006465988c7895390ec46092d8": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_7.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "7cf450697b07ca120541e060804041213b0e3aedffa29b07763eca51afdd407d": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_24.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "c2a7a93114122fcbadd5dfc705f94940c5a1078f3edc347f0e520e578aa77faf": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_9.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "fe6cab328e097c91f29fbd6893a3ff7788749c4d8a857ee485010c127e3675ea": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_11.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "248aeeddb3d94370d5c90c7e1d71787c0ca7694085098a1e14b23438d7859bd2": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_908_programstudyplan_1.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "456797c163a5e3e7a9a9594eaaf9047d5f46bb277d7a2b723a99a39b4d4797a2": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_16.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "b04cd3d47131891a53d666697f459059f349f3399db94a8d6e204c9ffb8b49dc": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_12.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "5b748a348733b428d96312b15473f935213b81bde2d7387c2d777d234599dac1": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_3.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "084b13ba08b3e490536c664f6f2ab9e46b2d02ac72c647356a73f580cc0aebcd": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_18.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "737bbf38d180d98a46e47b729f62df00c54d21df649f2d6b00c4be5b55e60e96": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_23.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "6a68d82409b0546a199ea0d569fab2372cde7b3092de039b06ca2c7f0a0680c4": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_12.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "66600770716ce6db314034abfa53b8c2bd8c0428aa15fac6a30766fdb5ceb9bf": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_1.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "36cbca1e2685aee60e87559f18705dfd552c862af5128cf55c68b6774eb7c9d4": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_13.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "1f4827f266d637636401b69f582bf20e0b54a5197d5acf95cd66811d7345e0f3": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_6.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "4c45a6655fcf7c9bba53ac01b4c880e1abc47d8b64c1ffae2862b1295fb04d03": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_2.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "f651d8588dd4b8e7bc454fa45e500c54c5db6aceb8782b6917f1b15d9bb9cca4": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_14.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "e1e986035dd89da0032adf07ab85601ac005066b3688d243931dd4c417c41797": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_20.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "e1adff86e89712924d08587d016aa24749e8cff2ea16da615f50dd482ac8cb06": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_19.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "1edc02f738e41cfa94e3aa8d8fe1560ed2dd18ea08f261406fe2b4a4c8a35185": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_13.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "287a46ad92bb2aa0877423db780295ea3a1ada7f97dc32832b3a7edaea31d39d": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_17.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "5e708589b5abb2c6e68780d67770dfdb83514d8d80521fb5dfcf46aa3b2d1e81": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_11.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "bc2d4e97f051ee7eb7f6f23652715a0bcc5dd4184d5dc783d44960479c572af8": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_10.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "c374102c93d1b2e45713f873b27b5ad96c4b6a47b8d256b7fcf785ba798d9ed1": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_14.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "ae40332a4e98c790ea9c373e6650b35d77defbb9264ca41ca26cb90bdc20aba0": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_22.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "f2a23e486bf37e6c9ff77d57ba4bb876ab4f9d3f7468d8296439fd426cdc347b": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_7.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "15386be79c13e2126a925f7ed5db01c0a40fb190b1ed54dd58a19c509668c161": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_10.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "209dd91d5b72e6c41d18dee49a65b2fe9a8facbe372a708b1a70a836303b5c69": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_21.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "601b7e24ceb515f9e09c675e1d80b178a2c2030b018db308e48e72069e1125ca": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_9.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "53245362a0d2a14727926fd6802217e50be42330ae92eade7785bf760475d496": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_908_programstudyplan_3.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "41b6f91a8378852055efa55b5428dd101cc8d8a436945cd17432bd912e8b72f5": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_2.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "9cd4fdbeb754da8a99c360f6195949944aba13476d8766166ecf55d3f6a6ce82": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_16.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "fc8bf7e0f58aab49ef45e635d20a6a07aa614b524c4d2a18803b2e8c34efad96": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_908_programstudyplan_6.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "448987f9b4f669ce93dd533faec3d5b70f75df8b08d46994b5640191a80e816b": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_1.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "a07617d35226b6057a7af1421c33724f3c566328af98d215ba1099570f365a4c": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_908_programstudyplan_5.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "6a052ecacc85f2e1afb91a93da59a9f028ae0fc1760c9b9fb21dd19517ae1e35": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_8.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "17d97b37c443830510af0077708897e998e34b41873799cea27f0025eedeecf2": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_15.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "a84c75ef6e1631aef9ced664459883a0e80884ab64f6e1d28300667e448064b8": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_6.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "51f1aee656e2e36b4d7f49e215e39607e79515a97779fdd0a4087b40dcefd075": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_908_programstudyplan_4.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "0b55f2bdf12c9d46bb978470e8cfa8ca6e5a8a81b20500708549dd6cd759cc73": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_901_programstudyplan_5.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "0cb2a05fa2a507ae64469754e0f9b9872dcf125ef7d8fd4541be941b63da7c46": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_902_programstudyplan_4.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "6d8ccc94164dac16951ddfd307a44a274cce002f117b9464bb132bdfd6e71f99": {
+  "source_path": "scraped/2026-2027_S2/documents/dept_908_programstudyplan_2.pdf",
+  "method": "direct_pdf",
+  "quality": "good",
+  "note": null
+ },
+ "152e864137c087846453453a1e7c737bbd6b8f2fe04cca71d380d3fb5afb66f2": {
+  "source_path": "waood/university_regulations/documents/students_with_disabilities_services_instructions_2022.pdf",
+  "method": "ocr_tesseract_ara",
+  "quality": "good",
+  "note": "طبقة النص في الملف مشوّهة، فقُرئ من صورة الصفحة"
+ },
+ "600e5a4b15a6fd69d0a157c5c2064d9b3b7b346701dfdf20668246cf3e00e1ba": {
+  "source_path": "waood/university_regulations/documents/student_housing_instructions_1994.pdf",
+  "method": "ocr_tesseract_ara",
+  "quality": "good",
+  "note": "طبقة النص في الملف مشوّهة، فقُرئ من صورة الصفحة"
+ },
+ "d8fa0b86156d2f45d6a5077aff4a911aac46a1e954a44ffc5197c656c40536c0": {
+  "source_path": "waood/university_regulations/documents/student_council_instructions.pdf",
+  "method": "ocr_tesseract_ara",
+  "quality": "good",
+  "note": "طبقة النص في الملف مشوّهة، فقُرئ من صورة الصفحة"
+ },
+ "e471ae191bb41286a70cdd2f2ae0ae1983bb3abab32d8efb7d7f5fccd1672c9a": {
+  "source_path": "waood/university_regulations/documents/student_name_correction_instructions_2008.pdf",
+  "method": "ocr_tesseract_ara",
+  "quality": "good",
+  "note": "طبقة النص في الملف مشوّهة، فقُرئ من صورة الصفحة"
+ }
+}

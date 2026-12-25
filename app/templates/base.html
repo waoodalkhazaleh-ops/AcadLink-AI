@@ -1,0 +1,43 @@
+{% macro icon(name, cls='') %}<svg class="icon {{ cls }}" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} | AcadLink</title>
+<meta name="description" content="اسأل عن مواعيد وشعب وخطة وتعليمات قسم علم البيانات والذكاء الاصطناعي في جامعة آل البيت، والجواب معه مصدره الرسمي.">
+<meta name="theme-color" content="#1C1F21">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.svg', v=v) }}" type="image/svg+xml">
+<link rel="preload" href="{{ url_for('static', filename='fonts/naskh-arabic.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/kufi-arabic.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css', v=v) }}">
+{% block head %}{% endblock %}
+</head>
+<body class="{% block page %}{% endblock %}">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+{% if user %}
+<header class="bar">
+  <a class="brand" href="{{ url_for('home') }}">{{ icon('mark', 'mark') }}<span dir="ltr">AcadLink</span></a>
+  <nav aria-label="الصفحات">
+    {% if user.role == 'student' %}
+    <a href="{{ url_for('ask') }}" {% if request.endpoint == 'ask' %}aria-current="page"{% endif %}>{{ icon('ask') }}اسأل</a>
+    <a href="{{ url_for('requests_page') }}" {% if request.endpoint == 'requests_page' %}aria-current="page"{% endif %}>{{ icon('requests') }}طلباتي{% if unseen %}<b class="count" aria-label="{{ unseen }} رد جديد">{{ unseen }}</b>{% endif %}</a>
+    {% else %}
+    <a href="{{ url_for('desk') }}" {% if request.endpoint == 'desk' %}aria-current="page"{% endif %}>{{ icon('requests') }}الأسئلة{% if waiting %}<b class="count" aria-label="{{ waiting }} بانتظار الرد">{{ waiting }}</b>{% endif %}</a>
+    <a href="{{ url_for('replies') }}" {% if request.endpoint == 'replies' %}aria-current="page"{% endif %}>{{ icon('saved') }}الردود المحفوظة</a>
+    {% endif %}
+  </nav>
+  <form class="exit" method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <span class="who">{{ user.name }}</span>
+    <button class="quiet">{{ icon('exit') }}<span>خروج</span></button>
+  </form>
+</header>
+{% endif %}
+<main id="main">
+{% for message in get_flashed_messages() %}<p class="flash" role="status">{{ icon('check') }}{{ message }}</p>{% endfor %}
+{% block main %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>
