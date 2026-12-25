@@ -1,0 +1,14 @@
+{
+  "registration": {
+    "name": "دائرة القبول والتسجيل", "email": "registration@aabu.edu.jo", "phone": "026297000، فرعي 4004",
+    "url": "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/call.aspx", "checked": "2026-12-25"
+  },
+  "it_college": {
+    "name": "كلية تكنولوجيا المعلومات", "email": "itcollege@aabu.edu.jo", "phone": "026297000، فرعي 3352",
+    "url": "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/Contactus.aspx", "checked": "2026-12-19"
+  },
+  "university": {
+    "name": "الجامعة", "email": "info@aabu.edu.jo", "phone": "026297000",
+    "url": "https://aabu.edu.jo/AR/", "checked": "2026-12-25"
+  }
+}

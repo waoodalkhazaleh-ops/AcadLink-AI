@@ -1,0 +1,212 @@
+# =====================================================================
+# AcadLink-AI — إعدادات نظام الـ Scraping
+# كل المصادر هون. لتعطيل مصدر: enabled: false
+# frequency:
+#   weekly   = يُعاد جمعه إذا مرّ على آخر جمع أكثر من min_days_between_weekly يوم
+#   per_term = يُجمع مرة واحدة لكل فصل (إلا إذا شغّلتِ بـ --force)
+# =====================================================================
+
+project:
+  output_root: "../data/scraped"          # نسبة لمجلد scraper/
+  team_sources_root: "../data/sources"    # ملفات الفريق (قراءة فقط)
+  source_authority: "جامعة آل البيت - كلية الأمير الحسين بن عبدالله لتكنولوجيا المعلومات"
+  min_days_between_weekly: 6
+  overrides_file: "manual_overrides.yaml"   # التصحيحات اليدوية (نسبة لمجلد scraper/)
+  corpus_dir: "../data/corpus"             # طبقة البيانات الموحّدة
+  static_text_cache: "../data/text_cache" # نصوص جاهزة لملفات .doc القديمة و PDF الممسوحة (OCR)
+  include_team_questions: false             # false = أسئلة الطلبة اللي كتبها الفريق ما بتدخل الـ corpus (بس الملفات والمعلومات)
+
+http:
+  user_agent: "AcadLink-AI-StudentProject/1.0 (Al al-Bayt University DSAI graduation-team research; polite scraper; contact: GitHub waoodalkhazaleh-ops)"
+  delay_seconds: 2.0                 # تأخير بين كل طلبين
+  timeout_seconds: 30
+  max_retries: 3
+  backoff_seconds: 3
+  respect_robots_txt: true
+  # قاعدة الفريق: إذا ظهرت حماية ضد البرامج لا نتجاوزها، بل ننزّل الملف يدوياً ونسجّل رابطه.
+
+sites:
+  # أي موقع نستخدم: auto (يفحص كل تشغيل) | legacy (القديم SharePoint) | new (الجديد Next.js)
+  main_site: auto
+  # عند auto: نجرب هذا أولاً، وإذا مش شغّال نستخدم الثاني (قرار الفريق: الجديد هو المعتمد)
+  prefer_site: new
+  main: "https://aabu.edu.jo"
+  web2: "https://web2.aabu.edu.jo"
+  sitemap: "https://aabu.edu.jo/sitemap.xml"
+  sitemap_host_rewrite: ["prod.aabu.edu.jo", "aabu.edu.jo"]
+
+# روابط الموقع القديم (SharePoint) — اكتُشفت في 2026-12-18
+legacy:
+  home_url: "https://aabu.edu.jo/ar/Pages/default.aspx"
+  college_url: "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/default.aspx"
+  administration_url: "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/collegeadministration.aspx"
+  course_list_url: "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cs/pages/coursedescription.aspx?facno={fac}&deptid={dept}"
+  calendar_url: "https://aabu.edu.jo/ar/pages/academiccalendar.aspx"
+  calendar_degrees: ["بكالوريوس"]          # أضيفي "دراسات عليا" إذا بدك
+  college_forms_url: "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/forms.aspx"
+  include_deputy_deans: false              # نائب/مساعدو العميد: لا يُجمعون (قرار الفريق)
+  # نماذج إضافية خارج الأقسام
+  extra_forms_pages:
+    - name: registration
+      label: "دائرة القبول والتسجيل"
+      url: "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/Forms.aspx"
+  # منظومة الجامعة التشريعية (مكتبات ملفات PDF)
+  regulation_sections:
+    - name: students
+      label: "تعليمات الطلبة"
+      url: "https://aabu.edu.jo/AR/Departments/legalaffairs/Pages/Students.aspx"
+    - name: degrees
+      label: "الدرجات العلمية"
+      url: "https://aabu.edu.jo/AR/Departments/legalaffairs/Pages/Degrees.aspx"
+    - name: laws
+      label: "القوانين"
+      url: "https://aabu.edu.jo/AR/Departments/legalaffairs/Pages/Laws.aspx"
+    - name: financial
+      label: "الشؤون المالية (ما يخص الطلبة فقط)"
+      url: "https://aabu.edu.jo/AR/Departments/legalaffairs/Pages/financialaffairs.aspx"
+      include_keywords: ["الطلبة", "الطالب", "رسوم", "منح"]
+    - name: misc
+      label: "متفرقات (ما يخص الطلبة فقط)"
+      url: "https://aabu.edu.jo/AR/Departments/legalaffairs/Pages/Misc.aspx"
+      include_keywords: ["الطلبة", "الطالب", "قبول"]
+  fees_urls:
+    - "https://aabu.edu.jo/ar/Departments/finance/Pages/hourfeesforundergraduate.aspx"
+  announcement_lists:
+    - name: university
+      url: "https://aabu.edu.jo/AR/Pages/AllAnnouncements.aspx"
+      all_relevant: false                  # تُفلتر بكلمات الكلية
+    - name: registration
+      url: "https://aabu.edu.jo/ar/Departments/registrationunit/Pages/Announcements.aspx"
+      all_relevant: true
+    - name: it_college_news
+      url: "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/default.aspx"
+      all_relevant: true
+    - name: student_affairs
+      url: "https://aabu.edu.jo/AR/DeanShips/StudentAffairs/Pages/NewsAndAnnouncements.aspx"
+      all_relevant: true
+    - name: finance
+      url: "https://aabu.edu.jo/AR/Departments/finance/Pages/Announcements.aspx"
+      all_relevant: false
+  # صفحات الكلية المعلوماتية (فُحصت 2026-12-18 وفيها محتوى)
+  custom_page_urls:
+    - "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/FacultyBrief.aspx"          # نبذة عن الكلية
+    - "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/Mission.aspx"               # الرؤية والرسالة
+    - "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/undergraduateprogs.aspx"    # برامج البكالوريوس
+    - "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/masterprogs.aspx"           # برامج الماجستير
+    - "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/collegecommittees.aspx"     # لجان الكلية
+    - "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/faculityboard.aspx"         # مجلس الكلية
+    - "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/statistics.aspx"            # إحصائيات الطلبة
+    - "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/Contactus.aspx"             # اتصل بنا (الكلية)
+    - "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/InstructionsMove.aspx"  # تعليمات الانتقال للجامعة
+    - "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/PapersRequired.aspx"    # آلية التقديم والوثائق المطلوبة
+    - "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/Guidelines.aspx"        # أدلة الخدمات الإلكترونية + دليل الطالب (PDF)
+
+college:
+  web2_faculty_no: 9                 # رقم كلية IT بنظام web2 (من قائمة الكليات في الجريدة)
+  slug: "faculty-of-prince-al-hussein-bin-abdallah-ii-for-it"
+  # كلمات للبحث في عناوين الأخبار/الإعلانات (بعد توحيد الحروف)
+  keywords_ar: ["تكنولوجيا المعلومات", "علم الحاسوب", "نظم المعلومات", "الامن السيبراني",
+                "علم البيانات", "الذكاء الاصطناعي", "كلية الامير الحسين"]
+  keywords_en_slug: ["information-technology", "faculty-of-it", "computer-science",
+                     "cyber", "data-science", "artificial-intelligence", "prince-al-hussein"]
+
+sources:
+  departments:            # اكتشاف أقسام الكلية تلقائياً (لا قائمة ثابتة بالكود)
+    enabled: true
+    frequency: per_term
+    category: "college_structure"
+
+  course_schedule:        # جريدة المواد والشعب
+    enabled: true
+    frequency: weekly
+    category: "course_schedule"
+    url: "https://web2.aabu.edu.jo/nara/reg/MatProgram/mat_program_main.jsp"
+    ajax_url: "https://web2.aabu.edu.jo/nara/reg/MatProgram/mat_program_hash_fac_no.jsp"
+    dept_list_url: "https://web2.aabu.edu.jo/nara/reg/MatProgram/dept_list.jsp"
+
+  academic_calendar:      # التقويم الجامعي — من الـ API اللي تستخدمه صفحة التقويم نفسها
+    enabled: true
+    frequency: weekly
+    category: "academic_calendar"
+    url: "https://aabu.edu.jo/ar/calendar"
+    api_url: "https://aabu.edu.jo/api/proxy/ingres/university_calendar"   # ?param1=<سنة>&param2=<درجة>
+    levels: [1]              # 1 = بكالوريوس، 2 = ماجستير  (ضيفي 2 إذا بدك الماجستير)
+    fallback_render: true    # إذا فشل الـ API: افتح الصفحة بـ Playwright واقرأ الجدول
+
+  faculty_members:        # أعضاء الهيئة التدريسية + صفحاتهم التعريفية
+    enabled: true
+    frequency: per_term
+    category: "faculty_members"
+    fetch_profiles: true
+
+  leadership:             # عميد الكلية + رؤساء الأقسام
+    enabled: true
+    frequency: per_term
+    category: "leadership"
+
+  department_governance:  # مجالس الأقسام واللجان ومعلومات الاتصال
+    enabled: true
+    frequency: per_term
+    category: "department_governance"
+
+  course_descriptions:    # وصف المساقات لكل قسم
+    enabled: true
+    frequency: per_term
+    category: "course_descriptions"
+
+  study_plans:            # الخطط الدراسية من web2/plan
+    enabled: true
+    frequency: per_term
+    category: "study_plan"
+    sec_list_url: "https://web2.aabu.edu.jo/plan/sec_list.jsp"
+    plan_url: "https://web2.aabu.edu.jo/plan/plan_mat.jsp"
+    # "auto" = سنة بداية العام الحالي. 2022 = الخطة السابقة: الشعب المطروحة ما زالت بأرقام موادها (مثل 908303)
+    plan_years: [2022, "auto"]
+
+  announcements:          # إعلانات + أخبار الكلية (مفلترة بالكلمات أعلاه)
+    enabled: true
+    frequency: weekly
+    category: "announcements"
+    listing_urls: ["https://aabu.edu.jo/ar/advertisements"]
+    include_news_from_sitemap: true
+    max_detail_pages: 25
+    download_attachments: true
+
+  custom_pages:           # صفحات ثابتة مهمة (رسوم الساعات، الامتحان الشامل)
+    enabled: true
+    frequency: per_term
+    category: "university_pages"
+    urls:
+      - "https://aabu.edu.jo/ar/custom-page/credit-hour-fees-for-undergraduate-students"
+      - "https://aabu.edu.jo/ar/custom-page/it-comprehensive-exam"
+    download_attachments: true
+
+  student_forms:          # نماذج الطلبة (DOC/PDF) من صفحات النماذج (موافَق عليه 2026-12-18)
+    enabled: true
+    frequency: per_term
+    category: "student_forms"
+
+  department_pages:       # صفحات القسم المعلوماتية (عن البرنامج، الأهداف، نتاجات التعلم، القبول، الإرشاد، الخطط PDF)
+    enabled: true
+    frequency: per_term
+    category: "department_info"
+    download_attachments: true
+
+  regulations:            # الأنظمة والتعليمات (PDF) + استخراج النص
+    enabled: true
+    frequency: per_term
+    category: "regulations"
+    download_files: true
+    extract_text: true
+
+  fees:                   # رسوم الساعات المعتمدة (جداول)
+    enabled: true
+    frequency: per_term
+    category: "fees"
+    only_our_college: true   # false = كل الكليات
+
+  broken_links_check:     # فحص روابط sources.json عند الفريق (قراءة فقط)
+    enabled: true
+    frequency: per_term
+    category: "qa"
+    max_urls: 120

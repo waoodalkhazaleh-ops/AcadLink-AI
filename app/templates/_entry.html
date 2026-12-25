@@ -1,0 +1,35 @@
+{%- macro icon(name) -%}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{%- endmacro -%}
+<article class="entry is-{{ m.action }}">
+  <h2 class="q">{{ q }}</h2>
+  <div class="a">
+    {{ m.text|answer(m.id) }}
+    {% if m.action == 'escalate' %}
+    <p class="onward"><a class="button" href="{{ url_for('requests_page') }}">{{ icon('requests') }}تابع الطلب {{ m.request_id }}</a></p>
+    {% endif %}
+    {% if m.action == 'answer' or (m.action == 'reply' and m.steps|length > 2) %}
+    <div class="tools">
+      {% if m.action == 'answer' %}<button type="button" class="quiet" data-copy>{{ icon('copy') }}<span>انسخ الجواب</span></button>{% endif %}
+      <button type="button" class="quiet" data-forward="{{ m.id }}">{{ icon('forward') }}<span>{{ 'لم يجبني، حوّله لرئيسة القسم' if m.action == 'answer' else 'حوّله لرئيسة القسم' }}</span></button>
+    </div>
+    {% endif %}
+    {% if m.steps|length > 1 %}
+    <details class="route">
+      <summary>{{ icon('path') }}كيف وصلنا لهذا؟</summary>
+      <ol>{% for s in m.steps %}<li><b>{{ s.name }}</b> {{ s.note }}</li>{% endfor %}</ol>
+    </details>
+    {% endif %}
+  </div>
+  {% if m.sources %}
+  <aside class="notes" aria-label="مصادر: {{ q }}">
+    {% for s in m.sources %}
+    <div class="note" id="n{{ m.id }}-{{ s.n }}" tabindex="-1">
+      <span class="n" aria-hidden="true">{{ s.n }}</span>
+      <p class="t">{{ s.title|title }}</p>
+      {% if s.date %}<p class="d">{{ 'تاريخ النسخة' if s.url else 'بتاريخ' }} {{ s.date|day }}</p>{% endif %}
+      <details><summary>{{ 'النص كما ورد' if s.url or s.title != 'رد رئيسة القسم' else 'السؤال الأصلي' }}</summary><p class="x">{{ s.excerpt }}</p></details>
+      {% if s.url %}<a class="go" href="{{ s.url }}" target="_blank" rel="noopener">{{ icon('source') }}افتح الصفحة الرسمية</a>{% endif %}
+    </div>
+    {% endfor %}
+  </aside>
+  {% endif %}
+</article>

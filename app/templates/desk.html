@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}الأسئلة المحوّلة{% endblock %}
+{% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
+{% block main %}
+<div class="sheet">
+  <h1>أسئلة بانتظار ردك</h1>
+  {% if not queue %}
+  <div class="empty"><p>لا توجد أسئلة الآن. أجاب النظام عن كل ما وصله من الوثائق.</p>
+  <p><a class="button" href="{{ url_for('replies') }}">{{ ico('saved') }}الردود المحفوظة</a></p></div>
+  {% else %}
+  <p class="intro">السؤال الذي كرره أكثر من طالب يظهر مرة واحدة، والأكثر تكراراً أولاً.</p>
+  <ol class="ledger">
+    {% for r in queue %}
+    <li class="open">
+      <span class="no">{{ r.id }}</span>
+      <div>
+        <h2>{{ r.question }}</h2>
+        <p class="meta"><strong class="state">{{ reasons[r.reason] }}</strong>
+          {% if r.askers == 1 %}{{ r.student }}{% else %}سأله {{ 'طالبان' if r.askers == 2 else r.askers ~ ' طلبة' }}{% endif %}، {{ r.created_at|stamp }}</p>
+        <details class="answering" {% if loop.first %}open{% endif %}>
+          <summary class="button">{{ ico('ask') }}اكتب الرد</summary>
+          <form method="post" action="{{ url_for('reply', request_id=r.id) }}" class="stack">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <label>الرد<textarea name="text" rows="4" maxlength="2000" required></textarea></label>
+            <fieldset>
+              <legend>لمن هذا الرد؟</legend>
+              <label class="choice"><input type="radio" name="scope" value="private" {% if r.reason == 'personal' or r.askers == 1 and r.reason == 'student' %}checked{% endif %} required>
+                <span><b>لهذا الطالب فقط</b> لا يراه أحد غيره.</span></label>
+              <label class="choice"><input type="radio" name="scope" value="public" {% if r.reason in ('insufficient', 'unverified') %}checked{% endif %}>
+                <span><b>رد عام</b> يُحفظ ويُستعمل لكل سؤال مشابه. لا تكتبي فيه معلومة تخص طالباً.</span></label>
+              <label class="expiry">ينتهي استعماله في
+                <input type="date" name="expires_on" value="{{ term_end }}" min="{{ today }}"></label>
+            </fieldset>
+            <button class="main-action">{{ ico('send') }}أرسل الرد</button>
+          </form>
+        </details>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</div>
+{% endblock %}

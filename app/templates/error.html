@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}خطأ {{ code }}{% endblock %}
+{% block main %}
+<div class="sheet"><h1>{{ text }}</h1><p><a class="button" href="{{ url_for('home') }}">العودة إلى البداية</a></p></div>
+{% endblock %}

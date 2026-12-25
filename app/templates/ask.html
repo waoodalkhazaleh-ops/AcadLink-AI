@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}اسأل{% endblock %}
+{% block page %}asking{% endblock %}
+{% block head %}<meta name="csrf" content="{{ csrf }}">{% endblock %}
+{% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
+{% block main %}
+<h1 class="sr">اسأل عن دراستك</h1>
+<div id="log" class="log" aria-live="polite">
+  {% set ns = namespace(q='') %}
+  {% for m in messages %}
+    {% if m.sender == 'student' %}{% set ns.q = m.text %}{% else %}{% with q = ns.q %}{% include '_entry.html' %}{% endwith %}{% endif %}
+  {% endfor %}
+</div>
+
+{% if not messages %}
+<section class="start" id="start">
+  <div>
+    <p class="big">ما سؤالك؟</p>
+    <p class="intro">اكتبه بلهجتك العادية، أو ابدأ من هنا:</p>
+    <ul class="samples">
+      {% for name, q in [('calendar', 'متى السحب والإضافة؟'), ('section', 'مين بيدرس تعلم الآلة، وأي ساعة؟'),
+                         ('plan', 'شو المتطلب السابق للتعلم العميق؟'), ('rule', 'كم نسبة الغياب المسموحة؟'),
+                         ('fees', 'كم رسوم الساعة للموازي بعلم البيانات؟'), ('training', 'شو شروط جهة التدريب الميداني؟')] %}
+      <li><button type="button" data-ask="{{ q }}">{{ ico(name) }}<span>{{ q }}</span></button></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% if upcoming %}
+  <aside class="dates" aria-labelledby="dates-title">
+    <h2 id="dates-title">مواعيد قريبة</h2>
+    <ol>
+      {% for e in upcoming %}<li><time datetime="{{ e.start }}">{{ e.start|day }}{% if e.end %}<br>إلى {{ e.end|day }}{% endif %}</time><span>{{ e.title }}</span></li>{% endfor %}
+    </ol>
+    <a href="{{ upcoming[0].url }}" target="_blank" rel="noopener">{{ ico('source') }}التقويم الرسمي</a>
+  </aside>
+  {% endif %}
+</section>
+{% endif %}
+
+<form id="composer" class="composer">
+  <div class="line">
+    <label class="sr" for="question">سؤالك</label>
+    <textarea id="question" rows="1" maxlength="{{ limit }}" placeholder="اكتب سؤالك هنا" enterkeyhint="send" required></textarea>
+    <button class="main-action" id="send">{{ ico('send') }}<span>اسأل</span></button>
+  </div>
+  <p class="hint"><span id="status" role="status">لا حاجة لكتابة اسمك أو رقمك الجامعي.</span>
+  {% if messages %}<button class="quiet" form="clear">امسح المحادثة</button>{% endif %}</p>
+</form>
+<form id="clear" method="post" action="{{ url_for('clear') }}"><input type="hidden" name="csrf" value="{{ csrf }}"></form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='ask.js', v=v) }}" defer></script>{% endblock %}

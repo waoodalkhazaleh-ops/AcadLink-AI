@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}طلباتي{% endblock %}
+{% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
+{% block main %}
+<div class="sheet">
+  <h1>طلباتي</h1>
+  {% if not rows %}
+  <div class="empty">
+    <p>لا يوجد لك سؤال عند رئيسة القسم.</p>
+    <p><a class="button" href="{{ url_for('ask') }}">{{ ico('ask') }}اسأل الآن</a></p>
+  </div>
+  {% else %}
+  <p class="intro">الأسئلة التي وصلت إلى رئيسة القسم، وردودها.</p>
+  <ol class="ledger">
+    {% for r in rows %}
+    <li class="{{ 'done' if r.reply else 'open' }}{{ ' fresh' if r.reply and not r.seen }}">
+      <span class="no">{{ r.id }}</span>
+      <div>
+        <h2>{{ r.question }}</h2>
+        {% if r.reply %}
+        <blockquote>{% for p in r.reply.split('\n') if p.strip() %}<p>{{ p }}</p>{% endfor %}</blockquote>
+        {% endif %}
+        <p class="meta"><strong class="state">{{ ('رد جديد' if not r.seen else 'تم الرد') if r.reply else 'بانتظار الرد' }}</strong>
+          {% if r.reply %}رد رئيسة القسم، {{ r.replied_at|stamp }}{% else %}أُرسل {{ r.created_at|stamp }}{% endif %}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</div>
+{% endblock %}
