@@ -15,8 +15,10 @@
 {% if not messages %}
 <section class="start" id="start">
   <div>
-    <p class="big">ما سؤالك؟</p>
-    <p class="intro">اكتبه بلهجتك العادية، أو ابدأ من هنا:</p>
+    <div class="welcome">
+      <p class="big">ما سؤالك؟</p>
+      <p class="intro">اكتبه بلهجتك العادية، أو ابدأ من هنا:</p>
+    </div>
     <ul class="samples">
       {% for name, q in [('calendar', 'متى السحب والإضافة؟'), ('section', 'مين بيدرس تعلم الآلة، وأي ساعة؟'),
                          ('plan', 'شو المتطلب السابق للتعلم العميق؟'), ('rule', 'كم نسبة الغياب المسموحة؟'),

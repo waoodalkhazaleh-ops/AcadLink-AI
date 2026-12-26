@@ -6,11 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{% endblock %} | AcadLink</title>
 <meta name="description" content="اسأل عن مواعيد وشعب وخطة وتعليمات قسم علم البيانات والذكاء الاصطناعي في جامعة آل البيت، والجواب معه مصدره الرسمي.">
-<meta name="theme-color" content="#1C1F21">
+<meta name="theme-color" content="#0A0F1E">
 <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg', v=v) }}" type="image/svg+xml">
-<link rel="preload" href="{{ url_for('static', filename='fonts/naskh-arabic.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ url_for('static', filename='fonts/kufi-arabic.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/plex-arabic-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/messiri-arabic-700.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css', v=v) }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='lux.css', v=v) }}">
 {% block head %}{% endblock %}
 </head>
 <body class="{% block page %}{% endblock %}">
@@ -38,6 +39,10 @@
 {% for message in get_flashed_messages() %}<p class="flash" role="status">{{ icon('check') }}{{ message }}</p>{% endfor %}
 {% block main %}{% endblock %}
 </main>
+<footer class="foot">
+  <p><b>فريق التطوير</b> وعود الخزاعلة، شهد غفار، مريم غزاوي، هالة أبو شندي</p>
+  <p>قسم علم البيانات والذكاء الاصطناعي، جامعة آل البيت</p>
+</footer>
 {% block scripts %}{% endblock %}
 </body>
 </html>
