@@ -1,10 +1,16 @@
 {% extends 'base.html' %}
 {% block title %}الدخول{% endblock %}
 {% block page %}door{% endblock %}
+{% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
 {% block main %}
+<div class="stage">
+<picture class="view">
+  <source media="(max-width: 900px)" srcset="{{ url_for('static', filename='img/gate-tall.jpg', v=v) }}">
+  <img src="{{ url_for('static', filename='img/gate-wide.jpg', v=v) }}" alt="بوابة جامعة آل البيت مضاءة وقت الغسق" width="2080" height="1170" fetchpriority="high">
+</picture>
 <section class="enter">
   <p class="brand">{{ self.mark() }}<span dir="ltr">AcadLink</span></p>
-  <h1>اسأل القسم،<br>والجواب معه مصدره.</h1>
+  <h1>بوابتك الذكية<br>لكل سؤال جامعي</h1>
   <p class="intro">مواعيد، وشعب، وخطة، وتعليمات. من وثائق جامعة آل البيت الرسمية. وما ليس فيها يصل إلى رئيسة القسم.</p>
   <form method="post" class="stack">
     <input type="hidden" name="csrf" value="{{ csrf }}">
@@ -21,6 +27,62 @@
   <p class="next"><span>أقرب موعد</span><strong>{{ e.title }}</strong> {{ e.start|day }}{% if e.end %} إلى {{ e.end|day }}{% endif %}</p>
   {% endfor %}
 </section>
-<div class="gate"><img src="{{ url_for('static', filename='img/gate.svg', v=v) }}" alt="بوابة جامعة آل البيت: قباب ومداميك من الحجر الأبيض والبازلت" width="640" height="406"></div>
+</div>
+
+<section class="act" id="answers">
+  <div class="act-head"><h2>جواب واحد، واضح، وموثّق</h2>
+  <p>كل جواب يأتي من وثيقة رسمية، ومصدره بجانبه.</p></div>
+  <div class="demo" id="demo">
+    {% set demo = [
+      ('الغياب', 'كم نسبة الغياب المسموحة؟', '20%', 'من ساعات المساق. من يتجاوزها يُحرم من الامتحانات اللاحقة فيه.', 'تعليمات منح درجة البكالوريوس، المادة 12'),
+      ('الرسوم', 'كم رسوم الساعة للموازي بعلم البيانات؟', '75 دينار', 'للساعة المعتمدة الواحدة في برنامج البكالوريوس الموازي.', 'صفحة رسوم الساعات، موقع الجامعة'),
+      ('الخطة', 'شو المتطلب السابق للتعلم العميق؟', 'تعلم الآلة', 'المادة 908373، حسب خطة 2026/2027.', 'الخطة الدراسية، علم البيانات والذكاء الاصطناعي'),
+      ('القرار', 'بدي استثناء لتسجيل مادة مغلقة', 'لرئيسة القسم', 'هذا يحتاج قراراً، فلا يجيب النظام من عنده. يحوّله ويعطي الطالب رقم طلب.', None)] %}
+    <div class="demo-tabs" role="group" aria-label="أمثلة">
+      {% for d in demo %}<button type="button" data-demo="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ d[0] }}</button>{% endfor %}
+    </div>
+    {% for d in demo %}
+    <div class="demo-item" {% if not loop.first %}hidden{% endif %}>
+      <p class="demo-q">{{ d[1] }}</p>
+      <strong>{{ d[2] }}</strong>
+      <p>{{ d[3] }}</p>
+      <p class="demo-s">{{ ico('source' if d[4] else 'forward') }}{{ d[4] or 'يظهر ردها في صفحة طلباتي' }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="act path">
+  <h2>رحلة السؤال</h2>
+  <ol>
+    {% for icon, name, text in [
+      ('ask', 'يفهم', 'يقرأ اللهجة ويحدد المطلوب.'), ('path', 'يبحث', 'يفتّش في وثائق الجامعة.'),
+      ('rule', 'يصوغ', 'يكتب الجواب من النص فقط.'), ('check', 'يتحقق', 'يطابق الأرقام والمصادر.'),
+      ('send', 'يوصل', 'للطالب، أو لرئيسة القسم.')] %}
+    <li><span>{{ ico(icon) }}</span><h3>{{ name }}</h3><p>{{ text }}</p></li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="act chair">
+  <div><h2>رئيسة القسم ترى ما يحتاجها فقط</h2>
+  <p>النظام يجيب عن الأسئلة المتكررة، ويترك القرار لصاحبته.</p></div>
+  <ul>
+    <li><b>سؤال واحد بدل عشرة</b>السؤال الذي كرره الطلبة يظهر مرة واحدة.</li>
+    <li><b>رد يُحفظ</b>ردها العام يصل لكل من يسأل السؤال نفسه.</li>
+    <li><b>لا جواب قديم</b>لكل رد عام تاريخ انتهاء.</li>
+  </ul>
+</section>
+
+<section class="act team">
+  <h2>فريق التطوير</h2>
+  <ul>
+    {% for name, work in [('وعود الخزاعلة', 'جمع البيانات، ومعالجة العربية، والبحث'), ('شهد غفار', 'واجهة المستخدم، وقاعدة البيانات'),
+                          ('مريم غزاوي', 'فهم السؤال، وتنسيق الخطوات، والتحويل'), ('هالة أبو شندي', 'صياغة الجواب، والتحقق منه، والتقييم')] %}
+    <li><b>{{ name }}</b>{{ work }}</li>
+    {% endfor %}
+  </ul>
+</section>
 {% endblock %}
 {% block mark %}<svg class="icon mark" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#mark"/></svg>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='landing.js', v=v) }}" defer></script>{% endblock %}
