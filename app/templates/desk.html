@@ -3,12 +3,15 @@
 {% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
 {% block main %}
 <div class="sheet">
-  <h1>أسئلة بانتظار ردك</h1>
+  <header class="head">
+    <div><h1>أسئلة بانتظار ردك</h1>
+    <p class="intro">{{ 'السؤال الذي كرره أكثر من طالب يظهر مرة واحدة، والأكثر تكراراً أولاً.' if queue else 'كل شيء مُجاب.' }}</p></div>
+    {% if queue %}<dl class="stats"><div><dt>أسئلة</dt><dd>{{ queue|length }}</dd></div><div><dt>طلبة ينتظرون</dt><dd>{{ queue|sum(attribute='askers') }}</dd></div></dl>{% endif %}
+  </header>
   {% if not queue %}
   <div class="empty"><p>لا توجد أسئلة الآن. أجاب النظام عن كل ما وصله من الوثائق.</p>
   <p><a class="button" href="{{ url_for('replies') }}">{{ ico('saved') }}الردود المحفوظة</a></p></div>
   {% else %}
-  <p class="intro">السؤال الذي كرره أكثر من طالب يظهر مرة واحدة، والأكثر تكراراً أولاً.</p>
   <ol class="ledger">
     {% for r in queue %}
     <li class="open">

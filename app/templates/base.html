@@ -12,7 +12,8 @@
 <link rel="preload" href="{{ url_for('static', filename='fonts/messiri-arabic-700.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css', v=v) }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='lux.css', v=v) }}">
-{% block head %}{% endblock %}
+{% if user %}<link rel="stylesheet" href="{{ url_for('static', filename='inner.css', v=v) }}">
+{% endif %}{% block head %}{% endblock %}
 </head>
 <body class="{% block page %}{% endblock %}">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
