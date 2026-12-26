@@ -15,6 +15,7 @@ from werkzeug.exceptions import HTTPException
 
 from agent.orchestrator import Orchestrator
 from app.formatting import academic_years, answer_html, ar_day, ar_stamp
+from app.microsoft_auth import MicrosoftLogin, random_password
 from database.store import Store
 from shared.settings import ROOT
 
@@ -50,7 +51,17 @@ class Throttle:
         self.hits[key].append(time.monotonic())
 
 
-def create_app(store: Store | None = None, orchestrator: Orchestrator | None = None) -> Flask:
+def content_policy(extra: dict[str, str]) -> str:
+    base = {"default-src": "'none'", "img-src": "'self' data:", "style-src": "'self'", "script-src": "'self'",
+            "font-src": "'self'", "connect-src": "'self'", "form-action": "'self'", "base-uri": "'none'",
+            "frame-ancestors": "'none'", "manifest-src": "'self'"}
+    for key, value in extra.items():
+        base[key] = f"{base[key]} {value}" if key in base else value
+    return "; ".join(f"{k} {v}" for k, v in base.items())
+
+
+def create_app(store: Store | None = None, orchestrator: Orchestrator | None = None,
+               microsoft: MicrosoftLogin | None = None) -> Flask:
     app = Flask(__name__)
     app.config.update(SECRET_KEY=secret_key(), SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
                       SESSION_COOKIE_SECURE=os.environ.get("HTTPS") == "1", MAX_CONTENT_LENGTH=64 * 1024,
@@ -58,6 +69,8 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
     store = store or Store()
     engine = orchestrator or Orchestrator.from_env(store)
     logins, asks = Throttle(6, 300), Throttle(12, 60)
+    microsoft = microsoft or MicrosoftLogin.from_env()
+    policy = content_policy(microsoft.csp_sources())
     version = str(int(max(p.stat().st_mtime for p in (Path(app.root_path) / "static").rglob("*") if p.is_file())))
     app.jinja_env.filters.update(answer=answer_html, day=ar_day, stamp=ar_stamp, title=academic_years)
 
@@ -75,9 +88,7 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
 
     @app.after_request
     def headers(r):
-        r.headers["Content-Security-Policy"] = ("default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
-                                                "font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; "
-                                                "frame-ancestors 'none'; manifest-src 'self'")
+        r.headers["Content-Security-Policy"] = policy
         r.headers["X-Content-Type-Options"] = "nosniff"
         r.headers["Referrer-Policy"] = "same-origin"
         if request.endpoint != "static":
@@ -87,7 +98,7 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
     @app.context_processor
     def shared():
         user = g.get("user")
-        return {"user": user, "csrf": session.get("csrf", ""), "v": version, "reasons": REASONS,
+        return {"user": user, "csrf": session.get("csrf", ""), "v": version, "reasons": REASONS, "microsoft": microsoft,
                 "unseen": store.unseen_replies(user["id"]) if user and user["role"] == "student" else 0,
                 "waiting": len(store.queue()) if user and user["role"] == "chair" else 0}
 
@@ -131,6 +142,33 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
                 logins.hit(key)
                 error = "اسم المستخدم أو كلمة المرور غير صحيحة."
         return render_template("login.html", error=error, username=username, upcoming=upcoming(1)), 401 if error else 200
+
+    @app.post("/login/microsoft")
+    def login_microsoft():
+        """يستقبل ID token من Firebase بعد نافذة مايكروسوفت، ويتأكد منه هون بالسيرفر."""
+        if not microsoft.enabled:
+            abort(404)
+        key = (request.remote_addr, "microsoft")
+        if logins.blocked(key):
+            return jsonify(error="محاولات كثيرة. انتظر خمس دقائق ثم أعد المحاولة."), 429
+        token = (request.get_json(silent=True) or {}).get("id_token", "")
+        if not isinstance(token, str) or not token or len(token) > 8192:
+            logins.hit(key)
+            return jsonify(error="ما وصلنا رد من مايكروسوفت. جرّب مرة ثانية."), 400
+        try:
+            claims = microsoft.verify(token)
+            email, name, role = microsoft.account(claims)
+        except PermissionError as e:
+            logins.hit(key)
+            return jsonify(error=str(e)), 403
+        except Exception:
+            logging.getLogger(__name__).warning("رفضنا توكن مايكروسوفت", exc_info=True)
+            logins.hit(key)
+            return jsonify(error="ما قدرنا نتأكد من دخولك. جرّب مرة ثانية."), 401
+        user = store.microsoft_user(email, name, role, random_password())
+        session.clear()
+        session["uid"], session.permanent = user["id"], True
+        return jsonify(next=url_for("home"))
 
     @app.post("/logout")
     def logout():

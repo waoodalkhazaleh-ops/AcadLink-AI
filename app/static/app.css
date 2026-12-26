@@ -242,3 +242,14 @@ fieldset:has([value=private]:checked) .expiry { display: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 @media (forced-colors: active) { .q::before, .note .n, .cite, .no { border: 1px solid; } }
+
+/* الدخول بحساب مايكروسوفت (app/microsoft_auth.py) */
+.sso { display: grid; gap: var(--s3); margin-block-end: var(--s6); }
+.sso-or { display: flex; align-items: center; gap: var(--s3); color: inherit; opacity: .75; font-size: .875rem; }
+.sso-or::before, .sso-or::after { content: ""; flex: 1; border-block-start: 1px solid currentColor; opacity: .35; }
+.sso-button { min-height: 54px; width: 100%; gap: var(--s3); padding: var(--s3) var(--s5); border-radius: 12px; font-size: .9375rem; background: #fff; color: #1b1b1b; border: 1px solid #8c8c8c; font-weight: 600; cursor: pointer; }
+.sso-button:hover { background: #f3f3f3; }
+.sso-button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.sso .sso-button:disabled { opacity: .6; color: #1b1b1b; cursor: progress; }
+.ms-logo { width: 21px; height: 21px; flex: none; }
+.sso .problem[hidden] { display: none; }

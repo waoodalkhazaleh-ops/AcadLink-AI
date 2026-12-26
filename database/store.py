@@ -51,6 +51,18 @@ class Store:
         valid = check_password_hash(row["password_hash"] if row else self._dummy, password)
         return self._user(row) if row and valid else None
 
+    def microsoft_user(self, email: str, name: str, role: str, password: str) -> dict:
+        """حساب لمن دخل بمايكروسوفت: اسم المستخدم هو الإيميل. أول مرة بننشئه، وبعدها بنحدّث الاسم والدور."""
+        with self._db() as db:
+            row = db.execute("SELECT * FROM users WHERE username = ?", (email,)).fetchone()
+            if row is None:
+                db.execute("INSERT INTO users (username, name, password_hash, role) VALUES (?, ?, ?, ?)",
+                           (email, name, generate_password_hash(password), role))
+            elif (row["name"], row["role"]) != (name, role):
+                db.execute("UPDATE users SET name = ?, role = ? WHERE id = ?", (name, role, row["id"]))
+            row = db.execute("SELECT * FROM users WHERE username = ?", (email,)).fetchone()
+        return self._user(row)
+
     def user(self, user_id: int) -> dict | None:
         with self._db() as db:
             row = db.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
