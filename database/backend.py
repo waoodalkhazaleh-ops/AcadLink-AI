@@ -79,9 +79,11 @@ class Backend:
             from psycopg_pool import ConnectionPool
             self.IntegrityError = psycopg.errors.IntegrityError
             # مجموعة اتصالات مفتوحة: فتح اتصال جديد على Neon لكل سؤال بطيء
+            import atexit
             self._pool = ConnectionPool(self.url, min_size=1, max_size=5, timeout=20, open=True,
                                         kwargs={"connect_timeout": 15, "autocommit": False},
                                         check=ConnectionPool.check_connection)
+            atexit.register(self.close)          # يسكّر الاتصالات بهدوء لما السيرفر يطفي
         else:
             self.IntegrityError = sqlite3.IntegrityError
             self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -119,5 +121,5 @@ class Backend:
             db.close()
 
     def close(self) -> None:
-        if self.postgres:
+        if self.postgres and not self._pool.closed:
             self._pool.close()

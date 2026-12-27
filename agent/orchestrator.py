@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import re
 import logging
 import time
 
@@ -93,7 +94,15 @@ class Orchestrator:
         if u.intent in ("greeting", "out_of_scope"):
             return Result("reply", u.reply)
         if u.intent == "personal":
+            # قرار شخصي بس عند جهة ثانية بالجامعة (سكن، منح، مواصلات...): ما إله دخل برئيسة القسم
+            if owner_of(question) == "university":
+                return self._route(user_id, question, "university", "personal", steps)
             return self._escalate(user_id, question, "personal", steps)
+        # كلمة وحدة بدون سياق (بالقواعد): بنسأل الطالب يوضّح. مع Gemini وكيل الفهم بيوسّع السؤال لحاله
+        if self.model is None and not history and len(re.findall(r"\w+", question)) == 1:
+            steps.append({"name": "وكيل الفهم", "note": "السؤال كلمة وحدة، طلبنا توضيح"})
+            return Result("reply", f"شو بدك تعرف عن \"{question.strip(' ؟?')}\" بالزبط؟ "
+                                   "مثلاً: الشروط، أو المواعيد، أو المتطلبات، أو مين المسؤول.")
 
         replies = self.store.public_replies(today)
         saved = best_match(question, replies) or best_match(u.search_query, replies)

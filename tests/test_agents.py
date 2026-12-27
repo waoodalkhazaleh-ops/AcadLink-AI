@@ -180,3 +180,35 @@ def test_model_can_name_the_owner_and_split_the_question(store, searcher):
     u = {**understood("x"), "owner": "department", "parts": ["أ", "ب"]}
     o, _ = make(store, searcher, u, INSUFFICIENT, INSUFFICIENT, INSUFFICIENT, INSUFFICIENT)
     assert o.ask(store.mariam, "سؤال ثان").action == "escalate"
+
+
+# ---------------------------------------------------------------- إضافات مريم: التعلّم من رد الدكتورة والتوجيه
+@pytest.mark.parametrize("again", ["هل في ورشة بايثون للقسم هالفصل؟", "في ورشة بايثون هالفصل؟",
+                                   "بدي اعرف اذا القسم عامل ورشة بايثون", "ورشة بايثون بالقسم في ولا لا؟"])
+def test_after_a_public_reply_the_same_question_is_answered_without_the_chair(store, searcher, again):
+    o, _ = make(store, searcher)
+    first = o.ask(store.mariam, "هل في ورشة بايثون للقسم هالفصل؟")
+    assert first.action == "escalate"
+    store.reply(first.request_id, "آه، الورشة يوم الأحد بمختبر 3.", public=True, expires_on="2027-02-28")
+    queued = len(store.queue())
+    out = o.ask(store.hala, again)
+    assert out.action == "answer" and "مختبر 3" in out.message and out.request_id is None
+    assert len(store.queue()) == queued == 0                    # ما انعمل طلب جديد للدكتورة
+
+
+def test_approval_wording_is_a_decision_for_the_chair(store, searcher):
+    o, _ = make(store, searcher)
+    assert o.ask(store.mariam, "ممكن توافقي اسجل 21 ساعة هالفصل؟").action == "escalate"
+
+
+def test_personal_request_for_another_office_is_redirected_not_escalated(store, searcher):
+    o, _ = make(store, searcher)
+    out = o.ask(store.mariam, "بدي استثناء من رسوم السكن")
+    assert out.action == "reply" and out.request_id is None and not store.queue()
+    assert o.ask(store.hala, "بدي استثناء لتسجيل مادة مغلقة").action == "escalate"   # هاد قرار القسم
+
+
+def test_one_word_question_asks_what_exactly(store, searcher):
+    o, _ = make(store, searcher)
+    out = o.ask(store.mariam, "تدريب")
+    assert out.action == "reply" and "بالزبط" in out.message and not store.queue()
