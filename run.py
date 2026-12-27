@@ -19,6 +19,7 @@ def main() -> None:
     app = create_app()
     host, port = os.environ.get("HOST", "127.0.0.1"), int(os.environ.get("PORT", "8000"))
     print(f"الصياغة: {'Gemini (' + settings.GEMINI_MODEL + ')' if settings.GEMINI_API_KEY else 'محلية، لا يوجد مفتاح Gemini في .env'}")
+    print(f"قاعدة البيانات: {'Postgres أونلاين (DATABASE_URL)' if settings.DATABASE_URL else 'ملف SQLite محلي'}")
     print(f"افتحي: http://{host}:{port}")
     from waitress import serve
     serve(app, host=host, port=port, threads=8)

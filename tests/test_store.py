@@ -1,12 +1,11 @@
-import sqlite3
-
 import pytest
 
 
 def test_passwords_are_hashed_and_login_works(store):
     assert store.login("MARIAM", "secret-1")["role"] == "student"
     assert store.login("mariam", "wrong") is None and store.login("nobody", "x") is None
-    raw = sqlite3.connect(store.path).execute("SELECT password_hash FROM users").fetchall()
+    with store._db() as db:
+        raw = db.execute("SELECT password_hash FROM users").fetchall()
     assert all("secret" not in h[0] for h in raw)
 
 
@@ -31,7 +30,7 @@ def test_private_reply_leaves_linked_students_waiting(store):
 
 def test_reply_twice_is_refused_and_public_needs_expiry(store):
     rid = store.add_request(store.mariam, "س", "insufficient")
-    with pytest.raises(sqlite3.IntegrityError):
+    with pytest.raises(store.IntegrityError):
         store.reply(rid, "عام بلا تاريخ", public=True)
     store.reply(rid, "رد", public=False)
     with pytest.raises(LookupError):

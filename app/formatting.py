@@ -72,3 +72,10 @@ def ar_stamp(utc: str | None) -> str:
         return ""
     d = dt.datetime.fromisoformat(utc) + dt.timedelta(hours=3)
     return f"{d.day} {MONTHS[d.month - 1]}، {d:%H:%M}"
+
+
+def student_number(username: str | None) -> str:
+    """الرقم الجامعي من اسم المستخدم: 2300908118@st.aabu.edu.jo ← 2300908118، أو الرقم نفسه إذا الحساب بالرقم.
+    حساب مش برقم (زي student1) ما إله رقم."""
+    local = (username or "").split("@", 1)[0].strip()
+    return local if local.isdigit() else ""

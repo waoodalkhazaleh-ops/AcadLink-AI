@@ -18,7 +18,7 @@ python run.py
 ثم افتحي <http://127.0.0.1:8000>.
 
 - ضعي مفتاح Gemini في `.env` (من <https://aistudio.google.com/apikey>) قبل `run.py`. ملف `.env` لا يُرفع على GitHub.
-- `database.seed` ينشئ `student1` و`student2` و`chair`، ويطبع كلمة المرور مرة واحدة. لتثبيتها اكتبي `DEMO_PASSWORD` في `.env` أولاً.
+- `database.seed` ينشئ `student1` و`student2` (كلمة المرور `DEMO_PASSWORD`) وحساب رئيسة القسم `suhaila` (كلمة المرور `CHAIR_PASSWORD`)، وكل تشغيل بيرجّع كلمات المرور لقيم `.env`. وينشئ `admin` مرة واحدة (`ADMIN_PASSWORD`، أو `DEMO_PASSWORD` إذا فاضي).
 - **بلا مفتاح** يعمل النظام أيضاً: ينقل نص المصدر كما هو بدل صياغته، ويحوّل أكثر.
 
 ## كيف يعمل
@@ -84,3 +84,5 @@ python -m retrieval.chunker
 
 - `docs/data-audit.md`: ما وُجد في البيانات وما أُصلح
 - `docs/design-system.md`: نظام التصميم وتدقيق الواجهة
+- `docs/MICROSOFT_LOGIN.md`: الدخول بحساب مايكروسوفت الجامعي (اختياري)
+- `docs/DEPLOY.md`: نشر الموقع على Render مع قاعدة بيانات Neon تحفظ الحسابات والطلبات

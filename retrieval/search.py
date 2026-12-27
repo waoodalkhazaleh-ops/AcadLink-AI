@@ -35,6 +35,8 @@ CATEGORY_HINTS = {
 BOOST_CATEGORY = 1.35         # الفئة التي توقعها وكيل الفهم. ترجيح وليس فلترة، فلو أخطأ لا نفقد الجواب
 BOOST_DEPARTMENT = 1.2        # مدرّسو القسم وشعبه قبل باقي أقسام الكلية
 BOOST_WHEN = 1.4              # "متى..." جوابها غالباً حدث في التقويم
+BOOST_CHAIR = 1.3             # معلومة أضافتها رئيسة القسم أحدث من الوثائق المجمّعة
+CHAIR_PREFIX = "chair"
 _WHEN = re.compile(r"(?<!\w)(?:متي|امتي|ايمتي|موعد|تاريخ|اخر يوم)(?!\w)")
 TERM_WORDS = {"S1": ("الفصل الاول", "الفصل هاد", "هاد الفصل", "هذا الفصل", "الفصل الحالي"),
               "S2": ("الفصل الثاني", "الفصل الجاي", "الفصل القادم"), "S3": ("الصيفي",)}
@@ -43,10 +45,15 @@ TERM_WORDS = {"S1": ("الفصل الاول", "الفصل هاد", "هاد ال�
 class Searcher:
     def __init__(self, path: Path = CHUNKS, today: dt.date | None = None):
         with Path(path).open(encoding="utf-8") as f:
-            self.chunks = [Chunk(**json.loads(line)) for line in f if line.strip()]
+            self.base = [Chunk(**json.loads(line)) for line in f if line.strip()]
         self.today = today
-        self.index = BM25([self._document(c) for c in self.chunks])
-        self.by_id = {c.chunk_id: c for c in self.chunks}
+        self.refresh([])
+
+    def refresh(self, extra: list[Chunk]) -> None:
+        """يعيد بناء الفهرس: وثائق البيانات + ما أضافته رئيسة القسم. سريع (أقل من ثانية)."""
+        chunks = self.base + list(extra)
+        index = BM25([self._document(c) for c in chunks])
+        self.chunks, self.index, self.by_id = chunks, index, {c.chunk_id: c for c in chunks}
 
     @staticmethod
     def _document(c: Chunk) -> list[str]:
@@ -70,7 +77,7 @@ class Searcher:
 
     # ------------------------------------------------------------ الترجيح
     def _weight(self, c: Chunk, category: str | None, term: str | None, when: bool) -> float:
-        w = 1.0
+        w = BOOST_CHAIR if c.chunk_id.startswith(CHAIR_PREFIX) else 1.0
         if category and c.category == category:
             w *= BOOST_CATEGORY
         if c.category in ("faculty", "course_schedule", "study_plan", "fees_financial", "department_leadership"):

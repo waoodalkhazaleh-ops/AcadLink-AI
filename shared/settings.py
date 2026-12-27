@@ -21,3 +21,5 @@ load_env()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 DATABASE = Path(os.environ.get("ACADLINK_DB", ROOT / "database" / "acadlink.db"))
+# قاعدة أونلاين (Postgres، مثلاً Neon). إذا فاضي بنضل على ملف SQLite فوق.
+DATABASE_URL = os.environ.get("DATABASE_URL", "")

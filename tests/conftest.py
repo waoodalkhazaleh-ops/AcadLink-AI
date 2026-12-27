@@ -1,3 +1,4 @@
+import os
 import datetime as dt
 import sys
 from pathlib import Path
@@ -42,8 +43,17 @@ def searcher():
 
 @pytest.fixture
 def store(tmp_path):
-    s = Store(tmp_path / "test.db")
+    # TEST_DATABASE_URL=postgresql://... بيشغّل نفس الاختبارات على Postgres (قاعدة فاضية لكل اختبار)
+    url = os.environ.get("TEST_DATABASE_URL")
+    if url:
+        import psycopg
+        with psycopg.connect(url, autocommit=True) as conn:
+            conn.execute("DROP TABLE IF EXISTS data_runs, settings, note_files, notes, replies, messages, requests, users CASCADE")
+        s = Store(url=url)
+    else:
+        s = Store(tmp_path / "test.db")
     s.mariam = s.add_user("mariam", "مريم التجريبية", "secret-1")
     s.hala = s.add_user("hala", "هالة التجريبية", "secret-2")
     s.chair = s.add_user("chair", "رئيسة القسم", "secret-3", "chair")
-    return s
+    yield s
+    s.backend.close()
