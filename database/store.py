@@ -207,8 +207,31 @@ class Store:
 
     def notes(self, active_only: bool = False) -> list[dict]:
         with self._db() as db:
-            sql = "SELECT * FROM notes" + (" WHERE active = 1" if active_only else "") + " ORDER BY active DESC, id DESC"
+            sql = ("SELECT n.*, f.id AS file_id, f.filename, f.size AS file_size, f.text AS file_text FROM notes n "
+                   "LEFT JOIN note_files f ON f.note_id = n.id"
+                   + (" WHERE n.active = 1" if active_only else "") + " ORDER BY n.active DESC, n.id DESC")
             return [dict(r) for r in db.execute(sql)]
+
+    def set_note_file(self, note_id: int, filename: str, mime: str, data: bytes, text: str) -> int:
+        """يحفظ ملف المعلومة (ملف واحد لكل معلومة؛ الجديد بيحل محل القديم)."""
+        with self._db() as db:
+            db.execute("DELETE FROM note_files WHERE note_id = ?", (note_id,))
+            return db.execute("INSERT INTO note_files (note_id, filename, mime, size, data, text) VALUES (?, ?, ?, ?, ?, ?)",
+                              (note_id, filename, mime, len(data), data, text)).lastrowid
+
+    def remove_note_file(self, note_id: int) -> bool:
+        with self._db() as db:
+            return db.execute("DELETE FROM note_files WHERE note_id = ?", (note_id,)).rowcount == 1
+
+    def note_file(self, file_id: int) -> dict | None:
+        with self._db() as db:
+            row = db.execute("SELECT f.*, n.active FROM note_files f JOIN notes n ON n.id = f.note_id WHERE f.id = ?",
+                             (file_id,)).fetchone()
+        if not row:
+            return None
+        out = dict(row)
+        out["data"] = bytes(out["data"])            # Postgres بيرجع memoryview
+        return out
 
     def update_note(self, note_id: int, title: str, text: str, category: str, source_url: str | None = None) -> bool:
         now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")

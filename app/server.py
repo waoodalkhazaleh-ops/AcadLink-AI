@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import io
 import logging
 import os
 import re
@@ -11,11 +12,12 @@ from collections import defaultdict, deque
 from functools import wraps
 from pathlib import Path
 
-from flask import Flask, abort, flash, g, jsonify, redirect, render_template, request, session, url_for
+from flask import Flask, abort, flash, g, jsonify, redirect, render_template, request, send_file, session, url_for
 from werkzeug.exceptions import HTTPException
 
 from agent.orchestrator import Orchestrator
 from app.formatting import academic_years, answer_html, ar_day, ar_stamp, student_number
+from app.file_text import TYPES, FileError, extract, kind_of
 from app.microsoft_auth import MicrosoftLogin, random_password
 from database.store import Store
 from shared.settings import ROOT
@@ -64,7 +66,7 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
                microsoft: MicrosoftLogin | None = None) -> Flask:
     app = Flask(__name__)
     app.config.update(SECRET_KEY=secret_key(), SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
-                      SESSION_COOKIE_SECURE=os.environ.get("HTTPS") == "1", MAX_CONTENT_LENGTH=64 * 1024,
+                      SESSION_COOKIE_SECURE=os.environ.get("HTTPS") == "1", MAX_CONTENT_LENGTH=6 * 1024 * 1024,   # ملف المعلومة لحد 5 ميغا
                       PERMANENT_SESSION_LIFETIME=dt.timedelta(hours=8), SEND_FILE_MAX_AGE_DEFAULT=31536000)
     store = store or Store()
     engine = orchestrator or Orchestrator.from_env(store)
@@ -340,34 +342,79 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
         text = request.form.get("text", "").strip()
         category = request.form.get("category", "")
         url = request.form.get("source_url", "").strip() or None
-        if not title or not text or len(text) > MAX_NOTE:
-            abort(400, "اكتبي عنوان المعلومة ونصها، والنص بحد أقصى 4000 حرف.")
+        if not title or len(text) > MAX_NOTE:
+            abort(400, "اكتبي عنوان المعلومة، والنص بحد أقصى 4000 حرف.")
         if category not in CATEGORIES:
             abort(400, "اختاري تصنيف المعلومة.")
         if url and not re.match(r"^https?://[^\s]+$", url):
             abort(400, "رابط المصدر لازم يبلّش بـ https://")
         return title, text, category, url
 
+    def read_file():
+        """(اسم الملف، نوعه، محتواه، النص المستخرج) أو None إذا ما في ملف. الملف اختياري."""
+        f = request.files.get("file")
+        if not f or not f.filename:
+            return None
+        name = re.sub(r"[\\/:*?\"<>|\x00-\x1f]", "_", f.filename.strip())[-120:]
+        data = f.read()
+        try:
+            text = extract(name, data)
+        except FileError as e:
+            abort(400, str(e))
+        return name, TYPES[kind_of(name)], data, text
+
+    def file_flash(file) -> str:
+        if not file:
+            return ""
+        return "" if file[3] else " الملف انحفظ، بس ما قدرنا نقرأ نص منه (ممكن يكون صور)، فما رح يدخل بالبحث."
+
     @app.post("/desk/data")
     @only("chair")
     def add_note():
-        store.add_note(*read_note())
+        title, text, category, url = read_note()
+        file = read_file()
+        if not text and not file:
+            abort(400, "اكتبي المعلومة، أو ارفعي ملف فيها.")
+        note_id = store.add_note(title, text, category, url)
+        if file:
+            store.set_note_file(note_id, *file)
         engine.refresh_notes()
-        flash("انحفظت المعلومة، والمساعد صار يجاوب منها.")
+        flash("انحفظت المعلومة، والمساعد صار يجاوب منها." + file_flash(file))
         return redirect(url_for("data"))
 
     @app.post("/desk/data/<int:note_id>")
     @only("chair")
     def edit_note(note_id: int):
+        file = None
         if request.form.get("do") == "retire":
             done = store.retire_note(note_id)
             msg = "توقّف استعمال المعلومة." if done else "المعلومة غير موجودة."
         else:
-            done = store.update_note(note_id, *read_note())
-            msg = "انحفظ التعديل." if done else "المعلومة غير موجودة."
+            title, text, category, url = read_note()
+            file = read_file()
+            current = next((n for n in store.notes() if n["id"] == note_id), None)
+            keeps_file = bool(current and current.get("file_id")) and not request.form.get("remove_file")
+            if not text and not file and not keeps_file:
+                abort(400, "اكتبي المعلومة، أو خلي ملف فيها.")
+            done = store.update_note(note_id, title, text, category, url)
+            if done and file:
+                store.set_note_file(note_id, *file)
+            elif done and request.form.get("remove_file"):
+                store.remove_note_file(note_id)
+            msg = ("انحفظ التعديل." + file_flash(file)) if done else "المعلومة غير موجودة."
         engine.refresh_notes()
         flash(msg)
         return redirect(url_for("data"))
+
+    @app.get("/files/<int:file_id>")
+    def note_file(file_id: int):
+        """ملف أرفقته رئيسة القسم: بيفتح من رابط المصدر بالجواب. لازم تسجيل دخول."""
+        if not g.user:
+            return redirect(url_for("login"))
+        f = store.note_file(file_id)
+        if not f or (not f["active"] and g.user["role"] != "chair"):
+            abort(404)
+        return send_file(io.BytesIO(f["data"]), mimetype=f["mime"], as_attachment=True, download_name=f["filename"])
 
     logging.getLogger("werkzeug").setLevel(logging.WARNING)
     return app

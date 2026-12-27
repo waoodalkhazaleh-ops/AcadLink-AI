@@ -5,9 +5,17 @@
   <label>عنوان المعلومة
     <input name="title" value="{{ n.title if n else '' }}" maxlength="150" required placeholder="مثلاً: موعد تسليم تقارير التدريب الميداني">
   </label>
-  <label>المعلومة نفسها
-    <textarea name="text" rows="5" maxlength="4000" required placeholder="اكتبي المعلومة كاملة زي ما بدك الطالب يعرفها، مع التواريخ والأرقام.">{{ n.text if n else '' }}</textarea>
+  <label>المعلومة نفسها <small class="hint" style="display:inline">(أو ارفعي ملف فيها تحت)</small>
+    <textarea name="text" rows="5" maxlength="4000" placeholder="اكتبي المعلومة كاملة زي ما بدك الطالب يعرفها، مع التواريخ والأرقام.">{{ n.text if n else '' }}</textarea>
   </label>
+  <label>ملف (اختياري)
+    <input type="file" name="file" accept=".pdf,.docx,.txt">
+    <small class="hint">PDF أو Word أو نص، لحد 5 ميغا. النص اللي فيه بيدخل بالبحث، والطالب بيقدر ينزّله من رابط المصدر.{% if n and n.file_id %} رفع ملف جديد بيحل محل الحالي.{% endif %}</small>
+  </label>
+  {% if n and n.file_id %}
+  <p class="file-now">الملف الحالي: <a href="{{ url_for('note_file', file_id=n.file_id) }}">{{ n.filename }}</a>
+    <label class="inline"><input type="checkbox" name="remove_file" value="1"> شيلي الملف</label></p>
+  {% endif %}
   <div class="pair">
     <label>التصنيف
       <select name="category" required>
@@ -27,7 +35,7 @@
 
   <section class="data-block">
     <h2>{{ ico('send') }}أضيفي معلومة جديدة أو محدّثة</h2>
-    <form method="post" action="{{ url_for('add_note') }}" class="stack">
+    <form method="post" action="{{ url_for('add_note') }}" class="stack" enctype="multipart/form-data">
       <input type="hidden" name="csrf" value="{{ csrf }}">
       {{ note_fields() }}
       <p><button class="main-action">احفظ المعلومة</button></p>
@@ -45,13 +53,14 @@
         <span class="no">{{ n.id }}</span>
         <div>
           <h2>{{ n.title }}</h2>
-          <blockquote>{% for p in n.text.split('\n') if p.strip() %}<p>{{ p }}</p>{% endfor %}</blockquote>
+          {% if n.text.strip() %}<blockquote>{% for p in n.text.split('\n') if p.strip() %}<p>{{ p }}</p>{% endfor %}</blockquote>{% endif %}
           <p class="meta"><strong class="state">{{ 'مستعملة' if n.active else 'موقوفة' }}</strong>
             {{ categories.get(n.category, n.category) }}، آخر تعديل {{ n.updated_at|stamp }}
-            {% if n.source_url %}· <a href="{{ n.source_url }}" target="_blank" rel="noopener" dir="ltr">المصدر</a>{% endif %}</p>
+            {% if n.source_url %}· <a href="{{ n.source_url }}" target="_blank" rel="noopener" dir="ltr">المصدر</a>{% endif %}
+            {% if n.file_id %}· <a href="{{ url_for('note_file', file_id=n.file_id) }}">{{ n.filename }}</a> ({{ (n.file_size / 1024)|round|int }} KB){% endif %}</p>
           <details class="answering">
             <summary class="button">عدّلي أو أوقفي</summary>
-            <form method="post" action="{{ url_for('edit_note', note_id=n.id) }}" class="stack">
+            <form method="post" action="{{ url_for('edit_note', note_id=n.id) }}" class="stack" enctype="multipart/form-data">
               <input type="hidden" name="csrf" value="{{ csrf }}">
               {{ note_fields(n) }}
               <p class="pair"><button class="main-action" name="do" value="save">احفظ التعديل</button>

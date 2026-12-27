@@ -179,3 +179,81 @@ def test_public_reply_can_have_no_expiry(web, store):
     chair.post(f"/desk/replies/{saved['id']}", data={"csrf": chair.token, "text": saved["text"], "lasts": "forever",
                                                      "expires_on": "", "do": "save"})
     assert store.saved_replies()[0]["expires_on"] == "9999-12-31"
+
+
+# ---------------------------------------------------------------- ملف اختياري مع المعلومة
+def _docx(paragraphs):
+    import io, zipfile
+    body = "".join(f"<w:p><w:r><w:t>{p}</w:t></w:r></w:p>" for p in paragraphs)
+    xml = ('<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/'
+           f'wordprocessingml/2006/main"><w:body>{body}</w:body></w:document>')
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("[Content_Types].xml", "<Types/>")
+        z.writestr("word/document.xml", xml)
+    return buf.getvalue()
+
+
+def _pdf(text):
+    """PDF صغير فيه نص لاتيني وأرقام (يكفي لفحص الاستخراج)."""
+    import io
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+    w = PdfWriter(); page = w.add_blank_page(300, 200)
+    font = DictionaryObject({NameObject("/Type"): NameObject("/Font"), NameObject("/Subtype"): NameObject("/Type1"),
+                             NameObject("/BaseFont"): NameObject("/Helvetica")})
+    page[NameObject("/Resources")] = DictionaryObject({NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})})
+    stream = DecodedStreamObject(); stream.set_data(f"BT /F1 12 Tf 20 100 Td ({text}) Tj ET".encode())
+    page[NameObject("/Contents")] = w._add_object(stream)
+    buf = io.BytesIO(); w.write(buf); return buf.getvalue()
+
+
+def test_chair_can_attach_a_file_and_the_assistant_answers_from_it(web, store):
+    import io
+    chair, _ = enter(web, "chair", "secret-3")
+    doc = _docx(["تعليمات ورشة البايثون للقسم", "موعد ورشة البايثون يوم الاثنين 08/02/2027 في مختبر 5.",
+                 "التسجيل عند منسق الأنشطة."])
+    r = chair.post("/desk/data", data={"csrf": chair.token, "title": "ورشة البايثون", "text": "", "category": "announcements",
+                                       "file": (io.BytesIO(doc), "ورشة.docx")}, content_type="multipart/form-data",
+                   follow_redirects=True)
+    assert "انحفظت المعلومة" in r.text and "ورشة.docx" in r.text
+    student, _ = enter(web, "mariam", "secret-1")
+    out = ask(student, "متى ورشة البايثون؟").json["html"]
+    assert "08/02/2027" in out and "is-answer" in out
+    fid = store.notes()[0]["file_id"]
+    got = student.get(f"/files/{fid}")
+    assert got.status_code == 200 and got.data == doc and "attachment" in got.headers["Content-Disposition"]
+    assert web.test_client().get(f"/files/{fid}").status_code == 302           # بدون دخول
+
+    note = store.notes()[0]                                                    # شيلي الملف، والنص فاضي → مرفوض
+    assert chair.post(f"/desk/data/{note['id']}", data={"csrf": chair.token, "title": note["title"], "text": "",
+                      "category": "announcements", "remove_file": "1"}).status_code == 400
+    chair.post(f"/desk/data/{note['id']}", data={"csrf": chair.token, "title": note["title"], "category": "announcements",
+               "text": "الورشة انلغت.", "remove_file": "1"})
+    assert store.notes()[0]["file_id"] is None and "08/02/2027" not in ask(student, "متى ورشة البايثون؟").json["html"]
+
+
+def test_file_types_and_text_extraction():
+    import pytest as _pytest
+    from app.file_text import FileError, extract, parts
+    assert "Room 5 on 08/02/2027" in extract("a.pdf", _pdf("Room 5 on 08/02/2027"))
+    assert "مختبر" in extract("a.docx", _docx(["مختبر 5"]))
+    assert extract("a.txt", "سطر أول\n\n  سطر ثاني ".encode()) == "سطر أول\nسطر ثاني"
+    with _pytest.raises(FileError):
+        extract("a.exe", b"MZ")
+    with _pytest.raises(FileError):
+        extract("a.pdf", b"not a pdf")
+    with _pytest.raises(FileError):
+        extract("a.txt", b"x" * (5 * 1024 * 1024 + 1))
+    long = "\n".join(f"سطر رقم {i} فيه كلام" for i in range(300))
+    pieces = parts(long)
+    assert len(pieces) > 1 and all(len(p) <= 900 for p in pieces) and "سطر رقم 299" in pieces[-1]
+
+
+def test_bad_upload_is_refused_and_note_without_text_or_file_too(web):
+    import io
+    chair, _ = enter(web, "chair", "secret-3")
+    r = chair.post("/desk/data", data={"csrf": chair.token, "title": "x", "text": "", "category": "general",
+                                       "file": (io.BytesIO(b"MZ"), "virus.exe")}, content_type="multipart/form-data")
+    assert r.status_code == 400 and "مش مدعوم" in r.text
+    assert chair.post("/desk/data", data={"csrf": chair.token, "title": "x", "text": "", "category": "general"}).status_code == 400

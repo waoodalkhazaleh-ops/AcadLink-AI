@@ -46,10 +46,17 @@ class Orchestrator:
         self.directory = Directory(self.searcher.chunks)
 
     def refresh_notes(self) -> int:
-        """يدخّل معلومات رئيسة القسم (الفعّالة) بالبحث. بتنادى عند التشغيل وبعد كل إضافة أو تعديل."""
-        extra = [Chunk(chunk_id=f"{CHAIR_PREFIX}{n['id']}-1", text=n["text"], title=n["title"], category=n["category"],
-                       term=TERM_ALL, source_url=n["source_url"], collected_at=n["updated_at"][:10], reviewed=True)
-                 for n in self.store.notes(active_only=True)]
+        """يدخّل معلومات رئيسة القسم (الفعّالة) بالبحث، ومعها نص الملف المرفق مقسّم لمقاطع.
+        بتنادى عند التشغيل وبعد كل إضافة أو تعديل."""
+        from app.file_text import parts
+        extra = []
+        for n in self.store.notes(active_only=True):
+            url = n["source_url"] or (f"/files/{n['file_id']}" if n.get("file_id") else None)
+            pieces = ([n["text"]] if n["text"].strip() else []) + parts(n.get("file_text") or "")
+            for k, piece in enumerate(pieces, 1):
+                extra.append(Chunk(chunk_id=f"{CHAIR_PREFIX}{n['id']}-{k}", text=piece, title=n["title"],
+                                   category=n["category"], term=TERM_ALL, source_url=url,
+                                   collected_at=n["updated_at"][:10], reviewed=True))
         self.searcher.refresh(extra)
         self.answering.index = self.searcher.index
         return len(extra)
