@@ -8,35 +8,28 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import sqlite3
-from contextlib import contextmanager
 from pathlib import Path
 
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from database.backend import Backend
 from shared import settings
-
-SCHEMA = Path(__file__).with_name("schema.sql")
 
 
 class Store:
-    def __init__(self, path: Path | str | None = None):
-        self.path = Path(path or settings.DATABASE)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self._db() as db:
-            db.executescript(SCHEMA.read_text(encoding="utf-8"))
+    def __init__(self, path: Path | str | None = None, url: str | None = None):
+        """بدون url: ملف SQLite (زي قبل). مع url أو DATABASE_URL بـ .env: Postgres أونلاين (Neon مثلاً).
+        إذا انعطى path صريح (الاختبارات) بنستعمل SQLite حتى لو في DATABASE_URL."""
+        if url is None and path is None:
+            url = settings.DATABASE_URL
+        self.backend = Backend(url=url, path=path or settings.DATABASE)
+        self.path = self.backend.path
+        self.IntegrityError = self.backend.IntegrityError
+        self.backend.create_schema()
         self._dummy = generate_password_hash("no-such-user")
 
-    @contextmanager
     def _db(self):
-        db = sqlite3.connect(self.path, timeout=10)
-        db.row_factory = sqlite3.Row
-        db.execute("PRAGMA foreign_keys = ON")
-        try:
-            with db:
-                yield db
-        finally:
-            db.close()
+        return self.backend.connect()
 
     # ------------------------------------------------------------ المستخدمون
     def add_user(self, username: str, name: str, password: str, role: str = "student") -> int:
@@ -46,7 +39,7 @@ class Store:
 
     def login(self, username: str, password: str) -> dict | None:
         with self._db() as db:
-            row = db.execute("SELECT * FROM users WHERE username = ?", (username.strip(),)).fetchone()
+            row = db.execute("SELECT * FROM users WHERE lower(username) = lower(?)", (username.strip(),)).fetchone()
         # نفحص كلمة مرور في كل الحالات حتى لا يكشف زمن الرد إن كان الحساب موجوداً
         valid = check_password_hash(row["password_hash"] if row else self._dummy, password)
         return self._user(row) if row and valid else None
@@ -54,13 +47,13 @@ class Store:
     def microsoft_user(self, email: str, name: str, role: str, password: str) -> dict:
         """حساب لمن دخل بمايكروسوفت: اسم المستخدم هو الإيميل. أول مرة بننشئه، وبعدها بنحدّث الاسم والدور."""
         with self._db() as db:
-            row = db.execute("SELECT * FROM users WHERE username = ?", (email,)).fetchone()
+            row = db.execute("SELECT * FROM users WHERE lower(username) = lower(?)", (email,)).fetchone()
             if row is None:
                 db.execute("INSERT INTO users (username, name, password_hash, role) VALUES (?, ?, ?, ?)",
                            (email, name, generate_password_hash(password), role))
             elif (row["name"], row["role"]) != (name, role):
                 db.execute("UPDATE users SET name = ?, role = ? WHERE id = ?", (name, role, row["id"]))
-            row = db.execute("SELECT * FROM users WHERE username = ?", (email,)).fetchone()
+            row = db.execute("SELECT * FROM users WHERE lower(username) = lower(?)", (email,)).fetchone()
         return self._user(row)
 
     def user(self, user_id: int) -> dict | None:
@@ -83,7 +76,7 @@ class Store:
 
     def messages(self, user_id: int, limit: int = 60) -> list[dict]:
         with self._db() as db:
-            rows = db.execute("SELECT * FROM (SELECT * FROM messages WHERE user_id = ? ORDER BY id DESC LIMIT ?) "
+            rows = db.execute("SELECT * FROM (SELECT * FROM messages WHERE user_id = ? ORDER BY id DESC LIMIT ?) AS m "
                               "ORDER BY id", (user_id, limit)).fetchall()
         return [{**dict(r), "sources": json.loads(r["sources"]), "steps": json.loads(r["steps"])} for r in rows]
 

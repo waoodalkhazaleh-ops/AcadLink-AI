@@ -85,3 +85,4 @@ python -m retrieval.chunker
 - `docs/data-audit.md`: ما وُجد في البيانات وما أُصلح
 - `docs/design-system.md`: نظام التصميم وتدقيق الواجهة
 - `docs/MICROSOFT_LOGIN.md`: الدخول بحساب مايكروسوفت عن طريق Firebase (اختياري)
+- `docs/DEPLOY.md`: نشر الموقع على Render مع قاعدة بيانات Neon تحفظ الحسابات والطلبات

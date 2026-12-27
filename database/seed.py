@@ -9,7 +9,6 @@ import argparse
 import getpass
 import os
 import secrets
-import sqlite3
 import sys
 
 from database.store import Store
@@ -35,7 +34,7 @@ def main() -> None:
         try:
             store.add_user(username, name, password, role)
             created.append(username)
-        except sqlite3.IntegrityError:
+        except store.IntegrityError:
             pass
     if created:
         print("الحسابات:", "، ".join(created))

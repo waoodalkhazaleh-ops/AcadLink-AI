@@ -2,6 +2,8 @@ flask>=3.0
 waitress>=3.0
 requests>=2.31
 google-auth>=2.30          # التحقق من دخول مايكروسوفت عن طريق Firebase (app/microsoft_auth.py)
+psycopg[binary]>=3.2        # Postgres أونلاين (Neon) لما يكون في DATABASE_URL
+psycopg-pool>=3.2
 # الاختبارات والتقييم
 pytest>=8.0
 numpy>=1.26
