@@ -1,111 +1,178 @@
-"""الدخول بحساب مايكروسوفت (Firebase). التوقيع نفسه بيتأكد منه google-auth، فهون بنبدّل verify ببديل."""
-import re
+"""الدخول بحساب مايكروسوفت الجامعي (مباشرة مع Microsoft Entra ID).
 
+بنعمل مفتاح RSA تجريبي ونوقّع فيه توكنات زي تبعات مايكروسوفت، وبنبدّل طلب الـ token endpoint ببديل،
+فالتحقق الحقيقي (التوقيع، الجمهور، الوقت، الـ issuer، الـ nonce) كله بيتفحص بدون إنترنت.
+"""
+import re
+import time
+from types import SimpleNamespace
+from urllib.parse import parse_qs, urlparse
+
+import jwt
 import pytest
+from cryptography.hazmat.primitives.asymmetric import rsa
 
 from agent.orchestrator import Orchestrator
+from app import microsoft_auth
 from app.microsoft_auth import MicrosoftLogin
 from app.server import create_app
 from tests.conftest import TODAY
 
-
-def claims(email="s2020901234@aabu.edu.jo", name="طالبة تجريبية", provider="microsoft.com"):
-    return {"email": email, "name": name, "firebase": {"sign_in_provider": provider}}
-
-
-class FakeMicrosoft(MicrosoftLogin):
-    def __init__(self, result=None, **kw):
-        super().__init__(api_key="web-key", project_id="acadlink-test", auth_domain="acadlink-test.firebaseapp.com",
-                         chairs=["chair@aabu.edu.jo"], **kw)
-        self.result, self.tokens = result or claims(), []
-
-    def verify(self, id_token):
-        self.tokens.append(id_token)
-        if isinstance(self.result, Exception):
-            raise self.result
-        return self.result
+KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+OTHER_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+TID = "11111111-2222-3333-4444-555555555555"
+CLIENT = "client-id-123"
 
 
-def web(store, searcher, microsoft):
-    app = create_app(store, Orchestrator(store, searcher, None, TODAY), microsoft=microsoft)
+def id_token(nonce, *, email="s2020901234@aabu.edu.jo", name="طالبة تجريبية", aud=CLIENT, tid=TID,
+             iss=None, key=KEY, exp_in=600, use_upn=False):
+    now = int(time.time())
+    claims = {"aud": aud, "iss": iss or f"https://login.microsoftonline.com/{tid}/v2.0", "tid": tid,
+              "iat": now, "nbf": now, "exp": now + exp_in, "nonce": nonce, "name": name, "sub": "abc"}
+    claims["preferred_username" if use_upn else "email"] = email
+    return jwt.encode(claims, key, algorithm="RS256", headers={"kid": "test"})
+
+
+@pytest.fixture
+def microsoft(monkeypatch):
+    """مايكروسوفت مزيفة: مفاتيحها العامة، و token endpoint بيرجع التوكن اللي بيحدده الاختبار."""
+    monkeypatch.setattr(microsoft_auth, "_jwks",
+                        lambda tenant: SimpleNamespace(get_signing_key_from_jwt=lambda t: SimpleNamespace(key=KEY.public_key())))
+    fake = SimpleNamespace(make=lambda nonce: id_token(nonce), posts=[])
+
+    def post(url, data=None, timeout=None):
+        fake.posts.append((url, data))
+        token = fake.make(data.get("_nonce")) if callable(fake.make) else fake.make
+        return SimpleNamespace(status_code=200, headers={"content-type": "application/json"},
+                               json=lambda: {"id_token": token})
+    import requests
+    monkeypatch.setattr(requests, "post", post)
+    return fake
+
+
+def web(store, searcher, ms):
+    app = create_app(store, Orchestrator(store, searcher, None, TODAY), microsoft=ms)
     app.testing = True
     return app
 
 
-def page(app):
+def settings(**kw):
+    return MicrosoftLogin(client_id=CLIENT, client_secret="secret", chairs=["chair@aabu.edu.jo"],
+                          public_url="https://acadlink.example", **kw)
+
+
+def go_to_microsoft(c):
+    r = c.get("/login/microsoft")
+    assert r.status_code == 302
+    url = urlparse(r.headers["Location"])
+    return url, {k: v[0] for k, v in parse_qs(url.query).items()}
+
+
+def sign_in(app, fake, make_token=None):
+    """الطالب بيكبس الزر، وبيرجع من مايكروسوفت بـ code."""
     c = app.test_client()
-    html = c.get("/login").text
-    c.token = re.search(r'name="csrf" value="([^"]+)"', html)[1]
-    return c, html
+    _, q = go_to_microsoft(c)
+    fake.make = make_token(q["nonce"]) if make_token else id_token(q["nonce"])
+    return c, c.get(f"/login/microsoft/callback?code=the-code&state={q['state']}"), q
 
 
-def sign_in(c, token="tok"):
-    return c.post("/login/microsoft", json={"id_token": token}, headers={"X-CSRF": c.token})
-
-
-def test_button_hidden_and_route_off_without_firebase_settings(store, searcher):
+def test_button_hidden_and_routes_off_without_settings(store, searcher):
     app = web(store, searcher, MicrosoftLogin())
-    c, html = page(app)
-    assert "microsoft-login" not in html
-    assert sign_in(c).status_code == 404
-    assert "apis.google.com" not in c.get("/login").headers["Content-Security-Policy"]
+    c = app.test_client()
+    assert "ادخل بحساب مايكروسوفت" not in c.get("/login").text
+    assert c.get("/login/microsoft").status_code == 404
+    assert c.get("/login/microsoft/callback?code=x&state=y").status_code == 404
 
 
-def test_university_account_becomes_a_student_and_lands_on_ask(store, searcher):
-    ms = FakeMicrosoft()
-    c, html = page(web(store, searcher, ms))
-    assert 'id="microsoft-login"' in html and 'data-project-id="acadlink-test"' in html
-    r = sign_in(c, "real-looking-token")
-    assert r.status_code == 200 and r.json["next"] == "/"
-    assert ms.tokens == ["real-looking-token"]
+def test_button_sends_the_student_to_microsoft_with_pkce(store, searcher, microsoft):
+    app = web(store, searcher, settings())
+    c = app.test_client()
+    assert 'href="/login/microsoft"' in c.get("/login").text
+    url, q = go_to_microsoft(c)
+    assert url.netloc == "login.microsoftonline.com" and url.path == "/organizations/oauth2/v2.0/authorize"
+    assert q["client_id"] == CLIENT and q["redirect_uri"] == "https://acadlink.example/login/microsoft/callback"
+    assert q["code_challenge_method"] == "S256" and q["state"] and q["nonce"]
+    assert "openid" in q["scope"] and "email" in q["scope"]
+
+
+def test_university_account_becomes_a_student(store, searcher, microsoft):
+    app = web(store, searcher, settings())
+    c, r, q = sign_in(app, microsoft)
+    assert r.status_code == 302 and r.headers["Location"].endswith("/")
     assert c.get("/ask").status_code == 200
-    user = store.login("s2020901234@aabu.edu.jo", "wrong")   # ما في كلمة مرور معروفة لهالحساب
-    assert user is None
+    url, data = microsoft.posts[-1]
+    assert url.endswith("/organizations/oauth2/v2.0/token")
+    assert data["code"] == "the-code" and data["client_secret"] == "secret" and data["code_verifier"]
+    assert store.login("s2020901234@aabu.edu.jo", "anything") is None      # ما في كلمة مرور معروفة
 
 
-def test_same_account_twice_is_one_user(store, searcher):
-    app = web(store, searcher, FakeMicrosoft())
-    c1, _ = page(app); sign_in(c1)
-    c2, _ = page(app); sign_in(c2)
-    first = store.microsoft_user("s2020901234@aabu.edu.jo", "طالبة تجريبية", "student", "x")
-    assert first["id"] == store.microsoft_user("S2020901234@aabu.edu.jo".lower(), "طالبة تجريبية", "student", "y")["id"]
+def test_work_account_without_email_claim_uses_its_upn(store, searcher, microsoft):
+    app = web(store, searcher, settings())
+    c, r, _ = sign_in(app, microsoft, lambda n: id_token(n, use_upn=True))
+    assert r.status_code == 302 and c.get("/ask").status_code == 200
 
 
-def test_chair_email_opens_the_chair_desk(store, searcher):
-    c, _ = page(web(store, searcher, FakeMicrosoft(claims("chair@aabu.edu.jo", "رئيسة القسم"))))
-    assert sign_in(c).status_code == 200
+def test_same_student_twice_is_one_account(store, searcher, microsoft):
+    app = web(store, searcher, settings())
+    sign_in(app, microsoft)
+    sign_in(app, microsoft, lambda n: id_token(n, email="S2020901234@AABU.EDU.JO"))
+    with store._db() as db:
+        assert db.execute("SELECT COUNT(*) FROM users WHERE lower(username) = 's2020901234@aabu.edu.jo'").fetchone()[0] == 1
+
+
+def test_chair_email_opens_the_chair_desk(store, searcher, microsoft):
+    app = web(store, searcher, settings())
+    c, r, _ = sign_in(app, microsoft, lambda n: id_token(n, email="chair@aabu.edu.jo", name="رئيسة القسم"))
     assert c.get("/desk").status_code == 200 and c.get("/ask").status_code == 403
 
 
-@pytest.mark.parametrize("result,code", [
-    (claims("someone@gmail.com"), 403),                      # مش إيميل الجامعة
-    (claims(provider="google.com"), 403),                    # مش مايكروسوفت
-    (claims(email=""), 403),                                 # بدون إيميل
-    (ValueError("Token expired"), 401),                      # توقيع أو وقت غلط
+@pytest.mark.parametrize("make,code,text", [
+    (lambda n: id_token(n, email="someone@gmail.com"), 403, "إيميل الجامعة"),
+    (lambda n: id_token(n, key=OTHER_KEY), 401, "ما قدرنا نتأكد"),                    # توقيع مزوّر
+    (lambda n: id_token(n, aud="another-app"), 401, "ما قدرنا نتأكد"),                # توكن لتطبيق ثاني
+    (lambda n: id_token(n, exp_in=-3600), 401, "ما قدرنا نتأكد"),                     # منتهي
+    (lambda n: id_token("not-the-nonce"), 401, "ما قدرنا نتأكد"),                     # إعادة استعمال
+    (lambda n: id_token(n, iss="https://evil.example/v2.0"), 401, "ما قدرنا نتأكد"),
 ])
-def test_rejected_sign_ins_open_no_session(store, searcher, result, code):
-    c, _ = page(web(store, searcher, FakeMicrosoft(result)))
-    r = sign_in(c)
-    assert r.status_code == code and r.json["error"]
+def test_rejected_sign_ins_open_no_session(store, searcher, microsoft, make, code, text):
+    app = web(store, searcher, settings())
+    c, r, _ = sign_in(app, microsoft, make)
+    assert r.status_code == code and text in r.text
     assert c.get("/ask").status_code == 302
 
 
-def test_needs_csrf_and_a_token(store, searcher):
-    c, _ = page(web(store, searcher, FakeMicrosoft()))
-    assert c.post("/login/microsoft", json={"id_token": "t"}).status_code == 400          # بدون CSRF
-    assert c.post("/login/microsoft", json={}, headers={"X-CSRF": c.token}).status_code == 400
+def test_wrong_or_missing_state_is_refused(store, searcher, microsoft):
+    app = web(store, searcher, settings())
+    c = app.test_client()
+    go_to_microsoft(c)
+    assert c.get("/login/microsoft/callback?code=x&state=forged").status_code == 400
+    fresh = app.test_client()                         # رجع بدون ما يبلّش من عندنا
+    assert fresh.get("/login/microsoft/callback?code=x&state=y").status_code == 400
 
 
-def test_policy_allows_only_the_firebase_hosts(store, searcher):
-    c, _ = page(web(store, searcher, FakeMicrosoft()))
-    csp = c.get("/login").headers["Content-Security-Policy"]
-    assert "script-src 'self' https://apis.google.com" in csp
-    assert "frame-src https://acadlink-test.firebaseapp.com" in csp
-    assert "connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com" in csp
-    assert "default-src 'none'" in csp
+def test_cancel_and_missing_consent_show_a_message(store, searcher, microsoft):
+    app = web(store, searcher, settings())
+    c = app.test_client()
+    go_to_microsoft(c)
+    r = c.get("/login/microsoft/callback?error=access_denied&error_description=AADSTS65001: consent required")
+    assert r.status_code == 403 and "موافقة مسؤول الأنظمة" in r.text
 
 
-def test_real_verifier_rejects_a_forged_token():
-    ms = MicrosoftLogin(api_key="k", project_id="acadlink-test")
-    with pytest.raises(Exception):
-        ms.verify("eyJhbGciOiJSUzI1NiJ9.eyJlbWFpbCI6ImFAYWFidS5lZHUuam8ifQ.c2ln")
+def test_single_tenant_rejects_other_universities(store, searcher, microsoft):
+    app = web(store, searcher, settings(tenant=TID))
+    c, r, _ = sign_in(app, microsoft, lambda n: id_token(n, tid="99999999-0000-0000-0000-000000000000"))
+    assert r.status_code == 401
+
+
+def test_render_url_is_used_for_the_redirect(monkeypatch):
+    monkeypatch.setenv("MICROSOFT_CLIENT_ID", "x")
+    monkeypatch.setenv("MICROSOFT_CLIENT_SECRET", "y")
+    monkeypatch.delenv("PUBLIC_URL", raising=False)
+    monkeypatch.setenv("RENDER_EXTERNAL_URL", "https://acadlink-abc.onrender.com")
+    ms = MicrosoftLogin.from_env()
+    assert ms.enabled and ms.redirect_uri("http://10.0.0.5:10000/") == "https://acadlink-abc.onrender.com/login/microsoft/callback"
+
+
+def test_page_policy_is_unchanged(store, searcher, microsoft):
+    csp = web(store, searcher, settings()).test_client().get("/login").headers["Content-Security-Policy"]
+    assert "script-src 'self';" in csp and "googleapis" not in csp and "frame-src" not in csp

@@ -1,64 +1,57 @@
-# الدخول بحساب مايكروسوفت (Firebase Authentication)
+# الدخول بحساب مايكروسوفت الجامعي
 
-الطالب بيكبس "ادخل بحساب مايكروسوفت الجامعي"، بتفتح نافذة مايكروسوفت، وبعدها بيدخل على صفحة "اسأل" مباشرة.
-الدخول بكلمة المرور بيضل شغال زي ما هو. إذا إعدادات Firebase فاضية، الزر ما بيظهر أصلاً.
+الطالب بيكبس "ادخل بحساب مايكروسوفت الجامعي"، بيروح على صفحة مايكروسوفت الرسمية، وبعدها بيرجع على صفحة "اسأل" مباشرة.
+الاتصال **مباشر مع Microsoft Entra ID** (بدون Firebase أو أي وسيط)، والدخول بكلمة المرور بيضل شغال زي ما هو.
+إذا إعدادات مايكروسوفت فاضية، الزر ما بيظهر أصلاً.
 
-## كيف بيشتغل
+## كيف بيشتغل (OpenID Connect + PKCE)
 
 ```text
-المتصفح: نافذة مايكروسوفت (Firebase)  ←  ID token  ←  POST /login/microsoft
-السيرفر: بيتأكد من توقيع التوكن بمفاتيح Google، وإنه لمشروعنا، وإنه من مايكروسوفت،
-         وإنه الإيميل @aabu.edu.jo  ←  بيفتح جلسة عادية (نفس جلسة كلمة المرور)
+/login/microsoft            ← نحوّل الطالب لـ login.microsoftonline.com (مع state و nonce عشوائيين بجلسته)
+مايكروسوفت                  ← الطالب بيدخل بإيميل الجامعة وكلمة سره (إحنا ما بنشوفها أبداً)
+/login/microsoft/callback   ← السيرفر بيبدّل الـ code بـ id_token، وبيتأكد من: توقيع مايكروسوفت، إنه لتطبيقنا،
+                              إنه ما انتهى، الـ nonce، وإنه الإيميل @aabu.edu.jo  ← بيفتح جلسة عادية
 ```
 
 | الملف | الدور |
 |---|---|
-| `app/microsoft_auth.py` | الإعدادات، والتحقق من التوكن، وشروط الحساب (النطاق، رئيسة القسم) |
-| `app/server.py` | المسار `/login/microsoft`، وسياسة الأمان (CSP) اللي بتسمح لنافذة Firebase بس |
+| `app/microsoft_auth.py` | الإعدادات، والتحويل، والتحقق من التوكن، وشروط الحساب |
+| `app/server.py` | المساران `/login/microsoft` و `/login/microsoft/callback` |
 | `database/store.py` | `microsoft_user()`: أول دخول بينشئ الحساب (اسم المستخدم = الإيميل) |
 | `app/templates/login.html` | الزر |
-| `app/static/microsoft-login.js` | مكتبة Firebase مجمّعة محلياً (الموقع ما بيحمّل سكربتات من مواقع ثانية) |
-| `tools/firebase-login/` | مصدر الملف السابق. لإعادة بنائه: `npm install && npm run build` |
-| `tests/test_microsoft_login.py` | الاختبارات |
+| `tests/test_microsoft_login.py` | الاختبارات (توقيع مزوّر، توكن منتهي، تطبيق ثاني، إيميل مش جامعي...) |
 
 - الحساب الجديد طالب. الإيميلات المكتوبة بـ `CHAIR_EMAILS` بتدخل كرئيسة قسم.
 - حسابات مايكروسوفت ما إلها كلمة مرور عندنا (بنخزن وحدة عشوائية ما حدا بيعرفها).
-- ما بنخزن توكنات مايكروسوفت، وبنطلع من Firebase بالمتصفح فوراً بعد ما السيرفر يفتح الجلسة.
+- ما بنخزن أي توكن من مايكروسوفت. بنحفظ الإيميل والاسم بس، بجدول `users` (يعني على Neon إذا موصولة).
 
-## الإعداد (مرة وحدة)
+## الإعداد (مرة وحدة): App registration على Microsoft Entra
 
-### 1. مشروع Firebase
-1. <https://console.firebase.google.com> ← Add project.
-2. Project settings ← General ← Your apps ← أضيفي تطبيق **Web**. انسخي `apiKey` و `authDomain` و `projectId`.
-3. Authentication ← Get started ← Sign-in method ← **Microsoft** ← Enable.
-   هون بيطلع **Callback URL** شكله `https://<project-id>.firebaseapp.com/__/auth/handler`. انسخيه.
-4. Authentication ← Settings ← Authorized domains: `localhost` موجود تلقائياً. أضيفي دومين الاستضافة لما يصير في.
+1. ادخلي <https://entra.microsoft.com> (أو portal.azure.com) بأي حساب مايكروسوفت ← **App registrations** ← **New registration**.
+2. **Name:** AcadLink
+3. **Supported account types:**
+   - **Accounts in any organizational directory (Multitenant)**، وخلي `MICROSOFT_TENANT=organizations`.
+   - أو إذا قسم الحاسوب بالجامعة عمل التطبيق على حساب الجامعة: **Single tenant**، وحطي معرّف الـ tenant بـ `MICROSOFT_TENANT`.
+4. **Redirect URI** ← نوع **Web** ← `https://<رابط الموقع على Render>/login/microsoft/callback`.
+   لتجربة اللابتوب أضيفي كمان (من Authentication ← Add URI): `http://localhost:8000/login/microsoft/callback`
+5. **Register**. من صفحة **Overview** انسخي **Application (client) ID**.
+6. **Certificates & secrets** ← **New client secret** ← انسخي الـ **Value** فوراً (ما بيظهر مرة ثانية).
 
-### 2. تطبيق على Microsoft Entra (Azure)
-1. <https://entra.microsoft.com> (أو portal.azure.com) ← App registrations ← New registration.
-2. Supported account types:
-   - إذا عندك صلاحية على حساب الجامعة: **Accounts in this organizational directory only**، وحطي معرّف الـ tenant بـ `MICROSOFT_TENANT`.
-   - غير هيك: **Accounts in any organizational directory and personal Microsoft accounts**، وخلي `MICROSOFT_TENANT=common`.
-     السيرفر برضه ما بيقبل إلا إيميلات `@aabu.edu.jo`.
-3. Redirect URI ← Web ← الصقي الـ Callback URL من Firebase.
-4. انسخي **Application (client) ID**. من Certificates & secrets ← New client secret انسخي الـ **Value**.
-5. ارجعي لـ Firebase ← Microsoft ← حطي الـ Client ID والـ Client secret ← Save.
+## الإعدادات
 
-### 3. ملف `.env`
+على Render (Environment) أو بملف `.env`:
 ```ini
-FIREBASE_API_KEY=...
-FIREBASE_AUTH_DOMAIN=<project-id>.firebaseapp.com
-FIREBASE_PROJECT_ID=<project-id>
-MICROSOFT_TENANT=common
+MICROSOFT_CLIENT_ID=...
+MICROSOFT_CLIENT_SECRET=...
+MICROSOFT_TENANT=organizations
 ALLOWED_EMAIL_DOMAINS=aabu.edu.jo
-CHAIR_EMAILS=suhila@aabu.edu.jo
+CHAIR_EMAILS=
 ```
-بعدها `pip install -r requirements.txt` و `python run.py`، وافتحي **http://localhost:8000** (مش 127.0.0.1، لأنه Firebase بيقبل الدومينات المسجلة بس).
-
-`.env` ما بينرفع على GitHub. الـ Client secret تاع مايكروسوفت بيضل جوا Firebase بس، وما بيلزم بالمشروع أبداً.
+على Render رابط الرجوع بينعرف لحاله. على اللابتوب افتحي **http://localhost:8000** (نفس الرابط المسجّل بالخطوة 4).
+الـ Client secret سر: ما بينحط بالكود ولا بينرفع على GitHub.
 
 ## مشاكل معروفة
-- **"المتصفح منع نافذة الدخول"**: اسمحي بالنوافذ المنبثقة للموقع.
-- **auth/unauthorized-domain**: الدومين مش بقائمة Authorized domains.
-- **AADSTS50011** (من مايكروسوفت): الـ Redirect URI بـ Azure مش نفس الـ Callback URL تاع Firebase.
+- **"حساب الجامعة بيحتاج موافقة مسؤول الأنظمة"** (AADSTS65001 أو "Need admin approval"): بعض الجامعات بتمنع الطلاب يوافقوا على تطبيقات خارجية. الحل إنه مسؤول الأنظمة بالجامعة يعطي **Admin consent** للتطبيق مرة وحدة، أو يسجل التطبيق على حساب الجامعة نفسها.
+- **AADSTS50011**: رابط الرجوع مش نفسه المسجّل على Entra حرفياً (انتبهي لـ https والـ / بالآخر).
+- **AADSTS7000215**: الـ Client secret غلط أو انتهى؛ اعملي واحد جديد.
 - **"لازم تدخل بإيميل الجامعة"**: الحساب مش من `ALLOWED_EMAIL_DOMAINS`.

@@ -4,7 +4,7 @@
 |---|---|---|
 | السيرفر (Flask) | **Render**، نسخة Free | بيشغّل `run.py` مباشرة من GitHub |
 | قاعدة البيانات | **Neon** (Postgres)، نسخة Free | Render المجاني بيمسح ملفاته كل ما ينام، فالحسابات والطلبات لازم تكون برّا |
-| الدخول بمايكروسوفت | **Firebase Authentication** | اختياري، الشرح في `MICROSOFT_LOGIN.md` |
+| الدخول بمايكروسوفت | **Microsoft Entra ID** مباشرة | اختياري، الشرح في `MICROSOFT_LOGIN.md` |
 
 الوثائق (`data/`) بتضل ملفات جوا المشروع، وما بتنحط بقاعدة البيانات.
 بدون `DATABASE_URL` المشروع بيضل يشتغل على ملف SQLite زي قبل، فما في إشي بيتغير على اللابتوب.
@@ -18,7 +18,7 @@
 
 ## 2. Render
 **الطريقة السهلة (Blueprint):** Render ← New ← **Blueprint** ← اختاري الريبو. بياخد الإعدادات من `render.yaml`
-وبيسألك عن القيم السرية: `DATABASE_URL` و `GEMINI_API_KEY` و `DEMO_PASSWORD` (وإعدادات Firebase إذا بدك زر مايكروسوفت).
+وبيسألك عن القيم السرية: `DATABASE_URL` و `GEMINI_API_KEY` و `DEMO_PASSWORD` (و `MICROSOFT_CLIENT_ID` و `MICROSOFT_CLIENT_SECRET` إذا بدك زر مايكروسوفت).
 
 **أو يدوياً:** New ← Web Service ← الريبو، برانش `main`:
 - Build Command: `pip install -r requirements.txt`
@@ -27,7 +27,7 @@
 - Environment: `HOST=0.0.0.0` و `HTTPS=1` و `SECRET_KEY` (نص عشوائي طويل) و `DATABASE_URL` و `GEMINI_API_KEY` و `DEMO_PASSWORD`
 
 بعد النشر بيعطيكي رابط `https://<name>.onrender.com`.
-إذا مفعّلة مايكروسوفت: أضيفي هاد الدومين بـ Firebase ← Authentication ← Settings ← Authorized domains.
+إذا مفعّلة مايكروسوفت: سجلي `https://<name>.onrender.com/login/microsoft/callback` كـ Redirect URI على Entra.
 
 ## ملاحظات
 - النسخة المجانية من Render بتنام بعد 15 دقيقة بدون زيارات، وأول فتحة بعدها بتاخد حوالي دقيقة. افتحيه قبل العرض بدقيقتين.

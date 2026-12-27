@@ -26,12 +26,12 @@ services:
         value: gemini-3.5-flash-lite
       - key: DEMO_PASSWORD         # كلمة مرور student1 و student2 و chair
         sync: false
-      - key: FIREBASE_API_KEY      # اختياري: زر مايكروسوفت
+      - key: MICROSOFT_CLIENT_ID   # اختياري: زر الدخول بحساب مايكروسوفت الجامعي
         sync: false
-      - key: FIREBASE_AUTH_DOMAIN
+      - key: MICROSOFT_CLIENT_SECRET
         sync: false
-      - key: FIREBASE_PROJECT_ID
-        sync: false
+      - key: MICROSOFT_TENANT
+        value: organizations
       - key: ALLOWED_EMAIL_DOMAINS
         value: aabu.edu.jo
       - key: CHAIR_EMAILS

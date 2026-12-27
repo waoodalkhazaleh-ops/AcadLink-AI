@@ -51,15 +51,6 @@ class Throttle:
         self.hits[key].append(time.monotonic())
 
 
-def content_policy(extra: dict[str, str]) -> str:
-    base = {"default-src": "'none'", "img-src": "'self' data:", "style-src": "'self'", "script-src": "'self'",
-            "font-src": "'self'", "connect-src": "'self'", "form-action": "'self'", "base-uri": "'none'",
-            "frame-ancestors": "'none'", "manifest-src": "'self'"}
-    for key, value in extra.items():
-        base[key] = f"{base[key]} {value}" if key in base else value
-    return "; ".join(f"{k} {v}" for k, v in base.items())
-
-
 def create_app(store: Store | None = None, orchestrator: Orchestrator | None = None,
                microsoft: MicrosoftLogin | None = None) -> Flask:
     app = Flask(__name__)
@@ -70,7 +61,6 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
     engine = orchestrator or Orchestrator.from_env(store)
     logins, asks = Throttle(6, 300), Throttle(12, 60)
     microsoft = microsoft or MicrosoftLogin.from_env()
-    policy = content_policy(microsoft.csp_sources())
     version = str(int(max(p.stat().st_mtime for p in (Path(app.root_path) / "static").rglob("*") if p.is_file())))
     app.jinja_env.filters.update(answer=answer_html, day=ar_day, stamp=ar_stamp, title=academic_years)
 
@@ -88,7 +78,9 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
 
     @app.after_request
     def headers(r):
-        r.headers["Content-Security-Policy"] = policy
+        r.headers["Content-Security-Policy"] = ("default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
+                                                "font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; "
+                                                "frame-ancestors 'none'; manifest-src 'self'")
         r.headers["X-Content-Type-Options"] = "nosniff"
         r.headers["Referrer-Policy"] = "same-origin"
         if request.endpoint != "static":
@@ -143,32 +135,52 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
                 error = "اسم المستخدم أو كلمة المرور غير صحيحة."
         return render_template("login.html", error=error, username=username, upcoming=upcoming(1)), 401 if error else 200
 
-    @app.post("/login/microsoft")
+    @app.get("/login/microsoft")
     def login_microsoft():
-        """يستقبل ID token من Firebase بعد نافذة مايكروسوفت، ويتأكد منه هون بالسيرفر."""
+        """يحوّل الطالب لصفحة دخول مايكروسوفت."""
         if not microsoft.enabled:
             abort(404)
+        if g.user:
+            return redirect(url_for("home"))
+        url, pending = microsoft.start(microsoft.redirect_uri(request.url_root))
+        session["microsoft"] = pending
+        return redirect(url)
+
+    @app.get("/login/microsoft/callback")
+    def login_microsoft_callback():
+        """مايكروسوفت بترجع الطالب هون. السيرفر بيتأكد من كل إشي قبل ما يفتح الجلسة."""
+        if not microsoft.enabled:
+            abort(404)
+        pending = session.pop("microsoft", None)
+
+        def fail(text, code=401):
+            return render_template("login.html", error=text, username="", upcoming=upcoming(1)), code
+
+        if request.args.get("error"):          # الطالب لغى، أو الجامعة ما وافقت على التطبيق
+            reason = request.args.get("error_description", "")[:300]
+            logging.getLogger(__name__).info("مايكروسوفت رجعت خطأ: %s %s", request.args.get("error"), reason)
+            if "AADSTS65001" in reason or "consent" in reason.lower():
+                return fail("حساب الجامعة بيحتاج موافقة مسؤول الأنظمة على التطبيق. ادخل بكلمة المرور هلأ.", 403)
+            return fail("ما كمل الدخول بمايكروسوفت. جرّب مرة ثانية.")
+        if not pending or not secrets.compare_digest(request.args.get("state", ""), pending.get("state", "")):
+            return fail("انتهت صلاحية محاولة الدخول. جرّب مرة ثانية.", 400)
         key = (request.remote_addr, "microsoft")
         if logins.blocked(key):
-            return jsonify(error="محاولات كثيرة. انتظر خمس دقائق ثم أعد المحاولة."), 429
-        token = (request.get_json(silent=True) or {}).get("id_token", "")
-        if not isinstance(token, str) or not token or len(token) > 8192:
-            logins.hit(key)
-            return jsonify(error="ما وصلنا رد من مايكروسوفت. جرّب مرة ثانية."), 400
+            return fail("محاولات كثيرة. انتظر خمس دقائق ثم أعد المحاولة.", 429)
         try:
-            claims = microsoft.verify(token)
+            claims = microsoft.finish(request.args.get("code", ""), pending)
             email, name, role = microsoft.account(claims)
         except PermissionError as e:
             logins.hit(key)
-            return jsonify(error=str(e)), 403
+            return fail(str(e), 403)
         except Exception:
-            logging.getLogger(__name__).warning("رفضنا توكن مايكروسوفت", exc_info=True)
+            logging.getLogger(__name__).warning("فشل الدخول بمايكروسوفت", exc_info=True)
             logins.hit(key)
-            return jsonify(error="ما قدرنا نتأكد من دخولك. جرّب مرة ثانية."), 401
+            return fail("ما قدرنا نتأكد من دخولك بمايكروسوفت. جرّب مرة ثانية.")
         user = store.microsoft_user(email, name, role, random_password())
         session.clear()
         session["uid"], session.permanent = user["id"], True
-        return jsonify(next=url_for("home"))
+        return redirect(url_for("home"))
 
     @app.post("/logout")
     def logout():
