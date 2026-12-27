@@ -24,7 +24,8 @@ NEEDED = {"bs4": "beautifulsoup4", "lxml": "lxml", "yaml": "PyYAML", "pypdf": "p
 FOLDERS = ("scraped", "corpus", "chunks")
 KEEP_AT_LEAST = 0.8            # أقل من هذا من المقاطع السابقة = جمع ناقص، فلا نعتمده
 # الملفات اللي بيقرأها الموقع بعد التحديث. بتنحفظ بقاعدة البيانات لأن ملفات Render بتضيع مع كل تشغيل
-PERSIST = ("data/chunks/chunks.jsonl", "data/corpus/manifest.json", "data/corpus/changes.json")
+PERSIST = ("data/chunks/chunks.jsonl", "data/corpus/manifest.json", "data/corpus/changes.json",
+           "data/corpus/corpus_state.json")
 ON_RENDER = bool(os.environ.get("RENDER"))
 LIMIT = 60 * 60                # ساعة لكل خطوة
 CATEGORIES = {"course_schedule": "الشعب والمواد", "study_plan": "الخطط الدراسية", "student_services": "خدمات الطلبة",
@@ -69,6 +70,19 @@ def overview(chunks, data: Path = ROOT / "data") -> dict:
             "sources": sorted(sources, key=lambda s: s["last"], reverse=True),
             "failures": [{"name": SOURCES.get(f.get("dataset"), f.get("dataset")), "reason": f.get("reason", ""),
                           "url": f.get("url")} for f in failures]}
+
+
+def saved_files(root: Path) -> list[Path]:
+    """كل ملف يلزم حتى يكمل التحديث التالي من آخر نسخة: ما يقرأه الموقع، وحالة الجمع، ونصوص الملفات المنزّلة.
+    بدون حالة الجمع، السكرابر بعد إعادة التشغيل يتخطى ما "لم يحن موعده" ويبني من ملفات الريبو القديمة."""
+    data = root / "data"
+    terms = sorted(p for p in (data / "scraped").glob("*_S*") if p.is_dir())[-2:]     # الفصل الحالي والسابق للمقارنة
+    found = [root / rel for rel in PERSIST]
+    for term in terms:
+        found += sorted(term.glob("*.json"))
+    cache = data / "text_cache"
+    found += [*sorted(cache.glob("*.txt")), cache / "index.json"]
+    return [p for p in found if p.is_file()]
 
 
 class Refresher:
@@ -136,11 +150,7 @@ class Refresher:
 
     def _persist(self, run_id: int) -> None:
         """يحفظ نسخة البيانات بقاعدة البيانات حتى ترجع بعد إعادة التشغيل (Render)."""
-        files = {}
-        for rel in PERSIST:
-            path = self.root / rel
-            if path.exists():
-                files[rel] = path.read_text(encoding="utf-8")
+        files = {p.relative_to(self.root).as_posix(): p.read_text(encoding="utf-8") for p in saved_files(self.root)}
         if "data/chunks/chunks.jsonl" not in files:
             raise RuntimeError("ما انعمل ملف المقاطع.")
         self.store.save_kb(run_id, files)
@@ -187,10 +197,11 @@ def restore_saved_data(store, root: Path = ROOT) -> bool:
     saved_built = _built_at(saved["files"].get("data/corpus/manifest.json"))
     if repo_built and saved_built and repo_built > saved_built:
         return False                                  # بيانات الريبو أحدث
-    current = root / "data" / "chunks" / "chunks.jsonl"
-    if current.exists() and current.read_text(encoding="utf-8") == saved["files"]["data/chunks/chunks.jsonl"]:
+    changed = {rel: content for rel, content in saved["files"].items()
+               if not (root / rel).exists() or (root / rel).read_text(encoding="utf-8") != content}
+    if not changed:
         return False                                  # نفسها
-    for rel, content in saved["files"].items():
+    for rel, content in changed.items():
         path = root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")

@@ -229,3 +229,54 @@ def test_render_shows_the_server_instructions_not_the_windows_command(store, sea
         admin, _ = enter(app, "boss", "secret-9")
         page = admin.get("/admin/data").text
         assert expect in page and absent not in page
+
+
+def test_the_next_run_after_a_restart_continues_from_the_saved_scrape(store, root, tmp_path_factory):
+    """الخلل: بعد إعادة التشغيل كانت ملفات الجمع ترجع لنسخة الريبو، فالتحديث التالي يبني من القديم ويمحو الجديد."""
+    import json
+    from app.refresh import restore_saved_data
+    term = "data/scraped/2026-2027_S2"
+
+    def write(base, rel, content):
+        path = base / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(content, ensure_ascii=False) if not isinstance(content, str) else content, encoding="utf-8")
+
+    def repo(base):
+        write(base, f"{term}/fees.json", [{"fee": "قديم"}])
+        write(base, f"{term}/run_state.json", {"fees": {"last_success": "2026-12-19T09:00:00", "records": 1}})
+
+    def scrape(args):
+        scrape_into(root)(args)
+        if args[0].startswith("scraper"):
+            write(root, f"{term}/fees.json", [{"fee": "جديد"}])
+            write(root, f"{term}/run_state.json", {"fees": {"last_success": "2027-06-01T09:00:00", "records": 1}})
+            write(root, "data/text_cache/abc.txt", "نص تعليمات جديدة")
+            write(root, "data/text_cache/index.json", {"abc": {"method": "direct_pdf"}})
+
+    repo(root)
+    r = Refresher(store, lambda: None, root, scrape)
+    r.start(store.chair)
+    finish(r)
+    assert store.runs()[0]["status"] == "ok"
+
+    fresh = tmp_path_factory.mktemp("restart-then-update")
+    for name in ("corpus", "chunks"):
+        shutil.copytree(ROOT / "data" / name, fresh / "data" / name)
+    repo(fresh)
+    assert restore_saved_data(store, fresh) is True
+    seen = {}
+
+    def nothing_is_due(args):              # السكرابر يتخطى المصدر، والبناء يقرأ الملفات الموجودة
+        if args[0].startswith("scraper"):
+            seen["fees"] = json.loads((fresh / term / "fees.json").read_text(encoding="utf-8"))
+            seen["state"] = json.loads((fresh / term / "run_state.json").read_text(encoding="utf-8"))
+
+    r = Refresher(store, lambda: None, fresh, nothing_is_due)
+    r.start(store.chair)
+    finish(r)
+    assert store.runs()[0]["status"] == "ok"
+    assert seen["fees"] == [{"fee": "جديد"}] and seen["state"]["fees"]["last_success"].startswith("2027-06")
+    assert (fresh / "data/text_cache/abc.txt").read_text(encoding="utf-8") == "نص تعليمات جديدة"
+    assert "calendar-render-1" in store.latest_kb()["files"]["data/chunks/chunks.jsonl"]
+    assert restore_saved_data(store, fresh) is False          # نفس النسخة: ما في إشي يرجع

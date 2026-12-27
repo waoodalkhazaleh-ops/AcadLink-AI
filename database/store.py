@@ -358,8 +358,8 @@ class Store:
     def save_kb(self, run_id: int, files: dict[str, str], keep: int = 2) -> None:
         """يحفظ ملفات البيانات الجديدة (مسار نسبي ← نص) لتحديث ناجح، ويخلي آخر `keep` نسخ بس."""
         with self._db() as db:
-            for name, content in files.items():
-                db.execute("INSERT INTO kb_files (run_id, name, content) VALUES (?, ?, ?)", (run_id, name, content))
+            db.executemany("INSERT INTO kb_files (run_id, name, content) VALUES (?, ?, ?)",
+                           [(run_id, name, content) for name, content in files.items()])
             kept = [r[0] for r in db.execute("SELECT DISTINCT run_id FROM kb_files ORDER BY run_id DESC").fetchall()][:keep]
             db.execute("DELETE FROM kb_files WHERE run_id NOT IN (" + ",".join("?" * len(kept)) + ")", kept)
 

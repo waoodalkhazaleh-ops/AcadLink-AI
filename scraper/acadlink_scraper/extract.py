@@ -86,6 +86,18 @@ class TextCache:
         t = (self.folder / f"{sha}.txt")
         return (t.read_text(encoding="utf-8") if t.exists() else None), meta
 
+    def put(self, sha: str | None, text: str, method: str | None, quality: str | None, source_path: str) -> None:
+        """يحفظ نص ملف منزّل: الملف نفسه لا يُرفع ولا يبقى على السيرفر بعد إعادة التشغيل، ونصه يلزم للبناء التالي."""
+        if not self.folder or not sha or self.by_sha(sha)[0]:
+            return
+        import datetime as dt
+        import json
+        self.folder.mkdir(parents=True, exist_ok=True)
+        (self.folder / f"{sha}.txt").write_text(text, encoding="utf-8")
+        self.index[sha] = {"source_path": source_path, "method": method, "quality": quality, "chars": len(text),
+                           "created": dt.date.today().isoformat(), "note": None}
+        (self.folder / "index.json").write_text(json.dumps(self.index, ensure_ascii=False, indent=1), encoding="utf-8")
+
 
 def convert_doc_with_libreoffice(path: Path) -> tuple[str | None, str | None]:
     """إذا LibreOffice مثبّت على الجهاز: حوّل .doc → .docx واقرأه."""
