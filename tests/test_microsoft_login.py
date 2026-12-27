@@ -76,11 +76,12 @@ def sign_in(app, fake, make_token=None):
     return c, c.get(f"/login/microsoft/callback?code=the-code&state={q['state']}"), q
 
 
-def test_button_hidden_and_routes_off_without_settings(store, searcher):
+def test_button_always_shown_and_explains_when_not_set_up(store, searcher):
     app = web(store, searcher, MicrosoftLogin())
     c = app.test_client()
-    assert "ادخل بحساب مايكروسوفت" not in c.get("/login").text
-    assert c.get("/login/microsoft").status_code == 404
+    assert "سجّل أو ادخل بحساب مايكروسوفت" in c.get("/login").text
+    r = c.get("/login/microsoft")
+    assert r.status_code == 503 and "لسا مش مفعّل" in r.text
     assert c.get("/login/microsoft/callback?code=x&state=y").status_code == 404
 
 

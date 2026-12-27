@@ -251,3 +251,4 @@ fieldset:has([value=private]:checked) .expiry { display: none; }
 .sso-button:hover, .sso-button:active { background: #f3f3f3; color: #1b1b1b; }
 .sso-button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
 .ms-logo { width: 21px; height: 21px; flex: none; }
+.sso-note { margin: 0; font-size: .8125rem; text-align: center; opacity: .75; }

@@ -137,9 +137,10 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
 
     @app.get("/login/microsoft")
     def login_microsoft():
-        """يحوّل الطالب لصفحة دخول مايكروسوفت."""
+        """يحوّل الطالب لصفحة دخول مايكروسوفت. أول دخول بيعمل الحساب (sign up)، وبعدها دخول عادي."""
         if not microsoft.enabled:
-            abort(404)
+            return render_template("login.html", error="الدخول بحساب مايكروسوفت لسا مش مفعّل على هاد الموقع. "
+                                   "ادخل باسم المستخدم وكلمة المرور.", username="", upcoming=upcoming(1)), 503
         if g.user:
             return redirect(url_for("home"))
         url, pending = microsoft.start(microsoft.redirect_uri(request.url_root))
