@@ -396,3 +396,39 @@ def test_chair_information_can_expire_or_last_forever(store, searcher):
     assert "214" in ask(student, "وين مكتب قسم علم البيانات؟").json["html"]    # اللي ما بتنتهي لسا شغالة
     assert chair.post("/desk/data", data={"csrf": chair.token, "title": "x", "text": "y", "category": "general",
                                           "lasts": "until", "expires_on": "2020-01-01"}).status_code == 400
+
+
+# ---------------------------------------------------------------- قائمة الحساب وصورة الحساب
+def test_header_shows_short_name_and_hides_the_rest_in_the_menu(web, store):
+    from app.formatting import short_name
+    assert short_name("مريم حسن محمود غزاوي") == "مريم غزاوي" and short_name("رئيسة القسم") == "رئيسة القسم"
+    store.add_user("long", "مريم حسن محمود غزاوي", "secret-7")
+    c, _ = enter(web, "long", "secret-7")
+    page = c.get("/ask").text
+    summary = page.split("<summary", 1)[1].split("</summary>", 1)[0]
+    assert "مريم غزاوي" in summary and "حسن" not in summary
+    menu = page.split('class="menu-list"', 1)[1].split("</details>", 1)[0]
+    assert "الإعدادات" in menu and "خروج" in menu and "data-mode" in menu
+
+
+def test_profile_photo_upload_view_and_remove(web, store):
+    import io
+    from tests.test_app import PNG
+    c, _ = enter(web, "mariam", "secret-1")
+    r = c.post("/settings/avatar", data={"csrf": c.token, "photo": (io.BytesIO(PNG), "me.png")},
+               content_type="multipart/form-data", follow_redirects=True)
+    assert "انحفظت الصورة" in r.text and f'/avatar/{store.mariam}' in c.get("/ask").text
+    got = c.get(f"/avatar/{store.mariam}")
+    assert got.status_code == 200 and got.data == PNG and got.mimetype == "image/png"
+    other, _ = enter(web, "hala", "secret-2")
+    assert other.get(f"/avatar/{store.mariam}").status_code == 404           # طالب ما بيشوف صورة غيره
+    chair, _ = enter(web, "chair", "secret-3")
+    assert chair.get(f"/avatar/{store.mariam}").status_code == 200
+    fake = c.post("/settings/avatar", data={"csrf": c.token, "photo": (io.BytesIO(b"<svg onload=x>"), "x.png")},
+                  content_type="multipart/form-data")
+    assert fake.status_code == 400                                          # الاسم png بس المحتوى مش صورة
+    big = c.post("/settings/avatar", data={"csrf": c.token, "photo": (io.BytesIO(PNG + b"0" * (1024 * 1024)), "b.png")},
+                 content_type="multipart/form-data")
+    assert big.status_code == 400
+    c.post("/settings/avatar", data={"csrf": c.token, "do": "remove"})
+    assert c.get(f"/avatar/{store.mariam}").status_code == 404 and not store.has_avatar(store.mariam)

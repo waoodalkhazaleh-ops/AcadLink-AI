@@ -79,3 +79,26 @@ def student_number(username: str | None) -> str:
     حساب مش برقم (زي student1) ما إله رقم."""
     local = (username or "").split("@", 1)[0].strip()
     return local if local.isdigit() else ""
+
+
+def short_name(name: str | None) -> str:
+    """الاسم الأول والأخير بس: "مريم حسن محمود غزاوي" ← "مريم غزاوي"."""
+    words = (name or "").split()
+    return " ".join(words[:1] + words[-1:]) if len(words) > 2 else " ".join(words)
+
+
+def initials(name: str | None) -> str:
+    """حرفين لصورة الحساب إذا ما في صورة."""
+    words = (name or "").split()
+    return "".join(w[0] for w in (words[:1] + words[-1:] if len(words) > 1 else words))[:2] or "؟"
+
+
+AVATAR_TYPES = {b"\x89PNG\r\n\x1a\n": "image/png", b"\xff\xd8\xff": "image/jpeg"}
+MAX_AVATAR = 1024 * 1024
+
+
+def avatar_type(data: bytes) -> str | None:
+    """نوع الصورة من أول بايتات الملف نفسه (مش من اسمه): PNG أو JPEG أو WebP."""
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return next((mime for magic, mime in AVATAR_TYPES.items() if data.startswith(magic)), None)

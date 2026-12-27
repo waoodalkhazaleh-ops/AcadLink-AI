@@ -1,0 +1,7 @@
+# مكتبات زر "حدّث الآن" على السيرفر (Render). نفس scraper/requirements.txt بدون playwright والاختبارات:
+# playwright بده متصفح كامل ما بيتسع بالخطة المجانية، والسكرابر بيكمل بدونه.
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+PyYAML>=6.0
+pypdf>=4.0

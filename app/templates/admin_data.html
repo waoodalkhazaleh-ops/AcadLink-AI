@@ -12,7 +12,7 @@
       {% if running %}<p class="laying"><i></i><i></i><i></i><span id="stage" data-status="{{ url_for('refresh_status') }}">{{ stage }}</span></p>
       <p class="note-line">قد يستغرق عدة دقائق، لأن الجمع يمهل موقع الجامعة بين كل صفحة وأخرى.</p>
       {% else %}<p class="note-line">آخر بناء للبيانات {{ d.built|day if d.built else 'غير معروف' }}. إذا فشل التحديث تبقى البيانات الحالية كما هي.</p>{% endif %}
-      {% if missing and not running %}<p class="problem">مكتبات الجمع غير مثبّتة على هذا الجهاز: <bdi>{{ missing|join('، ') }}</bdi>. ثبّتها بهذا الأمر ثم أعد تشغيل الموقع:<br><code dir="ltr">.venv\Scripts\python -m pip install -r scraper/requirements.txt</code></p>{% endif %}
+      {% if missing and not running %}{% if on_render %}<p class="problem">مكتبات الجمع مش مثبّتة على السيرفر (<bdi>{{ missing|join('، ') }}</bdi>). على Render خلي أمر البناء <code dir="ltr">pip install -r requirements.txt -r scraper/requirements-server.txt</code> وأعيدي النشر.</p>{% else %}<p class="problem">مكتبات الجمع غير مثبّتة على هذا الجهاز: <bdi>{{ missing|join('، ') }}</bdi>. ثبّتها بهذا الأمر ثم أعد تشغيل الموقع:<br><code dir="ltr">.venv\Scripts\python -m pip install -r scraper/requirements.txt</code></p>{% endif %}{% endif %}
     </div>
     {% if not running %}
     <form method="post" action="{{ url_for('refresh_data') }}">
