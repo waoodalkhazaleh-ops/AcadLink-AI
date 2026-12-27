@@ -19,6 +19,11 @@
     const pref = e.target.dataset.pref;
     if (pref) { apply[pref](e.target.value); save(pref, e.target.value); }
   });
+  // قائمة الحساب: تتسكّر لما تكبسي برّاها أو على Esc
+  const closeMenus = (except) => document.querySelectorAll('details[data-menu][open]').forEach((d) => { if (d !== except) d.open = false; });
+  document.addEventListener('click', (e) => closeMenus(e.target.closest('details[data-menu]')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(null); });
+
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-mode]')) return;
     const theme = root.dataset.theme === 'night' ? 'day' : 'night';

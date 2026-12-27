@@ -284,3 +284,26 @@ def test_course_card_names_the_prerequisite():
             for c, n, p in [("908373", "تعلم الآلة", None), ("908471", "التعلم العميق", "908373")]]
     card = [u for u in _group_study_plans(rows) if u["_kind"] == "course"][1]["_text"]
     assert "المتطلب السابق: تعلم الآلة (908373)" in card
+
+
+def test_text_of_a_downloaded_file_survives_without_the_file(tmp_path):
+    """الملفات المنزّلة لا تبقى على السيرفر بعد إعادة التشغيل. نصها يبقى في الكاش ويدخل البناء التالي."""
+    import hashlib
+    import json
+    import shutil
+
+    from acadlink_scraper.corpus import scraped_units
+    from acadlink_scraper.extract import TextCache
+    term = tmp_path / "scraped" / "2026-2027_S2"
+    (term / "documents" / "text").mkdir(parents=True)
+    pdf = term / "documents" / "regulation_x.pdf"
+    pdf.write_bytes(b"%PDF fake")
+    (term / "documents" / "text" / "regulation_x.txt").write_text("المادة 1: نص التعليمات الجديدة", encoding="utf-8")
+    record = {"record_key": "x", "title": "تعليمات جديدة", "file_name": pdf.name, "text_file": "documents/text/regulation_x.txt",
+              "sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(), "source_url": "https://aabu.edu.jo/x.pdf"}
+    (term / "regulations.json").write_text(json.dumps([record], ensure_ascii=False), encoding="utf-8")
+    cache = tmp_path / "text_cache"
+    first = scraped_units(term, TextCache(cache))
+    shutil.rmtree(term / "documents")
+    second = scraped_units(term, TextCache(cache))
+    assert "نص التعليمات الجديدة" in first[0]["text"] and second[0]["text"] == first[0]["text"]

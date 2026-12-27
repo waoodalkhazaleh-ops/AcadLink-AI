@@ -336,6 +336,44 @@ class Store:
             db.execute("UPDATE data_runs SET status = 'failed', note = 'أُغلق الموقع قبل أن ينتهي التحديث.', "
                        "finished_at = ? WHERE status = 'running'", (_now(),))
 
+    # ------------------------------------------------------------ صورة الحساب
+    def set_avatar(self, user_id: int, mime: str, data: bytes) -> None:
+        with self._db() as db:
+            db.execute("DELETE FROM avatars WHERE user_id = ?", (user_id,))
+            db.execute("INSERT INTO avatars (user_id, mime, data) VALUES (?, ?, ?)", (user_id, mime, data))
+
+    def avatar(self, user_id: int) -> dict | None:
+        with self._db() as db:
+            row = db.execute("SELECT mime, data FROM avatars WHERE user_id = ?", (user_id,)).fetchone()
+        return {"mime": row["mime"], "data": bytes(row["data"])} if row else None
+
+    def has_avatar(self, user_id: int) -> bool:
+        with self._db() as db:
+            return db.execute("SELECT 1 FROM avatars WHERE user_id = ?", (user_id,)).fetchone() is not None
+
+    def remove_avatar(self, user_id: int) -> bool:
+        with self._db() as db:
+            return db.execute("DELETE FROM avatars WHERE user_id = ?", (user_id,)).rowcount == 1
+
+    def save_kb(self, run_id: int, files: dict[str, str], keep: int = 2) -> None:
+        """يحفظ ملفات البيانات الجديدة (مسار نسبي ← نص) لتحديث ناجح، ويخلي آخر `keep` نسخ بس."""
+        with self._db() as db:
+            db.executemany("INSERT INTO kb_files (run_id, name, content) VALUES (?, ?, ?)",
+                           [(run_id, name, content) for name, content in files.items()])
+            kept = [r[0] for r in db.execute("SELECT DISTINCT run_id FROM kb_files ORDER BY run_id DESC").fetchall()][:keep]
+            db.execute("DELETE FROM kb_files WHERE run_id NOT IN (" + ",".join("?" * len(kept)) + ")", kept)
+
+    def latest_kb(self) -> dict | None:
+        """آخر نسخة بيانات محفوظة من تحديث ناجح: {run_id, finished_at, files}."""
+        with self._db() as db:
+            row = db.execute("SELECT r.id, r.finished_at FROM data_runs r WHERE r.status = 'ok' AND EXISTS "
+                             "(SELECT 1 FROM kb_files k WHERE k.run_id = r.id) ORDER BY r.id DESC LIMIT 1").fetchone()
+            if not row:
+                return None
+            files = {r["name"]: r["content"] for r in db.execute("SELECT name, content FROM kb_files WHERE run_id = ?",
+                                                                   (row["id"],)).fetchall()}
+        return {"run_id": row["id"], "finished_at": row["finished_at"], "files": files}
+
     def runs(self, limit: int = 20) -> list[dict]:
         with self._db() as db:
             return [dict(r) for r in db.execute(

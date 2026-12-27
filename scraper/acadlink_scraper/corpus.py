@@ -149,6 +149,7 @@ def scraped_units(term_dir: Path | None, cache: TextCache) -> list[dict]:
                     body, info = extract_with_fallbacks(f, cache)
                 if body:
                     text = f"{text}\n\n{body}"
+                    cache.put(fsha, body, info.get("method"), info.get("quality"), fpath)
                 gran = "document"
             origin = "manual_override" if r.get("collection_method") == "manual_override" else "scraped"
             notes = "; ".join(x for x in [r.get("notes"), info.get("note")] if x) or None
