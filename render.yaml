@@ -30,8 +30,6 @@ services:
         value: suhaila
       - key: CHAIR_PASSWORD
         sync: false
-      - key: ADMIN_PASSWORD        # حساب admin أول مرة (إذا فاضي بياخد DEMO_PASSWORD)
-        sync: false
       - key: MICROSOFT_CLIENT_ID   # اختياري: زر الدخول بحساب مايكروسوفت الجامعي
         sync: false
       - key: MICROSOFT_CLIENT_SECRET
