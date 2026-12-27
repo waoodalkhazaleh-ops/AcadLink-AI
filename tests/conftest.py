@@ -48,7 +48,7 @@ def store(tmp_path):
     if url:
         import psycopg
         with psycopg.connect(url, autocommit=True) as conn:
-            conn.execute("DROP TABLE IF EXISTS replies, messages, requests, users CASCADE")
+            conn.execute("DROP TABLE IF EXISTS note_files, notes, replies, messages, requests, users CASCADE")
         s = Store(url=url)
     else:
         s = Store(tmp_path / "test.db")
