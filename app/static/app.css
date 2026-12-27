@@ -192,7 +192,10 @@ fieldset { display: grid; gap: var(--s2); }
 .choice input { flex: none; width: 20px; height: 20px; margin: 6px 0 0; accent-color: var(--basalt); }
 .expiry { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
 .expiry input[type=date] { width: 190px; margin: 0; }
-fieldset:has([value=private]:checked) .expiry { display: none; }
+fieldset:has([value=private]:checked) .expiry-choice { display: none; }
+.expiry-choice { display: grid; gap: var(--s2); padding-inline-start: var(--s5); }
+.expiry-choice .expiry { align-items: center; }
+.expiry-choice:has([value=forever]:checked) input[type=date] { opacity: .4; pointer-events: none; }
 .pair { display: flex; flex-wrap: wrap; gap: var(--s3); }
 
 /* التمرير بالفأرة فقط، حتى لا يعلق اللون بعد اللمس */

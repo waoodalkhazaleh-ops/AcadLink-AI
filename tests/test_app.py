@@ -154,3 +154,28 @@ def test_only_the_chair_manages_data_and_bad_input_is_refused(web):
     assert chair.post("/desk/data", data={"csrf": chair.token, "title": "x", "text": "y", "category": "hack"}).status_code == 400
     assert chair.post("/desk/data", data={"csrf": chair.token, "title": "x", "text": "y", "category": "general",
                                           "source_url": "javascript:alert(1)"}).status_code == 400
+
+
+def test_public_reply_can_have_no_expiry(web, store):
+    import datetime as dt
+    from agent.orchestrator import Orchestrator
+    student, _ = enter(web, "mariam", "secret-1")
+    rid = ask(student, "هل في ورشة بايثون للقسم هالفصل؟").json
+    chair, _ = enter(web, "chair", "secret-3")
+    assert 'value="forever"' in chair.get("/desk").text
+    req = store.open_requests()[0]["id"]
+    r = chair.post(f"/desk/{req}", data={"csrf": chair.token, "text": "الورشة كل يوم أحد بمختبر 3.", "scope": "public",
+                                         "lasts": "forever", "expires_on": ""}, follow_redirects=True)
+    assert r.status_code == 200
+    saved = store.saved_replies()[0]
+    assert saved["expires_on"] == "9999-12-31"
+    assert "بدون تاريخ انتهاء" in chair.get("/desk/replies").text
+    later = Orchestrator(store, model=None, today=dt.date(2035, 6, 1))        # بعد سنين لسا مستعمل
+    assert later.ask(store.hala, "في ورشة بايثون بالقسم؟").action == "answer"
+    # تعديل: من "ما بينتهي" لتاريخ، وبالعكس
+    chair.post(f"/desk/replies/{saved['id']}", data={"csrf": chair.token, "text": saved["text"], "lasts": "until",
+                                                     "expires_on": "2027-03-01", "do": "save"})
+    assert store.saved_replies()[0]["expires_on"] == "2027-03-01"
+    chair.post(f"/desk/replies/{saved['id']}", data={"csrf": chair.token, "text": saved["text"], "lasts": "forever",
+                                                     "expires_on": "", "do": "save"})
+    assert store.saved_replies()[0]["expires_on"] == "9999-12-31"

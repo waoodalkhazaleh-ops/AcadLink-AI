@@ -33,8 +33,13 @@
                 <span><b>لهذا الطالب فقط</b> لا يراه أحد غيره.</span></label>
               <label class="choice"><input type="radio" name="scope" value="public" {% if r.reason in ('insufficient', 'unverified') %}checked{% endif %}>
                 <span><b>رد عام</b> يُحفظ ويُستعمل لكل سؤال مشابه. لا تكتبي فيه معلومة تخص طالباً.</span></label>
-              <label class="expiry">ينتهي استعماله في
-                <input type="date" name="expires_on" value="{{ term_end }}" min="{{ today }}"></label>
+              <div class="expiry-choice">
+                <label class="choice expiry"><input type="radio" name="lasts" value="until" checked>
+                  <span>ينتهي استعماله في</span>
+                  <input type="date" name="expires_on" value="{{ term_end }}" min="{{ today }}"></label>
+                <label class="choice"><input type="radio" name="lasts" value="forever">
+                  <span>ما بينتهي استعماله</span></label>
+              </div>
             </fieldset>
             <button class="main-action">{{ ico('send') }}أرسل الرد</button>
           </form>

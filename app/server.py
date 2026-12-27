@@ -30,6 +30,7 @@ CATEGORIES = {"academic_calendar": "التقويم والمواعيد", "course_
               "registration_admission": "القبول والتسجيل", "student_services": "خدمات الطلبة", "forms_general": "النماذج",
               "general": "عام"}
 MAX_NOTE = 4000
+NEVER = "9999-12-31"          # رد عام بدون تاريخ انتهاء (أبعد تاريخ، فبيضل مستعمل)
 STAFF_EVENT = ("هيئة التدريس", "الهيئة التدريسية", "مجلس", "مجالس", "إدخال نتائج", "تقديم نتائج")
 
 
@@ -275,6 +276,8 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
         return text, expires
 
     def valid_expiry(value: str) -> str:
+        if request.form.get("lasts") == "forever":
+            return NEVER
         try:
             if dt.date.fromisoformat(value) >= dt.date.today():
                 return value
@@ -304,7 +307,7 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
     @app.get("/desk/replies")
     @only("chair")
     def replies():
-        return render_template("replies.html", rows=store.saved_replies(), today=dt.date.today().isoformat())
+        return render_template("replies.html", rows=store.saved_replies(), today=dt.date.today().isoformat(), never=NEVER)
 
     @app.post("/desk/replies/<int:reply_id>")
     @only("chair")
