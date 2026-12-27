@@ -18,9 +18,10 @@ from werkzeug.exceptions import HTTPException
 
 from agent.orchestrator import Orchestrator
 from app.file_text import TYPES, FileError, clean, extract, kind_of, needs_ocr
-from app.formatting import academic_years, answer_html, ar_day, ar_stamp, student_number
+from app.formatting import (MAX_AVATAR, academic_years, answer_html, ar_day, ar_stamp, avatar_type, initials, short_name,
+                            student_number)
 from app.microsoft_auth import MicrosoftLogin, random_password
-from app.refresh import CATEGORIES, Refresher, overview
+from app.refresh import CATEGORIES, ON_RENDER, Refresher, overview, restore_saved_data
 from database.store import Store
 from retrieval.arabic import normalize
 from retrieval.search import Searcher
@@ -69,12 +70,14 @@ class Throttle:
 
 
 def create_app(store: Store | None = None, orchestrator: Orchestrator | None = None, run_step=None,
-               microsoft: MicrosoftLogin | None = None, ocr=None) -> Flask:
+               microsoft: MicrosoftLogin | None = None, ocr=None, data_root: Path = ROOT) -> Flask:
     app = Flask(__name__)
     app.config.update(SECRET_KEY=secret_key(), SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
                       SESSION_COOKIE_SECURE=os.environ.get("HTTPS") == "1", MAX_CONTENT_LENGTH=6 * 1024 * 1024,   # ملف المعلومة لحد 5 ميغا
                       PERMANENT_SESSION_LIFETIME=dt.timedelta(hours=8), SEND_FILE_MAX_AGE_DEFAULT=31536000)
     store = store or Store()
+    # آخر تحديث من زر "حدّث الآن" محفوظ بقاعدة البيانات: بيرجع قبل ما البحث يقرأ الملفات
+    restored = restore_saved_data(store, data_root) if orchestrator is None or data_root != ROOT else False
     engine = orchestrator or Orchestrator.from_env(store)
     engine.refresh_notes()                     # معلومات رئيسة القسم المحفوظة تدخل البحث من أول تشغيل
     # OCR للصور والـ PDF الممسوح: Gemini إذا في مفتاح (نفس المفتاح)، وإلا الملف بينحفظ بدون نص
@@ -84,11 +87,14 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
 
     def reload_data() -> None:
         """بعد تحديث البيانات: نبني الوكلاء على المقاطع الجديدة دون إيقاف الموقع."""
-        fresh = Orchestrator(engine.store, Searcher(today=engine.fixed_today), engine.model, engine.fixed_today)
+        fresh = Orchestrator(engine.store, Searcher(data_root / "data" / "chunks" / "chunks.jsonl", today=engine.fixed_today),
+                             engine.model, engine.fixed_today)
         fresh.refresh_notes()                  # معلومات رئيسة القسم تبقى في البحث بعد التحديث
         engine.__dict__.update(fresh.__dict__)
 
-    refresher = Refresher(store, reload_data, run_step=run_step)
+    refresher = Refresher(store, reload_data, root=data_root, run_step=run_step)
+    if restored and orchestrator is not None:
+        reload_data()
 
     def site() -> dict:
         saved = store.settings()
@@ -96,7 +102,7 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
 
     version = str(int(max(p.stat().st_mtime for p in (Path(app.root_path) / "static").rglob("*") if p.is_file())))
     app.jinja_env.filters.update(answer=answer_html, day=ar_day, stamp=ar_stamp, title=academic_years,
-                                  student_no=student_number)
+                                  student_no=student_number, short_name=short_name, initials=initials)
     app.jinja_env.globals.update(askers=store.askers)
 
     # ------------------------------------------------------------ حماية مشتركة
@@ -118,7 +124,7 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
                                                 "frame-ancestors 'none'; manifest-src 'self'")
         r.headers["X-Content-Type-Options"] = "nosniff"
         r.headers["Referrer-Policy"] = "same-origin"
-        if request.endpoint != "static" or r.status_code >= 400:
+        if request.endpoint not in ("static", "avatar") or r.status_code >= 400:
             r.headers["Cache-Control"] = "no-store"
         return r
 
@@ -126,7 +132,7 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
     def shared():
         user = g.get("user")
         return {"user": user, "csrf": session.get("csrf", ""), "v": version, "reasons": REASONS, "roles": ROLES, "site": site(),
-                "microsoft": microsoft,
+                "microsoft": microsoft, "has_avatar": bool(user) and store.has_avatar(user["id"]),
                 "unseen": store.unseen_replies(user["id"]) if user and user["role"] == "student" else 0,
                 "waiting": len(store.queue()) if user and user["role"] == "chair" else 0}
 
@@ -479,6 +485,42 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
     def settings():
         return render_template("settings.html", least=MIN_PASSWORD, limits={k: n for k, (_, n) in SITE.items()})
 
+    @app.post("/settings/avatar")
+    def change_avatar():
+        """صورة الحساب: رفع (PNG/JPEG/WebP لحد 1 ميغا) أو إزالة."""
+        if not g.user:
+            return redirect(url_for("login"))
+        if request.form.get("do") == "remove":
+            store.remove_avatar(g.user["id"])
+            flash("انشالت الصورة.")
+            return redirect(url_for("settings"))
+        f = request.files.get("photo")
+        data = f.read(MAX_AVATAR + 1) if f and f.filename else b""
+        if not data:
+            abort(400, "اختاري صورة.")
+        if len(data) > MAX_AVATAR:
+            abort(400, "الصورة أكبر من 1 ميغا.")
+        mime = avatar_type(data)
+        if not mime:
+            abort(400, "الصورة لازم تكون PNG أو JPG أو WebP.")
+        store.set_avatar(g.user["id"], mime, data)
+        flash("انحفظت الصورة.")
+        return redirect(url_for("settings"))
+
+    @app.get("/avatar/<int:user_id>")
+    def avatar(user_id: int):
+        """صورة الحساب: صاحبها، ورئيسة القسم والأدمن بس."""
+        if not g.user:
+            abort(404)
+        if user_id != g.user["id"] and g.user["role"] not in ("chair", "admin"):
+            abort(404)
+        pic = store.avatar(user_id)
+        if not pic:
+            abort(404)
+        r = send_file(io.BytesIO(pic["data"]), mimetype=pic["mime"])
+        r.headers["Cache-Control"] = "private, max-age=300"
+        return r
+
     @app.post("/settings/password")
     @signed_in
     def change_password():
@@ -582,8 +624,9 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
     @app.get("/admin/data")
     @only("admin")
     def admin_data():
-        return render_template("admin_data.html", d=overview(engine.searcher.chunks), runs=store.runs(), counts=store.run_counts(),
-                               running=refresher.running, stage=refresher.stage, missing=refresher.missing())
+        return render_template("admin_data.html", d=overview(engine.searcher.chunks, data_root / "data"), runs=store.runs(),
+                               counts=store.run_counts(), running=refresher.running, stage=refresher.stage,
+                               missing=refresher.missing(), on_render=ON_RENDER)
 
     @app.post("/admin/data/refresh")
     @only("admin")
