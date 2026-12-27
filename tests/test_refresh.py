@@ -33,7 +33,8 @@ def test_a_good_run_is_recorded_and_reloads(store, root):
     r = Refresher(store, lambda: loaded.append(1), root, steps.append)
     assert r.start(store.chair) and (finish(r) or True)
     assert steps == [["scraper/run_scraper.py"], ["-m", "retrieval.chunker"]] and loaded == [1]
-    assert store.runs()[0]["status"] == "ok" and store.runs()[0]["passages"] == 905
+    n_chunks = sum(1 for line in (root / "data" / "chunks" / "chunks.jsonl").open(encoding="utf-8") if line.strip())
+    assert store.runs()[0]["status"] == "ok" and store.runs()[0]["passages"] == n_chunks   # عدد المقاطع الفعلي، مش رقم ثابت
     r.start(store.chair, everything=True)
     finish(r)
     assert steps[2] == ["scraper/run_scraper.py", "--force"] and store.run_counts() == {"all": 2, "ok": 2, "failed": 0}

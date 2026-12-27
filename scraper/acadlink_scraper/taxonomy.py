@@ -93,6 +93,8 @@ def classify_scraped(dataset: str, r: dict) -> tuple[str, list[str]]:
             return "registration_admission", ["forms"]
         return "forms_general", ["forms"]
     if dataset in ("department_pages", "custom_pages"):
+        if "/registrationunit/" in (r.get("source_url") or "").lower():   # صفحات دائرة القبول والتسجيل
+            return "registration_admission", []
         return by_keywords(r.get("page_title"), title, default="department_info"), []
     if dataset == "documents":
         return by_keywords(title, default="general"), ["attachment"]

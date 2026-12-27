@@ -1,6 +1,6 @@
 {
   "term": "2026-2027_S2",
-  "started": "2026-12-19 11:23",
+  "started": "2026-12-27 19:23",
   "site": "legacy",
   "results": {
     "departments": {
@@ -8,21 +8,15 @@
       "status_ar": "✅",
       "count": 5
     },
-    "leadership": {
+    "custom_pages": {
       "status": "ok",
       "status_ar": "✅",
-      "count": 4
-    },
-    "department_governance": {
-      "status": "ok",
-      "status_ar": "✅",
-      "count": 15
+      "count": 13
     }
   },
-  "failures": 2,
+  "failures": 0,
   "http": {
-    "requests": 24,
-    "failures": 1,
-    "browser_fallbacks": 0
+    "requests": 32,
+    "failures": 1
   }
 }

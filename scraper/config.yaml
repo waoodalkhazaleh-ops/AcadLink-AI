@@ -100,6 +100,8 @@ legacy:
     - "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/InstructionsMove.aspx"  # تعليمات الانتقال للجامعة
     - "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/PapersRequired.aspx"    # آلية التقديم والوثائق المطلوبة
     - "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/Guidelines.aspx"        # أدلة الخدمات الإلكترونية + دليل الطالب (PDF)
+    - "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/AskedQuestions.aspx"    # الأسئلة الشائعة (35 سؤال: تأجيل، عبء دراسي، تحويل تخصص، انسحاب، إعادة مادة...)
+    - "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/Definitions.aspx"       # تعريفات للطلبة (ساعة معتمدة، معدل، متطلب سابق، عبء دراسي)
 
 college:
   web2_faculty_no: 9                 # رقم كلية IT بنظام web2 (من قائمة الكليات في الجريدة)

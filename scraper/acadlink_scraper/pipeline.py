@@ -206,7 +206,13 @@ def run(config_path: Path, term_override: str | None = None, only: list[str] | N
             log.info("✔ %s: %d سجل", ds, len(records))
 
         if ctx.documents:
-            store.write_dataset("documents", ctx.documents)
+            # ملف documents مشترك بين عدة مصادر. إذا مصدر ما اشتغل هالمرة (--only أو "لم يحن موعده")
+            # بنحتفظ بوثائقه من التشغيل السابق بدل ما تنحذف من الملف.
+            ran = {sources[d].get("category") for d, r in results.items() if r.get("status") == "ok"}
+            new_keys = {r.get("record_key") for r in ctx.documents}
+            kept = [r for r in store.load_dataset("documents") or []
+                    if r.get("category") not in ran and r.get("record_key") not in new_keys]
+            store.write_dataset("documents", kept + ctx.documents)
         for n in override_notes:
             ctx.fail(n["dataset"], None, n["message"])
         store.write_json("failures.json", ctx.failures)

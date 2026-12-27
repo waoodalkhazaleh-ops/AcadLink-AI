@@ -15,8 +15,24 @@ from shared.contracts import Understanding
 
 log = logging.getLogger(__name__)
 
-GREETING_REPLY = "أهلاً بك. اسألني عن المواعيد أو الشعب أو الخطة أو التعليمات، وسأعطيك الجواب مع مصدره."
+GREETING_REPLY = ("أهلاً وسهلاً! أنا AcadLink، المساعد الأكاديمي لقسم علم البيانات والذكاء الاصطناعي في جامعة آل البيت. "
+                  "اسألني عن المواعيد أو الشعب أو الخطة أو التعليمات، وبعطيك الجواب مع مصدره.")
 THANKS_REPLY = "على الرحب والسعة."
+ABOUT_REPLY = ("أنا AcadLink، المساعد الأكاديمي لقسم علم البيانات والذكاء الاصطناعي في جامعة آل البيت. "
+               "بجاوب من وثائق الجامعة الرسمية عن التقويم، والشعب، والخطة، والتعليمات، والرسوم، والتدريب، ومشروع التخرج، "
+               "ومع كل جواب مصدره. واللي مش موجود بالوثائق وبخص القسم، بوصّله لرئيسة القسم.")
+# نفس أسماء فريق التطوير وأدوارهم بصفحة الدخول (app/templates/login.html)
+DEVELOPERS_REPLY = ("طوّرني فريق من طالبات قسم علم البيانات والذكاء الاصطناعي في جامعة آل البيت:\n"
+                    "- وعود الخزاعلة: جمع البيانات، ومعالجة العربية، والبحث\n"
+                    "- شهد غفار: واجهة المستخدم، وقاعدة البيانات\n"
+                    "- مريم غزاوي: فهم السؤال، وتنسيق الخطوات، والتحويل\n"
+                    "- هالة أبو شندي: صياغة الجواب، والتحقق منه، والتقييم")
+# سؤال عن مين طوّر المساعد، بعد normalize
+_DEVELOPERS = re.compile(r"مين (?:اللي )?(?:طور|عمل|برمج|صمم|سوا|بنا|صنع|اخترع)(?:ك|كي|وك|كم)(?!\w)|"
+                         r"(?:مين|من) (?:هم |هو )?(?:المطور|المطورين|مطورين|مطوري|فريق التطوير|صاحب)|فريق التطوير|من طورك")
+# سؤال عن المساعد نفسه ("مين حضرتك؟")، بعد normalize
+_ABOUT = re.compile(r"^(?:\w+ )?(?:مين|من|شو|ايش|مين هو) (?:حضرت+ك|انت|انتي|انتو)(?:\W|$)|عرف(?:نا|ني)? (?:عن )?(?:حالك|نفسك)"
+                    r"|^شو (?:بتقدر|بتعرف) (?:تعمل|تساعد)|^(?:انت|انتي) (?:مين|شو)\W*$")
 SCOPE_REPLY = ("هذا خارج ما أعرفه. أجيب فقط عن الدراسة في قسم علم البيانات والذكاء الاصطناعي: "
                "التقويم، والشعب، والخطة، والتعليمات، والتدريب، ومشروع التخرج.")
 
@@ -75,11 +91,29 @@ class UnderstandingAgent:
             category=None if category in (None, "none") else category,
             owner=out["owner"] if out.get("owner") in OWNERS else rules.owner,
             parts=clean_parts(out.get("parts")),
-            reply={"greeting": GREETING_REPLY, "out_of_scope": SCOPE_REPLY}.get(intent, ""))
+            reply=self._model_reply(intent, out.get("about"), question))
+
+    @staticmethod
+    def _model_reply(intent: str, about: str | None, question: str) -> str:
+        """الرد المباشر لما Gemini يصنّف السؤال تحية: تعريف، أو فريق التطوير، أو ترحيب."""
+        if intent == "out_of_scope":
+            return SCOPE_REPLY
+        if intent != "greeting":
+            return ""
+        if about == "developers":
+            return DEVELOPERS_REPLY
+        if about == "assistant":
+            return ABOUT_REPLY
+        thanks = bool(set(re.findall(r"\w+", normalize(question))) & _THANKS)
+        return THANKS_REPLY if thanks else GREETING_REPLY
 
     # ------------------------------------------------------------ القواعد
     @staticmethod
     def _small_talk(question: str) -> Understanding | None:
+        if _DEVELOPERS.search(normalize(question).strip()):
+            return Understanding("greeting", "", reply=DEVELOPERS_REPLY)
+        if _ABOUT.search(normalize(question).strip()):
+            return Understanding("greeting", "", reply=ABOUT_REPLY)
         words = re.findall(r"\w+", normalize(question))
         if not words:
             return Understanding("greeting", "", reply=GREETING_REPLY)

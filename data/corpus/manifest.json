@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-25T10:47:33",
+  "generated_at": "2026-12-27T19:29:18",
   "term": "2026-2027_S2",
   "university_site": "legacy",
-  "units": 1803,
-  "usable_units": 603,
+  "units": 1811,
+  "usable_units": 605,
   "by_origin": {
-    "scraped": 1569,
+    "scraped": 1577,
     "team_static": 226,
     "manual_override": 8
   },
@@ -13,34 +13,36 @@
     "academic_calendar": 52,
     "announcements": 22,
     "course_schedule": 191,
-    "department_info": 59,
+    "department_info": 56,
     "department_leadership": 20,
     "faculty": 40,
     "fees_financial": 43,
     "field_training": 146,
     "forms_general": 38,
-    "general": 83,
+    "general": 89,
     "graduation_project": 51,
-    "registration_admission": 55,
+    "registration_admission": 60,
     "regulations": 10,
     "student_services": 10,
     "study_plan": 983
   },
   "by_effective_status": {
-    "Pending": 564,
+    "Pending": 566,
     "OutOfScope": 887,
     "Superseded": 52,
     "Verified": 39,
     "Duplicate": 76,
     "Summary": 142,
-    "Outdated": 7,
+    "Outdated": 9,
     "Conflicting": 30,
-    "NoText": 3,
+    "NoText": 7,
     "NotPublic": 3
   },
   "by_text_status": {
-    "ok": 1538,
-    "from_cache": 265
+    "ok": 1542,
+    "from_cache": 265,
+    "unsupported": 2,
+    "needs_ocr": 2
   },
   "questions": 0,
   "gaps": 0,
@@ -48,6 +50,6 @@
   "changes": {
     "added": 0,
     "removed": 0,
-    "modified": 2
+    "modified": 5
   }
 }

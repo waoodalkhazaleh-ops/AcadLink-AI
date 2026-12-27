@@ -58,6 +58,7 @@ def clean(text: str) -> str:
     t = _PAGE_FURNITURE.sub("", t)
     t = re.sub(r"(?m)^.*[._…]{8,}.*$", "", t)                       # خانات التعبئة الفارغة في النماذج
     t = re.sub(r"\(\s*(\d+(?:\.\d+)?)\s*%?\s*\)\s*%", r"(\1%)", t)      # (20 )% ← (20%)
+    t = re.sub(r"\(\s*(\d)\s(\d)\s*\)", r"(\1\2)", t)                       # ( 1 8 ) ← (18): رقم مفصول بمسافة بالموقع
     t = re.sub(r"\(\s*(\d+(?:\.\d+)?)\s*%?\s*\)", lambda m: m[0].replace(" ", ""), t)
     t = re.sub(r"[ \t\u00a0]+", " ", t)
     return re.sub(r"\n\s*\n+", "\n", t).strip(" |\n")
@@ -93,8 +94,28 @@ def _pack(lines: list[str], limit: int) -> list[str]:
     return out
 
 
+_QUESTION = re.compile(r"^\s*السؤال\s+[^\s:]+(?:\s+[^\s:]+)?\s*:\s*([^\n]*)", re.M)
+
+
+def split_questions(text: str) -> list[tuple[str, str]]:
+    """صفحة أسئلة شائعة ("السؤال الرابع: ... الجواب: ...") ← مقطع لكل سؤال مع جوابه.
+    بدونها كانت الأجوبة تتقطع على "أولاً/ثانياً" اللي جوّا الجواب، فيضيع السؤال عن جوابه."""
+    marks = list(_QUESTION.finditer(text))
+    if len(marks) < 4:
+        return []
+    out = []
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        question = " ".join(m[1].split()[:14]).rstrip(" ?؟") + "؟"
+        out.append((question, text[m.start():end].strip()))
+    return out
+
+
 def split_articles(text: str) -> list[tuple[str, str]]:
     """[(اسم المادة، نصها)]. فارغة إذا لم تكن الوثيقة مقسمة لمواد."""
+    questions = split_questions(text)
+    if questions:
+        return questions
     marks, last = [], 0
     for m in _ARTICLE.finditer(text):
         n = int(m[1])

@@ -5,7 +5,7 @@
     "text_hash": "976c6feb47d17ca1f83d3ffb7f63216799655914fb477fc521ee8028d8a42b0c",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T11:23:12"
+    "fetched_at": "2026-12-27T19:23:16"
   },
   "https://web2.aabu.edu.jo/nara/reg/MatProgram/dept_list.jsp": {
     "dataset": "departments",
@@ -13,7 +13,7 @@
     "text_hash": "7ce3f726b06367ef99c777823c3fc9b8b06f9e6d52da01086c3d5a414c787a24",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T11:23:14"
+    "fetched_at": "2026-12-27T19:23:17"
   },
   "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/default.aspx": {
     "dataset": "departments",
@@ -21,7 +21,7 @@
     "text_hash": "5e74dd8d9e41b6dd4db1b1690144884f5ee07adb0c3911f4b2f075284e1c75ff",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T11:23:16"
+    "fetched_at": "2026-12-27T19:23:19"
   },
   "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CS/Pages/default.aspx": {
     "dataset": "departments",
@@ -29,7 +29,7 @@
     "text_hash": "74715a5415f72c833261faaa8e6c3d2282a00e953bb7cd0ca13e98ae05d1fbc0",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T11:23:18"
+    "fetched_at": "2026-12-27T19:23:21"
   },
   "https://aabu.edu.jo/ar/collegesandinstitutes/it/departments/cis/pages/default.aspx": {
     "dataset": "departments",
@@ -37,7 +37,7 @@
     "text_hash": "9c535ef0a71515515047cb855a5e57d63452b3154895913de717217b7a7dfbc8",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T11:23:20"
+    "fetched_at": "2026-12-27T19:23:23"
   },
   "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/DSAI/Pages/default.aspx": {
     "dataset": "departments",
@@ -45,7 +45,7 @@
     "text_hash": "969f650658312d64c5cfe83bbd80cefb50a9428b8e14d4268ba4ca410ded652e",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T11:23:22"
+    "fetched_at": "2026-12-27T19:23:25"
   },
   "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/CyberSecurity/Pages/default.aspx": {
     "dataset": "departments",
@@ -53,7 +53,7 @@
     "text_hash": "d8e0f86b8a9265edf80dcd0c64800b3e30b0b369d56f2ed8662d02f63047e28b",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T11:23:24"
+    "fetched_at": "2026-12-27T19:23:27"
   },
   "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Departments/IT/Pages/default.aspx": {
     "dataset": "departments",
@@ -61,7 +61,7 @@
     "text_hash": "c6d546f7a059de16ce8f55645b27a4aacb01f0664253d5c3e70e3e80d64d61f4",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T11:23:26"
+    "fetched_at": "2026-12-27T19:23:29"
   },
   "https://web2.aabu.edu.jo/nara/reg/MatProgram/mat_program_hash_fac_no.jsp?fac_no_list=9": {
     "dataset": "course_schedule",
@@ -1253,7 +1253,7 @@
     "text_hash": "20126b748f93c4eb83d5513128ce744e9c6112be991b955723496337f885ce35",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T09:32:49"
+    "fetched_at": "2026-12-27T19:23:31"
   },
   "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/Mission.aspx": {
     "dataset": "custom_pages",
@@ -1261,7 +1261,7 @@
     "text_hash": "c7207531a865f6a99868e8e225f229a7396fc380ac2aeedc12fb897be197530b",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T09:32:51"
+    "fetched_at": "2026-12-27T19:23:37"
   },
   "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/undergraduateprogs.aspx": {
     "dataset": "custom_pages",
@@ -1269,7 +1269,7 @@
     "text_hash": "35ed8d6f0aea6c20ecc502aff535157eaeb6d542919fb623d06e395943bd88e8",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T09:32:53"
+    "fetched_at": "2026-12-27T19:23:40"
   },
   "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/masterprogs.aspx": {
     "dataset": "custom_pages",
@@ -1277,7 +1277,7 @@
     "text_hash": "fb16c1f3db78d5787d7c012d9f8c2545724a21990d8f9c22580db441382a124a",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T09:32:55"
+    "fetched_at": "2026-12-27T19:23:42"
   },
   "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/collegecommittees.aspx": {
     "dataset": "custom_pages",
@@ -1285,7 +1285,7 @@
     "text_hash": "fec880ea881b3502db71bd46c469102ee695cf8041bc41653d54c5024990702f",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T09:32:57"
+    "fetched_at": "2026-12-27T19:23:44"
   },
   "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/faculityboard.aspx": {
     "dataset": "custom_pages",
@@ -1293,7 +1293,7 @@
     "text_hash": "383760f716405b5d42baad4a37a6928756fdcdea276aa818d1b4d87c598014cf",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T09:32:59"
+    "fetched_at": "2026-12-27T19:23:46"
   },
   "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/statistics.aspx": {
     "dataset": "custom_pages",
@@ -1301,7 +1301,7 @@
     "text_hash": "558a56b0b0d162988667d4bf3f06d1ceee105f1998d8f8d042f690814f83a3f8",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T09:33:01"
+    "fetched_at": "2026-12-27T19:23:49"
   },
   "https://aabu.edu.jo/AR/collegesandinstitutes/IT/Pages/Contactus.aspx": {
     "dataset": "custom_pages",
@@ -1309,7 +1309,7 @@
     "text_hash": "10aff2bd25dbd015a522b58b8f7c87fd793148b765f725ab1159fa65d4c5efbd",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T09:33:03"
+    "fetched_at": "2026-12-27T19:23:49"
   },
   "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/InstructionsMove.aspx": {
     "dataset": "custom_pages",
@@ -1317,7 +1317,7 @@
     "text_hash": "0b76319aced095e3dcf7acb28a25fdc368d7b64996bcc7c16af41936613d06f4",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T09:33:05"
+    "fetched_at": "2026-12-27T19:23:51"
   },
   "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/PapersRequired.aspx": {
     "dataset": "custom_pages",
@@ -1325,7 +1325,7 @@
     "text_hash": "b64a3dc509eaaf66d4cc4bee74e25ad024fe92ff44ab23864262d52eab4aeac2",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T09:33:07"
+    "fetched_at": "2026-12-27T19:23:53"
   },
   "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/Guidelines.aspx": {
     "dataset": "custom_pages",
@@ -1333,7 +1333,7 @@
     "text_hash": "aae56194d1fcfc15a0ea26e434a1fccab9f647f1b3ae2954a5f47d58b6ad039e",
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
-    "fetched_at": "2026-12-19T09:33:09"
+    "fetched_at": "2026-12-27T19:23:55"
   },
   "https://aabu.edu.jo/ar/collegesandinstitutes/IT/Departments/CS/Pages/Forms.aspx": {
     "dataset": "student_forms",
@@ -1422,5 +1422,21 @@
     "previous_text_hash": null,
     "changed_since_last_fetch": false,
     "fetched_at": "2026-12-19T09:37:16"
+  },
+  "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/AskedQuestions.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/askedquestions_aspx.html",
+    "text_hash": "e54cc898c1ff439d885c740beeb97b20017611e268fe60a29a4757d91c2287a0",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-27T19:24:10"
+  },
+  "https://aabu.edu.jo/AR/Departments/registrationunit/Pages/Definitions.aspx": {
+    "dataset": "custom_pages",
+    "raw_file": "raw/custom_pages/definitions_aspx.html",
+    "text_hash": "508108a0f3ebee7b107df5459e9054512c834ee3b8020f4d5845bb881e53442e",
+    "previous_text_hash": null,
+    "changed_since_last_fetch": false,
+    "fetched_at": "2026-12-27T19:24:25"
   }
 }
