@@ -34,9 +34,20 @@ UNKNOWN = ("لم أجد جواباً مؤكداً في الوثائق. جرّب 
            "وإذا كان السؤال يخص القسم، حوّله بالزر أدناه.")
 
 
+# اقتراح التحويل (confirm_escalation): الطالب بيشوف رسالته تحت، بيعدّلها إذا بده، وبيقرر يبعتها أو لا
+OFFER = {
+    "personal": "هذا طلب بيحتاج قرار من رئيسة القسم، وأنا ما بقدر أقرر فيه. إذا بدك، ببعتلها إياه.",
+    "insufficient": "ما لقيت جواب هالسؤال بالوثائق المنشورة، وهو من شغل القسم. إذا بدك، ببعته لرئيسة القسم وبيوصلك ردها بصفحة طلباتي.",
+    "unverified": "لقيت إشي قريب، بس ما قدرت أتأكد منه من المصدر، فما رح أعطيك جواب ممكن يكون غلط. إذا بدك، ببعت سؤالك لرئيسة القسم.",
+}
+
+
 class Orchestrator:
-    def __init__(self, store: Store, searcher: Searcher | None = None, model=None, today: dt.date | None = None):
+    def __init__(self, store: Store, searcher: Searcher | None = None, model=None, today: dt.date | None = None,
+                 confirm_escalation: bool = False):
         self.store = store
+        # True بالموقع: بدل ما نحوّل فوراً، بنقترح التحويل والطالب يراجع رسالته ويقرر (app/server.py → /api/forward)
+        self.confirm_escalation = confirm_escalation
         self.searcher = searcher or Searcher(today=today)
         self.model = model
         self.fixed_today = today
@@ -65,7 +76,7 @@ class Orchestrator:
 
     @classmethod
     def from_env(cls, store: Store) -> "Orchestrator":
-        return cls(store, model=connect())
+        return cls(store, model=connect(), confirm_escalation=True)
 
     def ask(self, user_id: int, question: str) -> Result:
         """نقطة الدخول الوحيدة. لا ترفع استثناء: أي خطأ غير متوقع يصبح اعتذاراً مسجّلاً."""
@@ -213,6 +224,13 @@ class Orchestrator:
                 "excerpt": f"{c['email']}\n{c['phone']}"}
 
     def _escalate(self, user_id: int, question: str, reason: str, steps: list[dict]) -> Result:
+        if self.confirm_escalation:
+            known = self.escalation.existing(user_id, question, reason)
+            if known:
+                steps.append({"name": "التحويل", "note": f"السؤال موجود من قبل بطلب رقم {known[0]}"})
+                return Result("escalate", known[1], request_id=known[0])
+            steps.append({"name": "التحويل", "note": "اقترحت التحويل لرئيسة القسم، والقرار للطالب", "reason": reason})
+            return Result("offer", OFFER.get(reason, OFFER["insufficient"]))
         request_id, message = self.escalation.run(user_id, question, reason)
         steps.append({"name": "التحويل", "note": f"طلب رقم {request_id} عند رئيسة القسم"})
         return Result("escalate", message, request_id=request_id)

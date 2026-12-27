@@ -136,5 +136,38 @@
     }
   });
 
+  // اقتراح التحويل: الطالب بيراجع رسالته وبيقرر يبعتها أو لا
+  log.addEventListener('submit', async (e) => {
+    const offer = e.target.closest('form[data-offer]');
+    if (!offer) return;
+    e.preventDefault();
+    const button = $('button[type=submit]', offer);
+    if (button.disabled) return;
+    button.disabled = true;
+    try {
+      const r = await post('/api/forward', { message: Number(offer.dataset.offer), text: $('textarea', offer).value });
+      const p = document.createElement('p');
+      p.className = 'onward';
+      p.textContent = r.text + ' ';
+      const a = document.createElement('a');
+      a.className = 'button';
+      a.href = r.url;
+      a.textContent = `تابع الطلب ${r.request_id}`;
+      p.append(a);
+      offer.replaceWith(p);
+    } catch (err) {
+      say(err.message, true);
+      button.disabled = false;
+    }
+  });
+  log.addEventListener('click', (e) => {
+    const no = e.target.closest('[data-decline]');
+    if (!no) return;
+    const p = document.createElement('p');
+    p.className = 'onward';
+    p.textContent = 'تمام، ما بعثت إشي. إذا احتجت إشي تاني اسألني.';
+    no.closest('form[data-offer]').replaceWith(p);
+  });
+
   if (log.lastElementChild) log.lastElementChild.scrollIntoView({ block: 'start' });
 })();

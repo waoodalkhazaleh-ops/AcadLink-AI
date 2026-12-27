@@ -126,7 +126,10 @@ label > input:not([type=radio]), label > textarea { display: block; margin-top: 
 .cite { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-inline: .25em; background: var(--mark); font: 600 .8125rem/1 var(--head); text-decoration: none; vertical-align: .05em; transition: background-color var(--quick), color var(--quick); }
 .tools { display: flex; flex-wrap: wrap; gap: 0 var(--s5); margin-top: var(--s4); }
 .onward { margin-top: var(--s4); }
-.is-escalate .a > p:first-child { padding-inline-start: var(--s4); border-inline-start: 6px solid var(--mark); }
+.is-escalate .a > p:first-child, .is-offer .a > p:first-child { padding-inline-start: var(--s4); border-inline-start: 6px solid var(--mark); }
+.offer { margin-top: var(--s4); }
+.offer label { display: block; margin-bottom: var(--s1); color: var(--slate); font-size: .9375rem; }
+.offer textarea { resize: vertical; }
 .is-error .a > p:first-child { padding-inline-start: var(--s4); border-inline-start: 6px solid var(--bad); }
 
 .notes { grid-column: 2; grid-row: 1 / span 2; align-self: start; display: grid; gap: var(--s5); }

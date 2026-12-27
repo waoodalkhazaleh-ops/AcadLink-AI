@@ -31,7 +31,7 @@ MAX_QUESTION, MAX_REPLY = 500, 2000
 REASONS = {"personal": "يحتاج قراراً", "insufficient": "جوابه ليس في الوثائق",
            "unverified": "لم يتأكد الجواب من مصدره", "student": "طلب الطالب تحويله"}
 ROLES = {"student": "طالب", "chair": "رئيسة القسم", "admin": "أدمن"}
-ACTIONS = {"answer": "أُجيب", "escalate": "حُوّل", "reply": "رد مباشر", "error": "خطأ"}
+ACTIONS = {"answer": "أُجيب", "escalate": "حُوّل", "offer": "اقتُرح التحويل", "reply": "رد مباشر", "error": "خطأ"}
 HOME = {"student": "ask", "chair": "desk", "admin": "admin"}
 MIN_PASSWORD = 8
 PER_PAGE = 20
@@ -89,6 +89,7 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
         """بعد تحديث البيانات: نبني الوكلاء على المقاطع الجديدة دون إيقاف الموقع."""
         fresh = Orchestrator(engine.store, Searcher(data_root / "data" / "chunks" / "chunks.jsonl", today=engine.fixed_today),
                              engine.model, engine.fixed_today)
+        fresh.confirm_escalation = engine.confirm_escalation
         fresh.refresh_notes()                  # معلومات رئيسة القسم تبقى في البحث بعد التحديث
         engine.__dict__.update(fresh.__dict__)
 
@@ -271,14 +272,23 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
     @app.post("/api/forward")
     @only("student")
     def api_forward():
-        """الطالب لم يجد جوابه: يحوّل سؤاله بنفسه."""
-        wanted = (request.get_json(silent=True) or {}).get("message")
+        """الطالب يحوّل سؤاله بنفسه: من زر "حوّله لرئيسة القسم"، أو بعد ما وافق على اقتراح التحويل (وعدّل رسالته)."""
+        body = request.get_json(silent=True) or {}
+        wanted = body.get("message")
         messages = store.messages(g.user["id"], 200)
         i = next((i for i, m in enumerate(messages) if m["id"] == wanted and m["sender"] == "assistant"), 0)
         if not i:
             return jsonify(error="لم أجد هذا السؤال."), 404
-        _, text = engine.escalation.run(g.user["id"], messages[i - 1]["text"], "student")
-        return jsonify(text=text)
+        m = messages[i]
+        reason = "student"
+        if m["action"] == "offer":
+            reason = next((s["reason"] for s in m["steps"] if s.get("reason")), "student")
+        question = " ".join((body.get("text") or "").split()) or messages[i - 1]["text"]
+        if len(question) > MAX_QUESTION:
+            return jsonify(error=f"الرسالة أطول من {MAX_QUESTION} حرف. اختصرها قليلاً."), 400
+        request_id, text = engine.escalation.run(g.user["id"], question, reason)
+        store.mark_forwarded(m["id"], request_id)
+        return jsonify(text=text, request_id=request_id, url=url_for("requests_page"))
 
     @app.post("/ask/clear")
     @only("student")

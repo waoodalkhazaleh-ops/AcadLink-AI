@@ -140,6 +140,12 @@ class Store:
                 (user_id, sender, text, action, json.dumps(list(sources), ensure_ascii=False),
                  json.dumps(list(steps), ensure_ascii=False), request_id)).lastrowid
 
+    def mark_forwarded(self, message_id: int, request_id: int) -> None:
+        """اقتراح التحويل اللي وافق عليه الطالب صار تحويلاً فعلياً (حتى ما تظهر أزرار الإرسال مرة ثانية)."""
+        with self._db() as db:
+            db.execute("UPDATE messages SET action = 'escalate', request_id = ? WHERE id = ? AND action = 'offer'",
+                       (request_id, message_id))
+
     def messages(self, user_id: int, limit: int = 60) -> list[dict]:
         with self._db() as db:
             rows = db.execute("SELECT * FROM (SELECT * FROM messages WHERE user_id = ? ORDER BY id DESC LIMIT ?) AS m "

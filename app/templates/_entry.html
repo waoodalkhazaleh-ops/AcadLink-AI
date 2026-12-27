@@ -3,6 +3,16 @@
   <h2 class="q">{{ q }}</h2>
   <div class="a">
     {{ m.text|answer(m.id) }}
+    {% if m.action == 'offer' %}
+    <form class="offer" data-offer="{{ m.id }}">
+      <label for="offer-{{ m.id }}">هيك رح توصل رسالتك لرئيسة القسم، وبتقدر تعدّلها أو تضيف تفاصيل:</label>
+      <textarea id="offer-{{ m.id }}" name="text" rows="3">{{ q }}</textarea>
+      <div class="tools">
+        <button type="submit" class="button">{{ icon('forward') }}<span>أرسلها لرئيسة القسم</span></button>
+        <button type="button" class="quiet" data-decline>لا، شكراً</button>
+      </div>
+    </form>
+    {% endif %}
     {% if m.action == 'escalate' %}
     <p class="onward"><a class="button" href="{{ url_for('requests_page') }}">{{ icon('requests') }}تابع الطلب {{ m.request_id }}</a></p>
     {% endif %}

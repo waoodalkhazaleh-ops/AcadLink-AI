@@ -64,7 +64,7 @@ class Verdict:
 @dataclass
 class Result:
     """النتيجة النهائية. من المنسّق (مريم) إلى الواجهة (شهد)."""
-    action: Literal["answer", "escalate", "reply", "error"]
+    action: Literal["answer", "escalate", "offer", "reply", "error"]   # offer: نقترح التحويل والطالب يقرر
     message: str
     sources: list[dict] = field(default_factory=list)      # [{"title", "url", "excerpt"}]
     request_id: int | None = None
