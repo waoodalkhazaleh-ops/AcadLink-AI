@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}محتوى البيانات{% endblock %}
+{% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
+{% block main %}
+<div class="sheet">
+  <header class="head"><div><h1>{{ categories.get(category, 'كل البيانات') }}</h1>
+  <p class="intro">{{ total }} مقطعاً يقرأ منها النظام أجوبته.</p></div></header>
+  <form class="search" role="search">
+    <label class="sr" for="category">الموضوع</label>
+    <select id="category" name="category"><option value="">كل المواضيع</option>{% for k, n in categories.items() %}<option value="{{ k }}" {% if k == category %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+    <label class="sr" for="q">ابحث في البيانات</label>
+    <input id="q" name="q" value="{{ search }}" placeholder="ابحث في النصوص" maxlength="60">
+    <button class="button">اعرض</button>
+  </form>
+  {% if rows %}
+  <ol class="log-list">
+    {% for c in rows %}
+    <li><div class="log-head"><h2>{{ c.title|title }}</h2><span class="state {{ 'act-answer' if c.reviewed else 'role-student' }}">{{ 'تمت مراجعته' if c.reviewed else 'لم يُراجع' }}</span></div>
+      <p class="meta">{{ categories.get(c.category, c.category) }}{% if c.collected_at %}، جُمع {{ c.collected_at[:10]|day }}{% endif %}</p>
+      <details><summary>النص</summary><p class="x">{{ c.text }}</p></details>
+      {% if c.source_url %}<a class="go" href="{{ c.source_url }}" target="_blank" rel="noopener">{{ ico('source') }}افتح الصفحة الرسمية</a>{% endif %}</li>
+    {% endfor %}
+  </ol>
+  {% if pages > 1 %}<nav class="pages" aria-label="الصفحات">
+    {% if page > 1 %}<a class="button" href="{{ url_for('admin_items', category=category, q=search, page=page - 1) }}">السابق</a>{% endif %}
+    <span>صفحة {{ page }} من {{ pages }}</span>
+    {% if page < pages %}<a class="button" href="{{ url_for('admin_items', category=category, q=search, page=page + 1) }}">التالي</a>{% endif %}
+  </nav>{% endif %}
+  {% else %}<div class="empty"><p>لا يوجد شيء بهذا البحث.</p></div>{% endif %}
+</div>
+{% endblock %}

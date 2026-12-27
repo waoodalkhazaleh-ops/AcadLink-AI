@@ -3,6 +3,7 @@
 قاعدتان لا تُكسران:
 - كل قراءة لبيانات طالب تمر بـ user_id، فلا يرى طالب رسائل غيره أو طلباته.
 - الرد الشخصي لا يخرج أبداً من public_replies().
+قسم "الأدمن" وحده يقرأ بيانات كل الحسابات، ولا يستدعيه إلا صفحات /admin.
 """
 from __future__ import annotations
 
@@ -25,6 +26,7 @@ class Store:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self._db() as db:
             db.executescript(SCHEMA.read_text(encoding="utf-8"))
+        self._upgrade_users()
         self._dummy = generate_password_hash("no-such-user")
 
     @contextmanager
@@ -38,10 +40,30 @@ class Store:
         finally:
             db.close()
 
+    def _upgrade_users(self) -> None:
+        """قاعدة أقدم من دور الأدمن: ننقل جدول الحسابات للشكل الجديد دون فقدان أي بيانات."""
+        db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
+        try:
+            sql = db.execute("SELECT sql FROM sqlite_master WHERE name = 'users'").fetchone()[0]
+            if "'admin'" in sql:
+                return
+            table = SCHEMA.read_text(encoding="utf-8").split(";")[0].split("CREATE TABLE IF NOT EXISTS users", 1)[1]
+            db.execute("PRAGMA foreign_keys = OFF")     # حتى لا يحذف استبدال الجدول رسائل الطلبة
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("CREATE TABLE users_new" + table)
+            db.execute("INSERT INTO users_new (id, username, name, password_hash, role) "
+                       "SELECT id, username, name, password_hash, role FROM users")
+            db.execute("DROP TABLE users")
+            db.execute("ALTER TABLE users_new RENAME TO users")
+            db.execute("COMMIT")
+        finally:
+            db.close()
+
     # ------------------------------------------------------------ المستخدمون
     def add_user(self, username: str, name: str, password: str, role: str = "student") -> int:
         with self._db() as db:
-            return db.execute("INSERT INTO users (username, name, password_hash, role) VALUES (?, ?, ?, ?)",
+            return db.execute("INSERT INTO users (username, name, password_hash, role, created_at) "
+                              "VALUES (?, ?, ?, ?, datetime('now'))",
                               (username.strip(), name.strip(), generate_password_hash(password), role)).lastrowid
 
     def login(self, username: str, password: str) -> dict | None:
@@ -49,11 +71,11 @@ class Store:
             row = db.execute("SELECT * FROM users WHERE username = ?", (username.strip(),)).fetchone()
         # نفحص كلمة مرور في كل الحالات حتى لا يكشف زمن الرد إن كان الحساب موجوداً
         valid = check_password_hash(row["password_hash"] if row else self._dummy, password)
-        return self._user(row) if row and valid else None
+        return self._user(row) if row and valid and row["active"] else None
 
     def user(self, user_id: int) -> dict | None:
         with self._db() as db:
-            row = db.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+            row = db.execute("SELECT * FROM users WHERE id = ? AND active = 1", (user_id,)).fetchone()
         return self._user(row) if row else None
 
     @staticmethod
@@ -170,3 +192,99 @@ class Store:
         with self._db() as db:
             return db.execute("UPDATE replies SET is_public = 0 WHERE id = ? AND is_public = 1",
                               (reply_id,)).rowcount == 1
+
+    # ------------------------------------------------------------ الأدمن
+    def accounts(self, search: str = "") -> list[dict]:
+        like = "%" + search.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        with self._db() as db:
+            return [dict(r) for r in db.execute(
+                "SELECT u.id, u.username, u.name, u.role, u.active, u.created_at, "
+                "(SELECT COUNT(*) FROM messages m WHERE m.user_id = u.id AND m.sender = 'student') AS questions, "
+                "(SELECT COUNT(*) FROM requests q WHERE q.user_id = u.id) AS requests, "
+                "(SELECT MAX(created_at) FROM messages m WHERE m.user_id = u.id) AS last_seen "
+                "FROM users u WHERE u.username LIKE ? ESCAPE '\\' OR u.name LIKE ? ESCAPE '\\' "
+                "ORDER BY CASE u.role WHEN 'admin' THEN 0 WHEN 'chair' THEN 1 ELSE 2 END, u.id", (like, like))]
+
+    def set_password(self, user_id: int, password: str) -> bool:
+        with self._db() as db:
+            return db.execute("UPDATE users SET password_hash = ? WHERE id = ?",
+                              (generate_password_hash(password), user_id)).rowcount == 1
+
+    def set_active(self, user_id: int, active: bool) -> bool:
+        with self._db() as db:
+            return db.execute("UPDATE users SET active = ? WHERE id = ?", (int(active), user_id)).rowcount == 1
+
+    def stats(self) -> dict:
+        with self._db() as db:
+            one = lambda sql: db.execute(sql).fetchone()[0]  # noqa: E731
+            return {"students": one("SELECT COUNT(*) FROM users WHERE role = 'student' AND active = 1"),
+                    "questions": one("SELECT COUNT(*) FROM messages WHERE sender = 'student'"),
+                    "answered": one("SELECT COUNT(*) FROM messages WHERE action = 'answer'"),
+                    "errors": one("SELECT COUNT(*) FROM messages WHERE action = 'error'"),
+                    "requests": one("SELECT COUNT(*) FROM requests"),
+                    "waiting": one("SELECT COUNT(*) FROM requests WHERE status = 'new'"),
+                    "public": one("SELECT COUNT(*) FROM replies WHERE is_public = 1")}
+
+    def activity(self, action: str | None = None, limit: int = 50) -> list[dict]:
+        """آخر الأسئلة مع ما فعله النظام بكل سؤال، لاكتشاف الأخطاء."""
+        with self._db() as db:
+            rows = db.execute(
+                "SELECT m.id, m.text, m.action, m.steps, m.sources, m.request_id, m.created_at, u.name, u.username, "
+                "(SELECT q.text FROM messages q WHERE q.user_id = m.user_id AND q.sender = 'student' AND q.id < m.id "
+                "ORDER BY q.id DESC LIMIT 1) AS question, "
+                "(SELECT r.status FROM requests r WHERE r.id = m.request_id) AS status "
+                "FROM messages m JOIN users u ON u.id = m.user_id WHERE m.sender = 'assistant' "
+                "AND (? IS NULL OR m.action = ?) ORDER BY m.id DESC LIMIT ?", (action, action, limit)).fetchall()
+        return [{**dict(r), "steps": json.loads(r["steps"]), "sources": json.loads(r["sources"])} for r in rows]
+
+    # ------------------------------------------------------------ الإعدادات
+    def settings(self) -> dict:
+        with self._db() as db:
+            return {r["key"]: r["value"] for r in db.execute("SELECT key, value FROM settings")}
+
+    def save_settings(self, values: dict) -> None:
+        with self._db() as db:
+            db.executemany("INSERT INTO settings (key, value) VALUES (?, ?) "
+                           "ON CONFLICT (key) DO UPDATE SET value = excluded.value", list(values.items()))
+
+    def latest_reply(self, user_id: int) -> dict | None:
+        """آخر رد لم يره الطالب بعد، لإشعاره."""
+        with self._db() as db:
+            row = db.execute("SELECT q.id, q.question, (SELECT MAX(r.id) FROM replies r WHERE r.request_id = q.id) AS reply_id "
+                             "FROM requests q WHERE q.user_id = ? AND q.status = 'answered' AND q.seen = 0 "
+                             "ORDER BY reply_id DESC LIMIT 1", (user_id,)).fetchone()
+        return dict(row) if row else None
+
+    def latest_request(self) -> dict | None:
+        with self._db() as db:
+            row = db.execute("SELECT id, question FROM requests WHERE status = 'new' ORDER BY id DESC LIMIT 1").fetchone()
+        return dict(row) if row else None
+
+    # ------------------------------------------------------------ تحديث البيانات
+    def start_run(self, user_id: int) -> int:
+        with self._db() as db:
+            return db.execute("INSERT INTO data_runs (user_id) VALUES (?)", (user_id,)).lastrowid
+
+    def finish_run(self, run_id: int, status: str, *, passages: int, note: str = "", added: int = 0, modified: int = 0,
+                   removed: int = 0) -> None:
+        with self._db() as db:
+            db.execute("UPDATE data_runs SET status = ?, passages = ?, note = ?, added = ?, modified = ?, removed = ?, "
+                       "finished_at = datetime('now') WHERE id = ?",
+                       (status, passages, note, added, modified, removed, run_id))
+
+    def close_broken_runs(self) -> None:
+        """تشغيل توقف لأن الموقع أُغلق أثناءه."""
+        with self._db() as db:
+            db.execute("UPDATE data_runs SET status = 'failed', note = 'أُغلق الموقع قبل أن ينتهي التحديث.', "
+                       "finished_at = datetime('now') WHERE status = 'running'")
+
+    def runs(self, limit: int = 20) -> list[dict]:
+        with self._db() as db:
+            return [dict(r) for r in db.execute(
+                "SELECT r.*, u.name AS who FROM data_runs r LEFT JOIN users u ON u.id = r.user_id "
+                "ORDER BY r.id DESC LIMIT ?", (limit,))]
+
+    def run_counts(self) -> dict:
+        with self._db() as db:
+            rows = dict(db.execute("SELECT status, COUNT(*) FROM data_runs GROUP BY status").fetchall())
+        return {"all": sum(rows.values()), "ok": rows.get("ok", 0), "failed": rows.get("failed", 0)}

@@ -4,7 +4,9 @@ CREATE TABLE IF NOT EXISTS users (
     username      TEXT NOT NULL UNIQUE COLLATE NOCASE,
     name          TEXT NOT NULL,
     password_hash TEXT NOT NULL,
-    role          TEXT NOT NULL CHECK (role IN ('student', 'chair'))
+    role          TEXT NOT NULL CHECK (role IN ('student', 'chair', 'admin')),
+    active        INTEGER NOT NULL DEFAULT 1,     -- الحساب الموقوف لا يدخل، وبياناته تبقى
+    created_at    TEXT                            -- فارغ للحسابات الأقدم من هذا العمود
 );
 
 CREATE TABLE IF NOT EXISTS messages (
@@ -38,6 +40,26 @@ CREATE TABLE IF NOT EXISTS replies (
     expires_on TEXT,                              -- للرد العام
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     CHECK (is_public = 0 OR expires_on IS NOT NULL)
+);
+
+-- ما يغيّره الأدمن من صفحة الإعدادات: اسم الموقع وكتابة صفحة البداية
+CREATE TABLE IF NOT EXISTS settings (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+-- كل مرة جُمعت فيها البيانات من موقع الجامعة بزر الأدمن
+CREATE TABLE IF NOT EXISTS data_runs (
+    id          INTEGER PRIMARY KEY,
+    user_id     INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    status      TEXT NOT NULL DEFAULT 'running' CHECK (status IN ('running', 'ok', 'failed')),
+    passages    INTEGER,
+    added       INTEGER NOT NULL DEFAULT 0,
+    modified    INTEGER NOT NULL DEFAULT 0,
+    removed     INTEGER NOT NULL DEFAULT 0,
+    note        TEXT NOT NULL DEFAULT '',
+    started_at  TEXT NOT NULL DEFAULT (datetime('now')),
+    finished_at TEXT
 );
 
 CREATE INDEX IF NOT EXISTS messages_by_user ON messages (user_id, id);

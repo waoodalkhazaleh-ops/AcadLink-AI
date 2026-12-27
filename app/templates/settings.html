@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}الإعدادات{% endblock %}
+{% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
+{% block main %}
+<div class="sheet">
+  <header class="head"><div><h1>الإعدادات</h1>
+  <p class="intro">{{ user.name }} <bdi>{{ user.username }}</bdi>، {{ roles[user.role] }}</p></div></header>
+
+  <section class="panel">
+    <h2>المظهر</h2>
+    <fieldset class="pick"><legend>الوضع</legend>
+      {% for value, label in [('day', 'نهار'), ('night', 'ليل')] %}<label class="choice"><input type="radio" name="theme" value="{{ value }}" data-pref="theme"><span><b>{{ label }}</b></span></label>{% endfor %}
+    </fieldset>
+    <fieldset class="pick three"><legend>حجم الخط</legend>
+      {% for value, label in [('normal', 'عادي'), ('large', 'كبير'), ('larger', 'أكبر')] %}<label class="choice"><input type="radio" name="size" value="{{ value }}" data-pref="size"><span><b>{{ label }}</b></span></label>{% endfor %}
+    </fieldset>
+    <p class="note-line">يُحفظ اختيارك على هذا الجهاز.</p>
+  </section>
+
+  {% if user.role != 'admin' %}
+  <section class="panel">
+    <h2>الإشعارات</h2>
+    <p class="note-line" id="news-state"></p>
+    <p><button type="button" class="button" id="allow-news" hidden>{{ ico('bell') }}فعّل الإشعارات</button></p>
+  </section>
+  {% endif %}
+
+  {% if user.role == 'admin' %}
+  <section class="panel">
+    <h2>كتابة الموقع</h2>
+    <form method="post" action="{{ url_for('change_site') }}" class="fields">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>اسم الموقع<input name="name" value="{{ site.name }}" maxlength="{{ limits.name }}" required></label>
+      <label>الجملة تحت الاسم<input name="tagline" value="{{ site.tagline }}" maxlength="{{ limits.tagline }}" required></label>
+      <label class="wide">الوصف<textarea name="intro" rows="2" maxlength="{{ limits.intro }}" required>{{ site.intro }}</textarea></label>
+      <button class="main-action">احفظ الكتابة</button>
+    </form>
+  </section>
+  {% endif %}
+
+  <section class="panel">
+    <h2>كلمة المرور</h2>
+    <form method="post" action="{{ url_for('change_password') }}" class="fields">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="text" name="username" value="{{ user.username }}" autocomplete="username" hidden>
+      <label>الحالية<input name="current" type="password" dir="ltr" autocomplete="current-password" required></label>
+      <label>الجديدة، {{ least }} خانات على الأقل<input name="password" type="password" minlength="{{ least }}" maxlength="128" dir="ltr" autocomplete="new-password" required></label>
+      <button class="main-action">غيّر كلمة المرور</button>
+    </form>
+  </section>
+
+  {% if user.role == 'student' %}
+  <section class="panel">
+    <h2>محادثاتي</h2>
+    <p class="note-line">يمسح أسئلتك وأجوبتها نهائياً. طلباتك عند رئيسة القسم تبقى.</p>
+    <details class="sure"><summary class="button">امسح المحادثات</summary>
+      <form method="post" action="{{ url_for('clear') }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <p>لا يمكن استرجاعها بعد المسح.</p><button class="button danger">نعم، امسحها</button></form>
+    </details>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

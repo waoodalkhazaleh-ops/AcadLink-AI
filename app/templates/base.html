@@ -1,40 +1,58 @@
+{% macro mode() %}<button type="button" class="quiet mode" data-mode><svg class="icon to-night" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#moon"/></svg><svg class="icon to-day" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#sun"/></svg><span class="to-night">ليل</span><span class="to-day">نهار</span></button>{% endmacro %}
 {% macro icon(name, cls='') %}<svg class="icon {{ cls }}" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}{% endblock %} | AcadLink</title>
-<meta name="description" content="اسأل عن مواعيد وشعب وخطة وتعليمات قسم علم البيانات والذكاء الاصطناعي في جامعة آل البيت، والجواب معه مصدره الرسمي.">
+<title>{% block title %}{% endblock %} | {{ site.name }}</title>
+<meta name="description" content="{{ site.name }}: {{ site.intro }}">
+<link rel="manifest" href="{{ url_for('manifest') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='img/app-180.png', v=v) }}">
+<meta name="apple-mobile-web-app-title" content="{{ site.name }}">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0A0F1E">
 <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg', v=v) }}" type="image/svg+xml">
 <link rel="preload" href="{{ url_for('static', filename='fonts/plex-arabic-400.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ url_for('static', filename='fonts/messiri-arabic-700.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css', v=v) }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='lux.css', v=v) }}">
+{% if user %}<link rel="stylesheet" href="{{ url_for('static', filename='inner.css', v=v) }}">
+{% endif %}<link rel="stylesheet" href="{{ url_for('static', filename='day.css', v=v) }}">
+<script src="{{ url_for('static', filename='theme.js', v=v) }}"></script>
 {% block head %}{% endblock %}
 </head>
 <body class="{% block page %}{% endblock %}">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 {% if user %}
 <header class="bar">
-  <a class="brand" href="{{ url_for('home') }}">{{ icon('mark', 'mark') }}<span dir="ltr">AcadLink</span></a>
+  <a class="brand" href="{{ url_for('home') }}">{{ icon('mark', 'mark') }}<span>{{ site.name }}</span></a>
   <nav aria-label="الصفحات">
     {% if user.role == 'student' %}
     <a href="{{ url_for('ask') }}" {% if request.endpoint == 'ask' %}aria-current="page"{% endif %}>{{ icon('ask') }}اسأل</a>
-    <a href="{{ url_for('requests_page') }}" {% if request.endpoint == 'requests_page' %}aria-current="page"{% endif %}>{{ icon('requests') }}طلباتي{% if unseen %}<b class="count" aria-label="{{ unseen }} رد جديد">{{ unseen }}</b>{% endif %}</a>
+    <a href="{{ url_for('requests_page') }}" {% if request.endpoint == 'requests_page' %}aria-current="page"{% endif %}>{{ icon('requests') }}طلباتي</a>
+    {% elif user.role == 'admin' %}
+    <a href="{{ url_for('admin') }}" {% if request.endpoint == 'admin' %}aria-current="page"{% endif %}>{{ icon('chart') }}نظرة عامة</a>
+    <a href="{{ url_for('admin_data') }}" {% if request.endpoint in ('admin_data', 'admin_items') %}aria-current="page"{% endif %}>{{ icon('data') }}البيانات</a>
+    <a href="{{ url_for('admin_users') }}" {% if request.endpoint == 'admin_users' %}aria-current="page"{% endif %}>{{ icon('people') }}الحسابات</a>
+    <a href="{{ url_for('admin_log') }}" {% if request.endpoint == 'admin_log' %}aria-current="page"{% endif %}>{{ icon('path') }}سجل الأسئلة</a>
     {% else %}
-    <a href="{{ url_for('desk') }}" {% if request.endpoint == 'desk' %}aria-current="page"{% endif %}>{{ icon('requests') }}الأسئلة{% if waiting %}<b class="count" aria-label="{{ waiting }} بانتظار الرد">{{ waiting }}</b>{% endif %}</a>
+    <a href="{{ url_for('desk') }}" {% if request.endpoint == 'desk' %}aria-current="page"{% endif %}>{{ icon('requests') }}الأسئلة</a>
     <a href="{{ url_for('replies') }}" {% if request.endpoint == 'replies' %}aria-current="page"{% endif %}>{{ icon('saved') }}الردود المحفوظة</a>
     {% endif %}
   </nav>
   <form class="exit" method="post" action="{{ url_for('logout') }}">
     <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if user.role != 'admin' %}{% set news = unseen if user.role == 'student' else waiting %}
+    <a class="quiet bell" id="bell" href="{{ url_for('requests_page' if user.role == 'student' else 'desk') }}">{{ icon('bell') }}<span class="sr">{{ 'ردود جديدة' if user.role == 'student' else 'أسئلة بانتظار الرد' }}</span><b class="count" {% if not news %}hidden{% endif %}>{{ news }}</b></a>{% endif %}
+    {{ mode() }}
+    <a class="quiet gear" href="{{ url_for('settings') }}" {% if request.endpoint == 'settings' %}aria-current="page"{% endif %}>{{ icon('gear') }}<span>الإعدادات</span></a>
     <span class="who">{{ user.name }}</span>
     <button class="quiet">{{ icon('exit') }}<span>خروج</span></button>
   </form>
 </header>
 {% endif %}
+{% if not user %}<div class="mode-out">{{ mode() }}</div>{% endif %}
 <main id="main">
 {% for message in get_flashed_messages() %}<p class="flash" role="status">{{ icon('check') }}{{ message }}</p>{% endfor %}
 {% block main %}{% endblock %}
@@ -43,6 +61,8 @@
   <p><b>فريق التطوير</b> وعود الخزاعلة، شهد غفار، مريم غزاوي، هالة أبو شندي</p>
   <p>قسم علم البيانات والذكاء الاصطناعي، جامعة آل البيت</p>
 </footer>
+{% if user %}<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='news.js', v=v) }}" data-user="{{ user.id }}" data-news="{{ url_for('news') if user.role != 'admin' }}" data-sw="{{ url_for('service_worker') }}" data-icon="{{ url_for('static', filename='img/app-192.png', v=v) }}" id="news-js" defer></script>{% endif %}
 {% block scripts %}{% endblock %}
 </body>
 </html>

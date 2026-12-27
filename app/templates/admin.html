@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}نظرة عامة{% endblock %}
+{% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
+{% block main %}
+<div class="sheet">
+  <header class="head"><div><h1>نظرة عامة</h1>
+  <p class="intro">حال النظام الآن، من قاعدة البيانات مباشرة.</p></div></header>
+
+  <dl class="figures">
+    {% for label, value in [('طلاب حساباتهم فعّالة', stats.students), ('أسئلة محفوظة', stats.questions), ('أُجيبت من الوثائق', stats.answered),
+                            ('حُوّلت لرئيسة القسم', stats.requests), ('تنتظر ردها', stats.waiting), ('ردود عامة محفوظة', stats.public)] %}
+    <div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+    {% endfor %}
+  </dl>
+
+  <section class="panel">
+    <h2>أخطاء النظام</h2>
+    {% if errors %}
+    <p class="note-line">آخر الأسئلة التي لم يستطع النظام معالجتها.</p>
+    <ul class="plain">{% for r in errors %}<li><b>{{ r.question }}</b><span>{{ r.name }}، {{ r.created_at|stamp }}</span></li>{% endfor %}</ul>
+    <p><a class="button" href="{{ url_for('admin_log', show='error') }}">{{ ico('path') }}كل الأخطاء</a></p>
+    {% else %}<p class="note-line">لا توجد أخطاء مسجلة.</p>{% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>الصلاحيات</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="جدول الصلاحيات">
+    <table class="grid">
+      <thead><tr><th scope="col">ما يمكن فعله</th><th scope="col">الطالب</th><th scope="col">رئيسة القسم</th><th scope="col">الأدمن</th></tr></thead>
+      <tbody>
+        {% for what, s, c, a in [('يسأل ويرى أجوبته وطلباته', 1, 0, 0), ('يرد على الأسئلة المحوّلة', 0, 1, 0), ('يدير الردود العامة', 0, 1, 0),
+                                 ('يحدّث بيانات الجامعة ويراجعها', 0, 0, 1), ('يضيف الحسابات ويوقفها', 0, 0, 1), ('يغيّر كلمات المرور', 0, 0, 1), ('يرى سجل كل الأسئلة والأخطاء', 0, 0, 1), ('يغيّر اسم الموقع وكتابة البداية', 0, 0, 1)] %}
+        <tr><th scope="row">{{ what }}</th>{% for ok in (s, c, a) %}<td>{% if ok %}<span class="yes">{{ ico('check') }}<span class="sr">نعم</span></span>{% else %}<span class="no-way" aria-hidden="true">–</span><span class="sr">لا</span>{% endif %}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+</div>
+{% endblock %}

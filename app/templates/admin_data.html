@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}البيانات{% endblock %}
+{% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
+{% block main %}
+<div class="sheet">
+  <header class="head"><div><h1>البيانات</h1>
+  <p class="intro">ما يعرفه النظام عن الجامعة، ومتى جُمع.{% if d.term %} الفصل <bdi>{{ d.term|replace('_', ' ') }}</bdi>.{% endif %}</p></div></header>
+
+  <section class="panel refresh">
+    <div>
+      <h2>التحديث من موقع الجامعة</h2>
+      {% if running %}<p class="laying"><i></i><i></i><i></i><span id="stage" data-status="{{ url_for('refresh_status') }}">{{ stage }}</span></p>
+      <p class="note-line">قد يستغرق عدة دقائق، لأن الجمع يمهل موقع الجامعة بين كل صفحة وأخرى.</p>
+      {% else %}<p class="note-line">آخر بناء للبيانات {{ d.built|day if d.built else 'غير معروف' }}. إذا فشل التحديث تبقى البيانات الحالية كما هي.</p>{% endif %}
+      {% if missing and not running %}<p class="problem">مكتبات الجمع غير مثبّتة على هذا الجهاز: <bdi>{{ missing|join('، ') }}</bdi>. ثبّتها بهذا الأمر ثم أعد تشغيل الموقع:<br><code dir="ltr">.venv\Scripts\python -m pip install -r scraper/requirements.txt</code></p>{% endif %}
+    </div>
+    {% if not running %}
+    <form method="post" action="{{ url_for('refresh_data') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button class="main-action" {% if missing %}disabled{% endif %}>{{ ico('data') }}حدّث الآن</button>
+      <label class="tick"><input type="checkbox" name="everything" value="1"> اجمع كل المصادر من جديد، حتى ما لم يحن موعده</label>
+    </form>
+    {% endif %}
+  </section>
+
+  <dl class="figures">
+    {% for label, value in [('سجل جمعناه', d.units), ('سجل صالح للأجوبة', d.usable), ('مقطع يبحث فيه النظام', d.passages),
+                            ('رابط رسمي', d.links), ('مقطع راجعه الفريق', d.reviewed), ('مرة ضُغط زر التحديث', counts.all)] %}
+    <div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+    {% endfor %}
+  </dl>
+
+  <section class="panel">
+    <h2>ماذا يوجد في البيانات؟</h2>
+    <p class="note-line">عدد المقاطع في كل موضوع. اضغط على موضوع لتقرأ ما فيه.</p>
+    {% set top = d.categories[0].count if d.categories else 1 %}
+    <ul class="bars">
+      {% for c in d.categories %}
+      <li><a href="{{ url_for('admin_items', category=c.key) }}"><span>{{ c.name }}</span>
+        <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect x="{{ 100 - 100 * c.count / top }}" width="{{ 100 * c.count / top }}" height="10"/></svg>
+        <b>{{ c.count }}</b></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>سجل التحديثات</h2>
+    {% if runs %}
+    <p class="note-line">نجح {{ counts.ok }}، وفشل {{ counts.failed }}.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="سجل التحديثات"><table class="grid wide">
+      <thead><tr><th scope="col">الوقت</th><th scope="col">النتيجة</th><th scope="col">جديد</th><th scope="col">معدّل</th><th scope="col">محذوف</th><th scope="col">بواسطة</th></tr></thead>
+      <tbody>{% for r in runs %}<tr><th scope="row">{{ r.started_at|stamp }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</th>
+        <td><span class="state act-{{ {'ok': 'answer', 'failed': 'error', 'running': 'escalate'}[r.status] }}">{{ {'ok': 'نجح', 'failed': 'فشل', 'running': 'يعمل الآن'}[r.status] }}</span></td>
+        {% for n in (r.added, r.modified, r.removed) %}<td>{{ n if r.status == 'ok' else '–' }}</td>{% endfor %}<td>{{ r.who or '–' }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="note-line">لم يُضغط زر التحديث بعد. تاريخ جمع كل مصدر قبل ذلك في الجدول التالي.</p>{% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>المصادر</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="المصادر"><table class="grid">
+      <thead><tr><th scope="col">المصدر</th><th scope="col">السجلات</th><th scope="col">آخر جمع</th></tr></thead>
+      <tbody>{% for s in d.sources %}<tr><th scope="row">{{ s.name }}</th><td>{{ s.records }}</td><td>{{ s.last|day }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+
+  <div class="pair-panels">
+    <section class="panel">
+      <h2>ما لا يدخل في الأجوبة</h2>
+      <p class="note-line">محفوظ عندنا مع سببه، ولا يراه الطالب.</p>
+      <dl class="rows">{% for name, n in d.left_out %}<div><dt>{{ name }}</dt><dd>{{ n }}</dd></div>{% endfor %}</dl>
+    </section>
+    <section class="panel">
+      <h2>يحتاج انتباهاً</h2>
+      <p class="note-line">{{ d.conflicts }} تعارضاً مسجلاً بين الوثائق، و{{ d.failures|length }} ملاحظات من آخر جمع.</p>
+      <ul class="plain">{% for f in d.failures[:6] %}<li><b>{{ f.name }}</b><span>{{ f.reason }}</span>{% if f.url %}<a href="{{ f.url }}" target="_blank" rel="noopener">افتح الصفحة</a>{% endif %}</li>{% endfor %}</ul>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='admin.js', v=v) }}" defer></script>{% endblock %}

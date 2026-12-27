@@ -1,6 +1,6 @@
 """حسابات تجريبية للعرض.
 
-    python -m database.seed                                   # ينشئ الحسابات الثلاثة
+    python -m database.seed                                   # ينشئ الحسابات الأربعة
     python -m database.seed --add 2100908001 "اسم الطالبة"     # حساب إضافي (يسأل عن كلمة المرور)
 """
 from __future__ import annotations
@@ -15,14 +15,14 @@ import sys
 from database.store import Store
 
 DEMO = [("student1", "طالبة تجريبية", "student"), ("student2", "طالب تجريبي", "student"),
-        ("chair", "رئيسة القسم", "chair")]
+        ("chair", "رئيسة القسم", "chair"), ("admin", "مسؤول النظام", "admin")]
 
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--add", nargs=2, metavar=("USERNAME", "NAME"))
-    ap.add_argument("--role", choices=("student", "chair"), default="student")
+    ap.add_argument("--role", choices=("student", "chair", "admin"), default="student")
     args = ap.parse_args()
     store = Store()
     if args.add:

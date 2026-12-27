@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}سجل الأسئلة{% endblock %}
+{% block main %}
+<div class="sheet">
+  <header class="head"><div><h1>سجل الأسئلة</h1>
+  <p class="intro">آخر 50 سؤالاً، وماذا فعل النظام بكل واحد.</p></div></header>
+
+  <nav class="filters" aria-label="تصفية السجل">
+    <a href="{{ url_for('admin_log') }}" {% if not show %}aria-current="true"{% endif %}>الكل</a>
+    {% for key, label in actions.items() %}<a href="{{ url_for('admin_log', show=key) }}" {% if show == key %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+
+  {% if rows %}
+  <ol class="log-list">
+    {% for r in rows %}
+    <li>
+      <div class="log-head"><h2>{{ r.question or 'سؤال محذوف' }}</h2><span class="state act-{{ r.action }}">{{ actions.get(r.action, r.action) }}</span></div>
+      <p class="meta">{{ r.name }} <bdi>{{ r.username }}</bdi>، {{ r.created_at|stamp }}{% if r.request_id %}، طلب {{ r.request_id }} {{ 'تم الرد عليه' if r.status == 'answered' else 'ينتظر الرد' }}{% endif %}</p>
+      <details><summary>الجواب وخط السير</summary>
+        <div class="said">{{ r.text|answer(r.id) }}</div>
+        {% if r.sources %}<p class="meta">المصادر: {% for s in r.sources %}{{ s.title|title }}{{ '، ' if not loop.last }}{% endfor %}</p>{% endif %}
+        <ol class="steps-of">{% for s in r.steps %}<li><b>{{ s.name }}</b> {{ s.note }}</li>{% endfor %}</ol>
+      </details>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}<div class="empty"><p>لا توجد أسئلة من هذا النوع.</p></div>{% endif %}
+</div>
+{% endblock %}

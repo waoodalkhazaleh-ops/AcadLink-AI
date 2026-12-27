@@ -1,0 +1,67 @@
+/* AcadLink — الوضع النهاري: نفس التصميم، والحرم تحت شمس الصباح. يُحمّل أخيراً ويبدّل الألوان والصور فقط. */
+[data-theme=day] {
+  --night: #F4F7FB; --night2: #FFFFFF; --ivory: #14203A; --mist: #4A5670; --gold: #86590C; --hair: #14203A21;
+  --navy: #14203A; --sun: #E9BC62;
+}
+[data-theme=day] body { color-scheme: light; --basalt: #14203A; --slate: #4F5A72; --line: #14203A1F; --stone: #EDF2F8; --paper: #F4F7FB; --mark: #F1D79C; --ok: #17694A; --bad: #B0301C; }
+[data-theme=day] .main-action, [data-theme=day] .enter .main-action, [data-theme=day] .door .main-action { background: var(--navy); border-color: var(--navy); color: #fff; }
+[data-theme=day] .main-action:disabled { background: #6B7691; border-color: #6B7691; color: #fff; }
+[data-theme=day] .button { border-color: #14203A66; }
+[data-theme=day] input:not([type=radio]), [data-theme=day] textarea, [data-theme=day] select { background: #fff; border-color: #7C879C; color: var(--navy); }
+[data-theme=day] :focus-visible { outline-color: var(--navy); }
+[data-theme=day] .icon.mark { color: var(--navy); }
+[data-theme=day] .cite, [data-theme=day] .note .n { background: var(--mark); color: var(--navy); }
+[data-theme=day] .count { background: var(--navy); color: #fff; }
+[data-theme=day] .flash { background: var(--mark); color: var(--navy); }
+[data-theme=day] .bar, [data-theme=day] .asking:has(#start:not([hidden])) .bar { background: #FFFFFFE6; border-color: var(--hair); color: var(--navy); backdrop-filter: blur(12px); }
+[data-theme=day] .bar nav a[aria-current] { color: var(--navy); border-bottom-color: var(--sun); font-weight: 700; }
+[data-theme=day] .mode-out .mode { background: #FFFFFFD9; color: var(--navy); }
+
+[data-theme=day] .view::after { background: linear-gradient(to left, #F4F7FBf2, #F4F7FBb8 34%, transparent 58%), linear-gradient(to top, var(--night), transparent 18%); }
+[data-theme=day] .enter .intro, [data-theme=day] .head .intro, [data-theme=day] .welcome .intro { color: #35415A; }
+[data-theme=day] .enter .stack { background: #FFFFFFE0; box-shadow: 0 24px 50px -28px #14203A66; }
+[data-theme=day] .enter .problem { background: #FBE9E5; color: #8E2413; }
+[data-theme=day] .demo-tabs { border-color: var(--line); }
+[data-theme=day] .demo { background-color: #fff; }
+[data-theme=day] .path li span { background-color: var(--night); }
+[data-theme=day] .chair { background: var(--navy); color: #fff; }
+[data-theme=day] .chair h2, [data-theme=day] .chair b { color: #fff; }
+[data-theme=day] .chair > div p, [data-theme=day] .chair li { color: #C9D1E0; }
+[data-theme=day] .chair li { border-color: #FFFFFF2E; }
+
+[data-theme=day] body.asking:has(#start:not([hidden])) { background: linear-gradient(to left, #F4F7FB 10%, #F4F7FBd9 42%, transparent 66%), linear-gradient(to top, #F4F7FB 10%, transparent 34%), var(--night) url(img/day-wide.jpg) 30% 30% / cover no-repeat; }
+[data-theme=day] .samples button, [data-theme=day] .dates li { background: #FFFFFFEB; border-color: var(--hair); }
+[data-theme=day] .line { background: #fff; border-color: #14203A66; box-shadow: 0 14px 34px -22px #14203A80; }
+[data-theme=day] .line textarea { background: none; }
+[data-theme=day] .line:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px #E9BC6280; }
+[data-theme=day] .notes { background: #F8FAFD; }
+[data-theme=day] .a dd { color: var(--navy); }
+[data-theme=day] .q::before { background: var(--sun); }
+[data-theme=day] .note.lit .n, [data-theme=day] .note:focus .n { background: var(--navy); color: #fff; }
+[data-theme=day] .laying i:nth-child(2) { background: var(--sun); }
+[data-theme=day] .head::before { background: linear-gradient(to top, #F4F7FB, transparent 40%), url(img/day-strip.jpg) left 40% / auto 135% no-repeat; }
+[data-theme=day] .stats > div { background: #FFFFFFE0; }
+[data-theme=day] .welcome { background: none; }
+[data-theme=day] .sheet > h1:first-child { background: var(--night) url(img/day-strip.jpg) left center / auto 100% no-repeat; }
+[data-theme=day] .fresh .state { background: var(--navy); border-color: var(--navy); color: #fff; }
+[data-theme=day] .choice { border-color: #7C879C; }
+[data-theme=day] .choice:has(:checked) { border-color: var(--navy); background: #EDF2F8; }
+[data-theme=day] .choice input { accent-color: var(--navy); }
+[data-theme=day] .filters [aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+@media (hover: hover) {
+  [data-theme=day] .main-action:hover, [data-theme=day] .enter .main-action:hover { background: #2B3C63; border-color: #2B3C63; color: #fff; }
+  [data-theme=day] .button:hover { background: #14203A0F; border-color: var(--navy); }
+  [data-theme=day] .cite:hover, [data-theme=day] .cite:focus-visible { background: var(--navy); color: #fff; }
+  [data-theme=day] .samples button:hover, [data-theme=day] .choice:hover { border-color: var(--navy); }
+}
+@media (max-width: 900px) {
+  [data-theme=day] .view::after { background: linear-gradient(to top, var(--night), transparent 34%); }
+  [data-theme=day] body.asking:has(#start:not([hidden])) { background: linear-gradient(to top, #F4F7FB 50%, #F4F7FBd1 80%, #F4F7FB80), var(--night) url(img/day-tall.jpg) 50% 0 / auto 620px no-repeat; background-size: 100% 620px, auto 620px; background-repeat: no-repeat; }
+  [data-theme=day] .head::before { background: linear-gradient(to left, #F4F7FB 35%, #F4F7FB99), linear-gradient(to top, #F4F7FB, transparent 45%), url(img/day-strip.jpg) left 20% / auto 100% no-repeat; }
+}
+[data-theme=day] .bars rect { fill: #B98A2E; }
+[data-theme=day] .toast { border-color: var(--navy); }
+[data-theme=day] .tick input { accent-color: var(--navy); }
+[data-theme=day] .refresh .problem { background: #FBE9E5; color: #8E2413; }
+[data-theme=day] .danger { border-color: var(--bad); }

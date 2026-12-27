@@ -4,14 +4,18 @@
 {% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
 {% block main %}
 <div class="stage">
-<picture class="view">
+<picture class="view by-day">
+  <source media="(max-width: 900px)" srcset="{{ url_for('static', filename='img/day-tall.jpg', v=v) }}">
+  <img src="{{ url_for('static', filename='img/day-wide.jpg', v=v) }}" alt="حرم جامعة آل البيت نهاراً" width="2080" height="1170" loading="lazy">
+</picture>
+<picture class="view by-night">
   <source media="(max-width: 900px)" srcset="{{ url_for('static', filename='img/gate-tall.jpg', v=v) }}">
-  <img src="{{ url_for('static', filename='img/gate-wide.jpg', v=v) }}" alt="بوابة جامعة آل البيت مضاءة وقت الغسق" width="2080" height="1170" fetchpriority="high">
+  <img src="{{ url_for('static', filename='img/gate-wide.jpg', v=v) }}" alt="حرم جامعة آل البيت مضاءً وقت الغسق" width="2080" height="1170" loading="lazy">
 </picture>
 <section class="enter">
-  <p class="brand">{{ self.mark() }}<span dir="ltr">AcadLink</span></p>
-  <h1>بوابتك الذكية<br>لكل سؤال جامعي</h1>
-  <p class="intro">مواعيد، وشعب، وخطة، وتعليمات. من وثائق جامعة آل البيت الرسمية. وما ليس فيها يصل إلى رئيسة القسم.</p>
+  <p class="brand">{{ self.mark() }}<span>جامعة آل البيت</span></p>
+  <h1 class="named">{{ site.name }}<span>{{ site.tagline }}</span></h1>
+  <p class="intro">{{ site.intro }}</p>
   <form method="post" class="stack">
     <input type="hidden" name="csrf" value="{{ csrf }}">
     {% if error %}<p class="problem" role="alert" id="login-error">{{ error }}</p>{% endif %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}الحسابات{% endblock %}
+{% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
+{% block main %}
+<div class="sheet">
+  <header class="head"><div><h1>الحسابات</h1>
+  <p class="intro">من يدخل النظام، وماذا فعل. اسم المستخدم للطالب هو رقمه الجامعي.</p></div></header>
+
+  <details class="panel adding">
+    <summary class="main-action">{{ ico('people') }}أضف حساباً</summary>
+    <form method="post" class="fields" autocomplete="off">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>الاسم<input name="name" maxlength="80" required></label>
+      <label>الرقم الجامعي أو اسم المستخدم<input name="username" maxlength="40" dir="ltr" autocapitalize="none" spellcheck="false" required></label>
+      <label>كلمة المرور، {{ least }} خانات على الأقل<input name="password" type="password" minlength="{{ least }}" maxlength="128" dir="ltr" autocomplete="new-password" required></label>
+      <label>الدور<select name="role">{% for key, label in roles.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
+      <button class="main-action">أضف الحساب</button>
+    </form>
+  </details>
+
+  <form class="search" role="search">
+    <label class="sr" for="q">ابحث عن حساب</label>
+    <input id="q" name="q" value="{{ search }}" placeholder="ابحث بالاسم أو الرقم الجامعي" maxlength="60">
+    <button class="button">ابحث</button>{% if search %}<a class="button" href="{{ url_for('admin_users') }}">الكل</a>{% endif %}
+  </form>
+
+  {% if rows %}
+  <ul class="accounts">
+    {% for r in rows %}
+    <li {% if not r.active %}class="stopped"{% endif %}>
+      <div class="who-is"><h2>{{ r.name }}</h2><p><bdi>{{ r.username }}</bdi></p></div>
+      <p class="tags"><span class="state role-{{ r.role }}">{{ roles[r.role] }}</span>{% if not r.active %}<span class="state off">موقوف</span>{% endif %}</p>
+      <p class="did">{% if r.role == 'student' %}{{ r.questions }} أسئلة، {{ r.requests }} طلبات{% if r.last_seen %}<br>آخر نشاط {{ r.last_seen|stamp }}{% endif %}{% elif r.created_at %}أُضيف {{ r.created_at|stamp }}{% endif %}</p>
+      <details class="manage">
+        <summary class="button">إدارة</summary>
+        <div>
+          <form method="post" action="{{ url_for('edit_account', user_id=r.id) }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <label>كلمة مرور جديدة لحساب {{ r.name }}<input name="password" type="password" minlength="{{ least }}" maxlength="128" dir="ltr" autocomplete="new-password" required></label>
+            <button class="button" name="do" value="password">غيّر كلمة المرور</button>
+          </form>
+          {% if r.id != user.id %}
+          <form method="post" action="{{ url_for('edit_account', user_id=r.id) }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <button class="button" name="do" value="{{ 'stop' if r.active else 'start' }}">{{ 'أوقف الحساب' if r.active else 'أعد تشغيل الحساب' }}</button>
+          </form>
+          {% endif %}
+        </div>
+      </details>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<div class="empty"><p>لا يوجد حساب بهذا الاسم أو الرقم.</p></div>{% endif %}
+</div>
+{% endblock %}

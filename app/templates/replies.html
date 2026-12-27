@@ -3,12 +3,14 @@
 {% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
 {% block main %}
 <div class="sheet">
-  <h1>الردود المحفوظة</h1>
+  <header class="head">
+    <div><h1>الردود المحفوظة</h1>
+    <p class="intro">يستعملها النظام للأسئلة المشابهة حتى تاريخ انتهائها.</p></div>
+  </header>
   {% if not rows %}
   <div class="empty"><p>لا توجد ردود عامة بعد. عندما تختارين «رد عام» يظهر الرد هنا، ويصل تلقائياً لمن يسأل السؤال نفسه.</p>
   <p><a class="button" href="{{ url_for('desk') }}">{{ ico('requests') }}الأسئلة المحوّلة</a></p></div>
   {% else %}
-  <p class="intro">هذه الردود يستعملها النظام للأسئلة المشابهة حتى تاريخ انتهائها.</p>
   <ol class="ledger">
     {% for r in rows %}
     {% set live = r.expires_on >= today %}
