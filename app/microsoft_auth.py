@@ -106,7 +106,8 @@ class MicrosoftLogin:
         if not email or "@" not in email:
             raise PermissionError("حساب مايكروسوفت هاد ما فيه إيميل. ادخل بإيميل الجامعة.")
         domain = email.rsplit("@", 1)[1]
-        if self.domains and domain not in self.domains:
+        # aabu.edu.jo بتشمل كمان إيميلات الطلاب st.aabu.edu.jo وأي نطاق فرعي للجامعة
+        if self.domains and not any(domain == d or domain.endswith("." + d) for d in self.domains):
             raise PermissionError("لازم تدخل بإيميل الجامعة (" + "، ".join("@" + d for d in self.domains) + ").")
         name = str(claims.get("name") or "").strip() or email.split("@")[0]
         role = "chair" if email in self.chairs else "student"

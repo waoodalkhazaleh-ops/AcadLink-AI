@@ -107,6 +107,14 @@ def test_university_account_becomes_a_student(store, searcher, microsoft):
     assert store.login("s2020901234@aabu.edu.jo", "anything") is None      # ما في كلمة مرور معروفة
 
 
+def test_student_subdomain_is_a_university_email(store, searcher, microsoft):
+    app = web(store, searcher, settings())
+    c, r, _ = sign_in(app, microsoft, lambda n: id_token(n, email="2020901234@st.aabu.edu.jo"))
+    assert r.status_code == 302 and c.get("/ask").status_code == 200
+    c2, r2, _ = sign_in(app, microsoft, lambda n: id_token(n, email="x@fakeaabu.edu.jo"))   # مش نطاق فرعي
+    assert r2.status_code == 403
+
+
 def test_work_account_without_email_claim_uses_its_upn(store, searcher, microsoft):
     app = web(store, searcher, settings())
     c, r, _ = sign_in(app, microsoft, lambda n: id_token(n, use_upn=True))
