@@ -27,6 +27,14 @@
     </label>
     <button class="main-action">ادخل واسأل</button>
   </form>
+  <div class="sso">
+    <p class="sso-or"><span>أو</span></p>
+    <a class="quiet sso-button" href="{{ url_for('login_microsoft') }}">
+      <svg class="ms-logo" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#F25022"/><rect x="11" y="1" width="9" height="9" fill="#7FBA00"/><rect x="1" y="11" width="9" height="9" fill="#00A4EF"/><rect x="11" y="11" width="9" height="9" fill="#FFB900"/></svg>
+      سجّل أو ادخل بحساب مايكروسوفت الجامعي
+    </a>
+    <p class="sso-note">أول مرة بتدخل بإيميل الجامعة، بينعملك حساب لحاله.</p>
+  </div>
   {% for e in upcoming %}
   <p class="next"><span>أقرب موعد</span><strong>{{ e.title }}</strong> {{ e.start|day }}{% if e.end %} إلى {{ e.end|day }}{% endif %}</p>
   {% endfor %}

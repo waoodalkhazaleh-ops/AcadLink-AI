@@ -1,0 +1,42 @@
+# Render Blueprint: New ← Blueprint ← اختاري هاد الريبو، و Render بياخد الإعدادات من هون.
+# القيم اللي عليها sync: false بيطلبها منك Render وقت الإنشاء (ما بتنكتب هون لأنها أسرار).
+services:
+  - type: web
+    name: acadlink
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m database.seed && python run.py
+    healthCheckPath: /login
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: HOST
+        value: 0.0.0.0
+      - key: HTTPS
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL          # من Neon: Connection string (postgresql://...)
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DEMO_PASSWORD         # كلمة مرور student1 و student2
+        sync: false
+      - key: CHAIR_USERNAME        # حساب رئيسة القسم (بيفتح شاشة الطلبات)
+        value: suhaila
+      - key: CHAIR_PASSWORD
+        sync: false
+      - key: MICROSOFT_CLIENT_ID   # اختياري: زر الدخول بحساب مايكروسوفت الجامعي
+        sync: false
+      - key: MICROSOFT_CLIENT_SECRET
+        sync: false
+      - key: MICROSOFT_TENANT
+        value: organizations
+      - key: ALLOWED_EMAIL_DOMAINS
+        value: aabu.edu.jo
+      - key: CHAIR_EMAILS
+        sync: false

@@ -214,3 +214,10 @@ select { min-height: 48px; padding: 0 14px; border: 1px solid #8E94A6; border-ra
   .grid { min-width: 0; } .grid th, .grid td { padding: 11px 6px; font-size: .9375rem; line-height: 1.5; } .grid.wide { min-width: 560px; }
   .bar nav:has(a:nth-of-type(4)) .icon { display: none; } .bar nav:has(a:nth-of-type(4)) a { padding-inline: 8px; }
 }
+
+/* بيانات القسم وتاريخ الانتهاء (رئيسة القسم): نفس ألوان الشاشات الداخلية ليلاً ونهاراً */
+.expiry-choice { grid-column: 1 / -1; }
+.note-expiry { grid-template-columns: 1fr; }
+.data-block select, .data-block input[type=file] { background: var(--stone); color: var(--ivory); }
+.data-block select option { background: var(--night2); color: var(--ivory); }
+.data-list li { border-color: var(--hair); }

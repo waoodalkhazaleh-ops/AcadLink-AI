@@ -62,6 +62,31 @@ CREATE TABLE IF NOT EXISTS data_runs (
     finished_at TEXT
 );
 
+-- معلومات أضافتها رئيسة القسم من شاشة "بيانات القسم". بتدخل البحث مع الوثائق، ولها أولوية لأنها الأحدث.
+CREATE TABLE IF NOT EXISTS notes (
+    id         INTEGER PRIMARY KEY,
+    title      TEXT NOT NULL,
+    text       TEXT NOT NULL,
+    category   TEXT NOT NULL,
+    source_url TEXT,
+    active     INTEGER NOT NULL DEFAULT 1,
+    expires_on TEXT,                              -- آخر يوم بتنستعمل فيه (9999-12-31 أو فاضي: ما بتنتهي)
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- ملف اختياري مع المعلومة (PDF/Word/نص). النص المستخرج بيدخل البحث، والملف بينزل من رابط المصدر.
+CREATE TABLE IF NOT EXISTS note_files (
+    id         INTEGER PRIMARY KEY,
+    note_id    INTEGER NOT NULL UNIQUE REFERENCES notes(id) ON DELETE CASCADE,
+    filename   TEXT NOT NULL,
+    mime       TEXT NOT NULL,
+    size       INTEGER NOT NULL,
+    data       BLOB NOT NULL,
+    text       TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE INDEX IF NOT EXISTS messages_by_user ON messages (user_id, id);
 CREATE INDEX IF NOT EXISTS requests_by_user ON requests (user_id, id);
 CREATE INDEX IF NOT EXISTS requests_open    ON requests (status, linked_to);

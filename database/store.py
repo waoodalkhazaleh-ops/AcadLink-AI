@@ -10,35 +10,56 @@ from __future__ import annotations
 import datetime as dt
 import json
 import sqlite3
-from contextlib import contextmanager
 from pathlib import Path
 
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from database.backend import Backend
 from shared import settings
 
 SCHEMA = Path(__file__).with_name("schema.sql")
 
 
+def _now() -> str:
+    """الوقت الحالي بنفس شكل datetime('now') في SQLite، ويعمل مع Postgres أيضاً."""
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+
+
 class Store:
-    def __init__(self, path: Path | str | None = None):
-        self.path = Path(path or settings.DATABASE)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self._db() as db:
-            db.executescript(SCHEMA.read_text(encoding="utf-8"))
-        self._upgrade_users()
+    def __init__(self, path: Path | str | None = None, url: str | None = None):
+        """بدون url: ملف SQLite (زي قبل). مع url أو DATABASE_URL بـ .env: Postgres أونلاين (Neon مثلاً).
+        إذا انعطى path صريح (الاختبارات) بنستعمل SQLite حتى لو في DATABASE_URL."""
+        if url is None and path is None:
+            url = settings.DATABASE_URL
+        self.backend = Backend(url=url, path=path or settings.DATABASE)
+        self.path = self.backend.path
+        self.IntegrityError = self.backend.IntegrityError
+        self.backend.create_schema()
+        if not self.backend.postgres:
+            self._upgrade_users()
+        self._migrate()
         self._dummy = generate_password_hash("no-such-user")
 
-    @contextmanager
+    def _migrate(self) -> None:
+        """أعمدة انضافت بعد ما انعملت القاعدة (Neon القديمة مثلاً). ما بتعمل إشي إذا العمود موجود."""
+        with self._db() as db:
+            if self.backend.postgres:
+                db.execute("ALTER TABLE notes ADD COLUMN IF NOT EXISTS expires_on TEXT")
+                db.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS active INTEGER NOT NULL DEFAULT 1")
+                db.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS created_at TEXT")
+                # قاعدة أقدم من دور الأدمن: شرط الدور القديم يرفض 'admin'
+                old = db.execute("SELECT conname FROM pg_constraint WHERE conrelid = 'users'::regclass AND contype = 'c' "
+                                 "AND pg_get_constraintdef(oid) LIKE '%chair%' "
+                                 "AND pg_get_constraintdef(oid) NOT LIKE '%admin%'").fetchall()
+                for r in old:
+                    db.execute(f'ALTER TABLE users DROP CONSTRAINT "{r["conname"]}"')
+                    db.execute("ALTER TABLE users ADD CONSTRAINT users_role_check "
+                               "CHECK (role IN ('student', 'chair', 'admin'))")
+            elif "expires_on" not in {r[1] for r in db.execute("PRAGMA table_info(notes)").fetchall()}:
+                db.execute("ALTER TABLE notes ADD COLUMN expires_on TEXT")
+
     def _db(self):
-        db = sqlite3.connect(self.path, timeout=10)
-        db.row_factory = sqlite3.Row
-        db.execute("PRAGMA foreign_keys = ON")
-        try:
-            with db:
-                yield db
-        finally:
-            db.close()
+        return self.backend.connect()
 
     def _upgrade_users(self) -> None:
         """قاعدة أقدم من دور الأدمن: ننقل جدول الحسابات للشكل الجديد دون فقدان أي بيانات."""
@@ -63,15 +84,43 @@ class Store:
     def add_user(self, username: str, name: str, password: str, role: str = "student") -> int:
         with self._db() as db:
             return db.execute("INSERT INTO users (username, name, password_hash, role, created_at) "
-                              "VALUES (?, ?, ?, ?, datetime('now'))",
-                              (username.strip(), name.strip(), generate_password_hash(password), role)).lastrowid
+                              "VALUES (?, ?, ?, ?, ?)",
+                              (username.strip(), name.strip(), generate_password_hash(password), role, _now())).lastrowid
 
     def login(self, username: str, password: str) -> dict | None:
         with self._db() as db:
-            row = db.execute("SELECT * FROM users WHERE username = ?", (username.strip(),)).fetchone()
+            row = db.execute("SELECT * FROM users WHERE lower(username) = lower(?)", (username.strip(),)).fetchone()
         # نفحص كلمة مرور في كل الحالات حتى لا يكشف زمن الرد إن كان الحساب موجوداً
         valid = check_password_hash(row["password_hash"] if row else self._dummy, password)
         return self._user(row) if row and valid and row["active"] else None
+
+    def microsoft_user(self, email: str, name: str, role: str, password: str) -> dict:
+        """حساب لمن دخل بمايكروسوفت: اسم المستخدم هو الإيميل. أول مرة بننشئه، وبعدها بنحدّث الاسم والدور."""
+        with self._db() as db:
+            row = db.execute("SELECT * FROM users WHERE lower(username) = lower(?)", (email,)).fetchone()
+            if row and row["role"] == "admin":       # الدخول بمايكروسوفت لا ينزّل الأدمن إلى طالب
+                role = "admin"
+            if row is None:
+                db.execute("INSERT INTO users (username, name, password_hash, role, created_at) VALUES (?, ?, ?, ?, ?)",
+                           (email, name, generate_password_hash(password), role, _now()))
+            elif (row["name"], row["role"]) != (name, role):
+                db.execute("UPDATE users SET name = ?, role = ? WHERE id = ?", (name, role, row["id"]))
+            row = db.execute("SELECT * FROM users WHERE lower(username) = lower(?)", (email,)).fetchone()
+        return self._user(row)
+
+    def reset_user(self, username: str, name: str, password: str, role: str) -> bool:
+        """يحدّث كلمة مرور ودور حساب موجود (للحسابات التجريبية). False إذا الحساب مش موجود."""
+        with self._db() as db:
+            return db.execute("UPDATE users SET name = ?, password_hash = ?, role = ? WHERE lower(username) = lower(?)",
+                              (name, generate_password_hash(password), role, username.strip())).rowcount == 1
+
+    def rename_user(self, old: str, new: str) -> bool:
+        """يغيّر اسم المستخدم إذا القديم موجود والجديد مش مأخوذ."""
+        with self._db() as db:
+            taken = db.execute("SELECT 1 FROM users WHERE lower(username) = lower(?)", (new,)).fetchone()
+            if taken:
+                return False
+            return db.execute("UPDATE users SET username = ? WHERE lower(username) = lower(?)", (new, old)).rowcount == 1
 
     def user(self, user_id: int) -> dict | None:
         with self._db() as db:
@@ -93,7 +142,7 @@ class Store:
 
     def messages(self, user_id: int, limit: int = 60) -> list[dict]:
         with self._db() as db:
-            rows = db.execute("SELECT * FROM (SELECT * FROM messages WHERE user_id = ? ORDER BY id DESC LIMIT ?) "
+            rows = db.execute("SELECT * FROM (SELECT * FROM messages WHERE user_id = ? ORDER BY id DESC LIMIT ?) AS m "
                               "ORDER BY id", (user_id, limit)).fetchall()
         return [{**dict(r), "sources": json.loads(r["sources"]), "steps": json.loads(r["steps"])} for r in rows]
 
@@ -138,7 +187,7 @@ class Store:
 
     def request(self, request_id: int) -> dict | None:
         with self._db() as db:
-            row = db.execute("SELECT q.*, u.name AS student FROM requests q JOIN users u ON u.id = q.user_id "
+            row = db.execute("SELECT q.*, u.name AS student, u.username AS student_username FROM requests q JOIN users u ON u.id = q.user_id "
                              "WHERE q.id = ?", (request_id,)).fetchone()
         return dict(row) if row else None
 
@@ -147,10 +196,19 @@ class Store:
         """الأسئلة المحوّلة: طلب واحد لكل سؤال، مع عدد من سألوه."""
         with self._db() as db:
             rows = db.execute(
-                "SELECT q.*, u.name AS student, 1 + (SELECT COUNT(*) FROM requests x WHERE x.linked_to = q.id "
+                "SELECT q.*, u.name AS student, u.username AS student_username, 1 + (SELECT COUNT(*) FROM requests x WHERE x.linked_to = q.id "
                 "AND x.status = 'new') AS askers FROM requests q JOIN users u ON u.id = q.user_id "
                 "WHERE q.status = 'new' AND q.linked_to IS NULL ORDER BY askers DESC, q.id").fetchall()
         return [dict(r) for r in rows]
+
+    def askers(self, request_id: int) -> list[dict]:
+        """كل الطلبة اللي سألوا هالسؤال (صاحب الطلب والمربوطين فيه)، لشاشة رئيسة القسم."""
+        with self._db() as db:
+            rows = db.execute(
+                "SELECT u.name, u.username FROM requests q JOIN users u ON u.id = q.user_id "
+                "WHERE (q.id = ? OR (q.linked_to = ? AND q.status = 'new')) ORDER BY q.id",
+                (request_id, request_id)).fetchall()
+        return [{"name": r["name"], "username": r["username"]} for r in rows]
 
     def reply(self, request_id: int, text: str, *, public: bool, expires_on: str | None = None) -> int:
         """يحفظ الرد ويوصله. الرد العام يصل لكل من سأل السؤال نفسه، والشخصي لصاحبه فقط."""
@@ -202,7 +260,7 @@ class Store:
                 "(SELECT COUNT(*) FROM messages m WHERE m.user_id = u.id AND m.sender = 'student') AS questions, "
                 "(SELECT COUNT(*) FROM requests q WHERE q.user_id = u.id) AS requests, "
                 "(SELECT MAX(created_at) FROM messages m WHERE m.user_id = u.id) AS last_seen "
-                "FROM users u WHERE u.username LIKE ? ESCAPE '\\' OR u.name LIKE ? ESCAPE '\\' "
+                "FROM users u WHERE lower(u.username) LIKE lower(?) ESCAPE '\\' OR lower(u.name) LIKE lower(?) ESCAPE '\\' "
                 "ORDER BY CASE u.role WHEN 'admin' THEN 0 WHEN 'chair' THEN 1 ELSE 2 END, u.id", (like, like))]
 
     def set_password(self, user_id: int, password: str) -> bool:
@@ -234,7 +292,7 @@ class Store:
                 "ORDER BY q.id DESC LIMIT 1) AS question, "
                 "(SELECT r.status FROM requests r WHERE r.id = m.request_id) AS status "
                 "FROM messages m JOIN users u ON u.id = m.user_id WHERE m.sender = 'assistant' "
-                "AND (? IS NULL OR m.action = ?) ORDER BY m.id DESC LIMIT ?", (action, action, limit)).fetchall()
+                "AND (CAST(? AS TEXT) IS NULL OR m.action = ?) ORDER BY m.id DESC LIMIT ?", (action, action, limit)).fetchall()
         return [{**dict(r), "steps": json.loads(r["steps"]), "sources": json.loads(r["sources"])} for r in rows]
 
     # ------------------------------------------------------------ الإعدادات
@@ -269,14 +327,14 @@ class Store:
                    removed: int = 0) -> None:
         with self._db() as db:
             db.execute("UPDATE data_runs SET status = ?, passages = ?, note = ?, added = ?, modified = ?, removed = ?, "
-                       "finished_at = datetime('now') WHERE id = ?",
-                       (status, passages, note, added, modified, removed, run_id))
+                       "finished_at = ? WHERE id = ?",
+                       (status, passages, note, added, modified, removed, _now(), run_id))
 
     def close_broken_runs(self) -> None:
         """تشغيل توقف لأن الموقع أُغلق أثناءه."""
         with self._db() as db:
             db.execute("UPDATE data_runs SET status = 'failed', note = 'أُغلق الموقع قبل أن ينتهي التحديث.', "
-                       "finished_at = datetime('now') WHERE status = 'running'")
+                       "finished_at = ? WHERE status = 'running'", (_now(),))
 
     def runs(self, limit: int = 20) -> list[dict]:
         with self._db() as db:
@@ -286,5 +344,55 @@ class Store:
 
     def run_counts(self) -> dict:
         with self._db() as db:
-            rows = dict(db.execute("SELECT status, COUNT(*) FROM data_runs GROUP BY status").fetchall())
+            rows = {r[0]: r[1] for r in db.execute("SELECT status, COUNT(*) FROM data_runs GROUP BY status").fetchall()}
         return {"all": sum(rows.values()), "ok": rows.get("ok", 0), "failed": rows.get("failed", 0)}
+
+    # ------------------------------------------------------------ بيانات تضيفها رئيسة القسم
+    def add_note(self, title: str, text: str, category: str, source_url: str | None = None,
+                 expires_on: str | None = None) -> int:
+        with self._db() as db:
+            return db.execute("INSERT INTO notes (title, text, category, source_url, expires_on) VALUES (?, ?, ?, ?, ?)",
+                              (title, text, category, source_url or None, expires_on)).lastrowid
+
+    def notes(self, active_only: bool = False, today: dt.date | None = None) -> list[dict]:
+        """active_only: الفعّالة واللي ما انتهى تاريخها (هاي اللي بتدخل البحث)."""
+        where, params = "", ()
+        if active_only:
+            where = " WHERE n.active = 1 AND (n.expires_on IS NULL OR n.expires_on >= ?)"
+            params = ((today or dt.date.today()).isoformat(),)
+        with self._db() as db:
+            sql = ("SELECT n.*, f.id AS file_id, f.filename, f.size AS file_size, f.text AS file_text FROM notes n "
+                   "LEFT JOIN note_files f ON f.note_id = n.id" + where + " ORDER BY n.active DESC, n.id DESC")
+            return [dict(r) for r in db.execute(sql, params)]
+
+    def set_note_file(self, note_id: int, filename: str, mime: str, data: bytes, text: str) -> int:
+        """يحفظ ملف المعلومة (ملف واحد لكل معلومة؛ الجديد بيحل محل القديم)."""
+        with self._db() as db:
+            db.execute("DELETE FROM note_files WHERE note_id = ?", (note_id,))
+            return db.execute("INSERT INTO note_files (note_id, filename, mime, size, data, text) VALUES (?, ?, ?, ?, ?, ?)",
+                              (note_id, filename, mime, len(data), data, text)).lastrowid
+
+    def remove_note_file(self, note_id: int) -> bool:
+        with self._db() as db:
+            return db.execute("DELETE FROM note_files WHERE note_id = ?", (note_id,)).rowcount == 1
+
+    def note_file(self, file_id: int) -> dict | None:
+        with self._db() as db:
+            row = db.execute("SELECT f.*, n.active FROM note_files f JOIN notes n ON n.id = f.note_id WHERE f.id = ?",
+                             (file_id,)).fetchone()
+        if not row:
+            return None
+        out = dict(row)
+        out["data"] = bytes(out["data"])            # Postgres بيرجع memoryview
+        return out
+
+    def update_note(self, note_id: int, title: str, text: str, category: str, source_url: str | None = None,
+                    expires_on: str | None = None) -> bool:
+        with self._db() as db:
+            return db.execute("UPDATE notes SET title = ?, text = ?, category = ?, source_url = ?, expires_on = ?, "
+                              "active = 1, updated_at = ? WHERE id = ?",
+                              (title, text, category, source_url or None, expires_on, _now(), note_id)).rowcount == 1
+
+    def retire_note(self, note_id: int) -> bool:
+        with self._db() as db:
+            return db.execute("UPDATE notes SET active = 0 WHERE id = ? AND active = 1", (note_id,)).rowcount == 1

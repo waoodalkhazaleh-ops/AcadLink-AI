@@ -192,7 +192,10 @@ fieldset { display: grid; gap: var(--s2); }
 .choice input { flex: none; width: 20px; height: 20px; margin: 6px 0 0; accent-color: var(--basalt); }
 .expiry { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
 .expiry input[type=date] { width: 190px; margin: 0; }
-fieldset:has([value=private]:checked) .expiry { display: none; }
+fieldset:has([value=private]:checked) .expiry-choice { display: none; }
+.expiry-choice { display: grid; gap: var(--s2); padding-inline-start: var(--s5); }
+.expiry-choice .expiry { align-items: center; }
+.expiry-choice:has([value=forever]:checked) input[type=date] { opacity: .4; pointer-events: none; }
 .pair { display: flex; flex-wrap: wrap; gap: var(--s3); }
 
 /* التمرير بالفأرة فقط، حتى لا يعلق اللون بعد اللمس */
@@ -242,3 +245,43 @@ fieldset:has([value=private]:checked) .expiry { display: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 @media (forced-colors: active) { .q::before, .note .n, .cite, .no { border: 1px solid; } }
+
+/* الدخول بحساب مايكروسوفت (app/microsoft_auth.py) */
+.sso { display: grid; gap: var(--s3); margin-block-end: var(--s6); }
+.sso-or { display: flex; align-items: center; gap: var(--s3); color: inherit; opacity: .75; font-size: .875rem; }
+.sso-or::before, .sso-or::after { content: ""; flex: 1; border-block-start: 1px solid currentColor; opacity: .35; }
+.sso-button { min-height: 54px; width: 100%; gap: var(--s3); padding: var(--s3) var(--s5); border-radius: 12px; font-size: .9375rem; background: #fff; color: #1b1b1b; border: 1px solid #8c8c8c; font-weight: 600; cursor: pointer; }
+.sso-button:hover, .sso-button:active { background: #f3f3f3; color: #1b1b1b; }
+.sso-button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.ms-logo { width: 21px; height: 21px; flex: none; }
+.sso-note { margin: 0; font-size: .8125rem; text-align: center; opacity: .75; }
+
+/* الرقم الجامعي جنب اسم الطالب بشاشة رئيسة القسم */
+.sid { font-variant-numeric: tabular-nums; letter-spacing: .02em; opacity: .8; }
+.askers { margin: var(--s2) 0 0; padding-inline-start: var(--s4); font-size: .875rem; opacity: .85; }
+
+/* بيانات القسم (رئيسة القسم) */
+.data-block { margin-block: var(--s6); }
+.data-block > h2 { display: flex; align-items: center; gap: var(--s2); font-size: 1.125rem; margin-block-end: var(--s4); }
+.data-block select { display: block; width: 100%; min-height: 50px; margin-top: var(--s1); padding: var(--s2) var(--s3); background: #fff; border: 1px solid var(--slate); border-radius: var(--r, 12px); font: inherit; }
+.data-block .pair > label { flex: 1 1 240px; }
+.data-search { display: flex; gap: var(--s2); align-items: end; margin-block-end: var(--s4); }
+.data-search label { flex: 1; } .data-search input { width: 100%; }
+.data-cats { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; padding: 0; margin: 0 0 var(--s4); }
+.data-cats a { display: inline-block; padding: 6px 12px; border: 1px solid currentColor; border-radius: 999px; text-decoration: none; font-size: .875rem; opacity: .85; }
+.data-cats a[aria-current] { opacity: 1; font-weight: 700; }
+.data-cats b { font-weight: 400; opacity: .7; margin-inline-start: 4px; }
+.data-list { list-style: none; padding: 0; display: grid; gap: var(--s4); }
+.data-list li { padding-block-end: var(--s4); border-block-end: 1px solid rgba(0,0,0,.08); }
+.data-list h4 { margin: 0 0 var(--s2); font-size: 1rem; }
+.data-list p { margin: 0 0 var(--s2); }
+.data-list .clip { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tag { font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: #E9F5EC; color: #1E6B3A; font-weight: 600; }
+.data-block .hint { display: block; margin-top: var(--s1); font-size: .8125rem; opacity: .75; }
+.data-block input[type=file] { padding: var(--s2); background: #fff; cursor: pointer; }
+.file-now { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin: 0; font-size: .9375rem; }
+.file-now .inline { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; }
+.file-now .inline input { width: 18px; height: 18px; min-height: 0; margin: 0; }
+.note-expiry { border: 0; padding: 0; margin: 0; }
+.note-expiry legend { font-weight: 600; margin-bottom: var(--s2); }
+.note-expiry .expiry-choice { padding-inline-start: 0; }

@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import re
 import logging
 import time
 
@@ -24,8 +25,8 @@ from database.store import Store
 from llm.answer_agent import MARKER, AnswerAgent
 from llm.gemini import connect, redact
 from llm.verifier import verify
-from retrieval.search import Searcher
-from shared.contracts import Chunk, Result, Understanding
+from retrieval.search import CHAIR_PREFIX, Searcher
+from shared.contracts import TERM_ALL, Chunk, Result, Understanding
 
 log = logging.getLogger(__name__)
 APOLOGY = "تعذّر الوصول إلى خدمة صياغة الجواب الآن. لم نحوّل سؤالك إلى أحد. جرّب مرة أخرى بعد دقيقة."
@@ -44,6 +45,24 @@ class Orchestrator:
         self.escalation = Escalation(store)
         self.directory = Directory(self.searcher.chunks)
 
+    def refresh_notes(self) -> int:
+        """يدخّل معلومات رئيسة القسم (الفعّالة) بالبحث، ومعها نص الملف المرفق مقسّم لمقاطع.
+        بتنادى عند التشغيل وبعد كل إضافة أو تعديل."""
+        from app.file_text import parts
+        extra = []
+        today = self.fixed_today or dt.date.today()
+        self._notes_day = today
+        for n in self.store.notes(active_only=True, today=today):
+            url = n["source_url"] or (f"/files/{n['file_id']}" if n.get("file_id") else None)
+            pieces = ([n["text"]] if n["text"].strip() else []) + parts(n.get("file_text") or "")
+            for k, piece in enumerate(pieces, 1):
+                extra.append(Chunk(chunk_id=f"{CHAIR_PREFIX}{n['id']}-{k}", text=piece, title=n["title"],
+                                   category=n["category"], term=TERM_ALL, source_url=url,
+                                   collected_at=n["updated_at"][:10], reviewed=True))
+        self.searcher.refresh(extra)
+        self.answering.index = self.searcher.index
+        return len(extra)
+
     @classmethod
     def from_env(cls, store: Store) -> "Orchestrator":
         return cls(store, model=connect())
@@ -52,6 +71,8 @@ class Orchestrator:
         """نقطة الدخول الوحيدة. لا ترفع استثناء: أي خطأ غير متوقع يصبح اعتذاراً مسجّلاً."""
         steps: list[dict] = []
         started = time.perf_counter()
+        if getattr(self, "_notes_day", None) not in (None, self.fixed_today or dt.date.today()):
+            self.refresh_notes()          # يوم جديد: المعلومات اللي انتهى تاريخها بتطلع من البحث
         history = self.store.recent_questions(user_id)
         self.store.add_message(user_id, "student", question)
         try:
@@ -93,7 +114,15 @@ class Orchestrator:
         if u.intent in ("greeting", "out_of_scope"):
             return Result("reply", u.reply)
         if u.intent == "personal":
+            # قرار شخصي بس عند جهة ثانية بالجامعة (سكن، منح، مواصلات...): ما إله دخل برئيسة القسم
+            if owner_of(question) == "university":
+                return self._route(user_id, question, "university", "personal", steps)
             return self._escalate(user_id, question, "personal", steps)
+        # كلمة وحدة بدون سياق (بالقواعد): بنسأل الطالب يوضّح. مع Gemini وكيل الفهم بيوسّع السؤال لحاله
+        if self.model is None and not history and len(re.findall(r"\w+", question)) == 1:
+            steps.append({"name": "وكيل الفهم", "note": "السؤال كلمة وحدة، طلبنا توضيح"})
+            return Result("reply", f"شو بدك تعرف عن \"{question.strip(' ؟?')}\" بالزبط؟ "
+                                   "مثلاً: الشروط، أو المواعيد، أو المتطلبات، أو مين المسؤول.")
 
         replies = self.store.public_replies(today)
         saved = best_match(question, replies) or best_match(u.search_query, replies)
