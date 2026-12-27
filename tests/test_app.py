@@ -257,3 +257,31 @@ def test_bad_upload_is_refused_and_note_without_text_or_file_too(web):
                                        "file": (io.BytesIO(b"MZ"), "virus.exe")}, content_type="multipart/form-data")
     assert r.status_code == 400 and "مش مدعوم" in r.text
     assert chair.post("/desk/data", data={"csrf": chair.token, "title": "x", "text": "", "category": "general"}).status_code == 400
+
+
+# ---------------------------------------------------------------- تحديث البيانات كل فصل (السكرابر) بدون ما يضيع إشي
+def test_new_semester_data_is_used_after_restart_and_chair_notes_survive(store, tmp_path):
+    import json
+    from agent.orchestrator import Orchestrator
+    from retrieval.chunker import CHUNKS
+    from retrieval.search import Searcher
+    from tests.conftest import TODAY
+    lines = CHUNKS.read_text(encoding="utf-8").splitlines()
+    new = {"chunk_id": "calendar-newterm-1", "title": "بداية التسجيل للفصل الصيفي 2027",
+           "text": "التقويم الجامعي: بداية التسجيل للفصل الصيفي 2027\nالموعد: الأحد 20/06/2027", "category": "summer_news",
+           "term": "2026-2027-S3", "source_url": "https://aabu.edu.jo/ar/pages/academiccalendar.aspx",
+           "collected_at": "2027-06-01", "reviewed": True, "starts_on": "2027-06-20", "ends_on": "2027-06-20"}
+    (tmp_path / "chunks.jsonl").write_text("\n".join(lines + [json.dumps(new, ensure_ascii=False)]), encoding="utf-8")
+    store.add_note("رقم مكتب القسم", "مكتب قسم علم البيانات بالطابق الثاني غرفة 214.", "department_info")
+
+    def restart():                                   # زي ما Render بيعيد التشغيل بعد ما وعود ترفع بيانات جديدة
+        orch = Orchestrator(store, Searcher(tmp_path / "chunks.jsonl", today=TODAY), None, TODAY)
+        app = create_app(store, orch); app.testing = True
+        return app
+
+    app = restart()
+    student, _ = enter(app, "mariam", "secret-1")
+    assert "20/06/2027" in ask(student, "متى بداية التسجيل للفصل الصيفي 2027؟").json["html"]
+    assert "214" in ask(student, "وين مكتب قسم علم البيانات؟").json["html"]      # إضافة الدكتورة ما راحت
+    chair, _ = enter(app, "chair", "secret-3")
+    assert "summer_news" in chair.get("/desk/data").text                         # تصنيف جديد بيظهر لحاله

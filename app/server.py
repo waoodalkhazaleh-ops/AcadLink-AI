@@ -327,15 +327,17 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
     def data():
         q, cat = request.args.get("q", "").strip()[:200], request.args.get("category", "")
         base = engine.searcher.base
-        counts = {k: sum(1 for c in base if c.category == k) for k in CATEGORIES}
+        # التصنيفات من البيانات نفسها: إذا السكرابر جاب تصنيف جديد بيظهر لحاله
+        names = {**CATEGORIES, **{c.category: c.category for c in base if c.category not in CATEGORIES}}
+        counts = {k: sum(1 for c in base if c.category == k) for k in names}
         if q:
             found, label = engine.searcher.search(q, k=20), f"نتائج البحث عن «{q}»"
-        elif cat in CATEGORIES:
-            found, label = [c for c in engine.searcher.chunks if c.category == cat][:60], CATEGORIES[cat]
+        elif cat in names:
+            found, label = [c for c in engine.searcher.chunks if c.category == cat][:60], names[cat]
         else:
             found, label = [], ""
-        return render_template("data.html", notes=store.notes(), categories=CATEGORIES, counts=counts, total=len(base),
-                               found=found, label=label, q=q, category=cat)
+        return render_template("data.html", notes=store.notes(), categories=CATEGORIES, browse=names, counts=counts,
+                               total=len(base), found=found, label=label, q=q, category=cat)
 
     def read_note() -> tuple[str, str, str, str | None]:
         title = " ".join(request.form.get("title", "").split())[:150]

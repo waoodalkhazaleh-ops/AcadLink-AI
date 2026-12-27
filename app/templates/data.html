@@ -81,7 +81,7 @@
       <button class="button">بحث</button>
     </form>
     <ul class="data-cats">
-      {% for key, name in categories.items() if counts[key] %}
+      {% for key, name in browse.items() if counts[key] %}
       <li><a href="{{ url_for('data', category=key) }}" {% if category == key %}aria-current="true"{% endif %}>{{ name }} <b>{{ counts[key] }}</b></a></li>
       {% endfor %}
     </ul>
@@ -93,7 +93,7 @@
       <li>
         <h4>{{ c.title|title }}{% if c.chunk_id.startswith('chair') %} <span class="tag">إضافة رئيسة القسم</span>{% endif %}</h4>
         <p class="clip">{{ c.text.split('\n')|map('trim')|select|join(' · ')|truncate(420) }}</p>
-        <p class="meta">{{ categories.get(c.category, c.category) }}{% if c.collected_at %}، جُمعت {{ c.collected_at }}{% endif %}
+        <p class="meta">{{ browse.get(c.category, c.category) }}{% if c.collected_at %}، جُمعت {{ c.collected_at }}{% endif %}
           {% if c.source_url %}· <a href="{{ c.source_url }}" target="_blank" rel="noopener">المصدر الرسمي</a>{% endif %}</p>
       </li>
       {% endfor %}
