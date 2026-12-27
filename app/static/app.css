@@ -252,3 +252,7 @@ fieldset:has([value=private]:checked) .expiry { display: none; }
 .sso-button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
 .ms-logo { width: 21px; height: 21px; flex: none; }
 .sso-note { margin: 0; font-size: .8125rem; text-align: center; opacity: .75; }
+
+/* الرقم الجامعي جنب اسم الطالب بشاشة رئيسة القسم */
+.sid { font-variant-numeric: tabular-nums; letter-spacing: .02em; opacity: .8; }
+.askers { margin: var(--s2) 0 0; padding-inline-start: var(--s4); font-size: .875rem; opacity: .85; }

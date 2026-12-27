@@ -14,7 +14,7 @@ from flask import Flask, abort, flash, g, jsonify, redirect, render_template, re
 from werkzeug.exceptions import HTTPException
 
 from agent.orchestrator import Orchestrator
-from app.formatting import academic_years, answer_html, ar_day, ar_stamp
+from app.formatting import academic_years, answer_html, ar_day, ar_stamp, student_number
 from app.microsoft_auth import MicrosoftLogin, random_password
 from database.store import Store
 from shared.settings import ROOT
@@ -62,7 +62,9 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
     logins, asks = Throttle(6, 300), Throttle(12, 60)
     microsoft = microsoft or MicrosoftLogin.from_env()
     version = str(int(max(p.stat().st_mtime for p in (Path(app.root_path) / "static").rglob("*") if p.is_file())))
-    app.jinja_env.filters.update(answer=answer_html, day=ar_day, stamp=ar_stamp, title=academic_years)
+    app.jinja_env.filters.update(answer=answer_html, day=ar_day, stamp=ar_stamp, title=academic_years,
+                                  student_no=student_number)
+    app.jinja_env.globals.update(askers=store.askers)
 
     # ------------------------------------------------------------ حماية مشتركة
     @app.before_request

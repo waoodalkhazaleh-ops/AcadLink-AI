@@ -135,7 +135,7 @@ class Store:
 
     def request(self, request_id: int) -> dict | None:
         with self._db() as db:
-            row = db.execute("SELECT q.*, u.name AS student FROM requests q JOIN users u ON u.id = q.user_id "
+            row = db.execute("SELECT q.*, u.name AS student, u.username AS student_username FROM requests q JOIN users u ON u.id = q.user_id "
                              "WHERE q.id = ?", (request_id,)).fetchone()
         return dict(row) if row else None
 
@@ -144,10 +144,19 @@ class Store:
         """الأسئلة المحوّلة: طلب واحد لكل سؤال، مع عدد من سألوه."""
         with self._db() as db:
             rows = db.execute(
-                "SELECT q.*, u.name AS student, 1 + (SELECT COUNT(*) FROM requests x WHERE x.linked_to = q.id "
+                "SELECT q.*, u.name AS student, u.username AS student_username, 1 + (SELECT COUNT(*) FROM requests x WHERE x.linked_to = q.id "
                 "AND x.status = 'new') AS askers FROM requests q JOIN users u ON u.id = q.user_id "
                 "WHERE q.status = 'new' AND q.linked_to IS NULL ORDER BY askers DESC, q.id").fetchall()
         return [dict(r) for r in rows]
+
+    def askers(self, request_id: int) -> list[dict]:
+        """كل الطلبة اللي سألوا هالسؤال (صاحب الطلب والمربوطين فيه)، لشاشة رئيسة القسم."""
+        with self._db() as db:
+            rows = db.execute(
+                "SELECT u.name, u.username FROM requests q JOIN users u ON u.id = q.user_id "
+                "WHERE (q.id = ? OR (q.linked_to = ? AND q.status = 'new')) ORDER BY q.id",
+                (request_id, request_id)).fetchall()
+        return [{"name": r["name"], "username": r["username"]} for r in rows]
 
     def reply(self, request_id: int, text: str, *, public: bool, expires_on: str | None = None) -> int:
         """يحفظ الرد ويوصله. الرد العام يصل لكل من سأل السؤال نفسه، والشخصي لصاحبه فقط."""

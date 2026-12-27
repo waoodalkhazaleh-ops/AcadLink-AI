@@ -92,3 +92,26 @@ def test_student_can_forward_only_own_answer(web):
     other, _ = enter(web, "hala", "secret-2")
     assert other.post("/api/forward", json={"message": mid}, headers={"X-CSRF": other.token}).status_code == 404
     assert "بناءً على طلبك" in c.post("/api/forward", json={"message": mid}, headers={"X-CSRF": c.token}).json["text"]
+
+
+def test_chair_sees_the_student_number_from_the_university_email(web, store):
+    uid = store.microsoft_user("2300908118@st.aabu.edu.jo", "مريم غزاوي", "student", "x")["id"]
+    other = store.microsoft_user("2300908001@st.aabu.edu.jo", "هالة", "student", "y")["id"]
+    first = store.add_request(uid, "بدي استثناء لتسجيل مادة مغلقة", "personal")
+    chair, _ = enter(web, "chair", "secret-3")
+    page = chair.get("/desk").text
+    assert "مريم غزاوي" in page and "2300908118" in page and "@st.aabu.edu.jo" not in page
+    store.add_request(uid, "في ورشة بايثون للقسم؟", "insufficient")
+    rid = store.open_requests()[-1]["id"]
+    store.add_request(other, "في ورشة بايثون بالقسم؟", "insufficient", linked_to=rid)
+    page = chair.get("/desk").text
+    assert "سأله طالبان" in page and "2300908001" in page
+    student1, _ = enter(web, "mariam", "secret-1")          # الطالب ما بيشوف أرقام غيره
+    assert "2300908001" not in student1.get("/requests").text
+
+
+def test_student_number_only_from_digits():
+    from app.formatting import student_number
+    assert student_number("2300908118@st.aabu.edu.jo") == "2300908118"
+    assert student_number("2300908118") == "2300908118"
+    assert student_number("student1") == "" and student_number("suhaila") == "" and student_number(None) == ""
