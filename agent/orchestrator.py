@@ -50,7 +50,9 @@ class Orchestrator:
         بتنادى عند التشغيل وبعد كل إضافة أو تعديل."""
         from app.file_text import parts
         extra = []
-        for n in self.store.notes(active_only=True):
+        today = self.fixed_today or dt.date.today()
+        self._notes_day = today
+        for n in self.store.notes(active_only=True, today=today):
             url = n["source_url"] or (f"/files/{n['file_id']}" if n.get("file_id") else None)
             pieces = ([n["text"]] if n["text"].strip() else []) + parts(n.get("file_text") or "")
             for k, piece in enumerate(pieces, 1):
@@ -69,6 +71,8 @@ class Orchestrator:
         """نقطة الدخول الوحيدة. لا ترفع استثناء: أي خطأ غير متوقع يصبح اعتذاراً مسجّلاً."""
         steps: list[dict] = []
         started = time.perf_counter()
+        if getattr(self, "_notes_day", None) not in (None, self.fixed_today or dt.date.today()):
+            self.refresh_notes()          # يوم جديد: المعلومات اللي انتهى تاريخها بتطلع من البحث
         history = self.store.recent_questions(user_id)
         self.store.add_message(user_id, "student", question)
         try:

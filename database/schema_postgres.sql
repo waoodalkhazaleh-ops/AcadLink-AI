@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS notes (
     category   TEXT NOT NULL,
     source_url TEXT,
     active     INTEGER NOT NULL DEFAULT 1,
+    expires_on TEXT,                              -- آخر يوم بتنستعمل فيه (9999-12-31 أو فاضي: ما بتنتهي)
     created_at TEXT NOT NULL DEFAULT (to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS')),
     updated_at TEXT NOT NULL DEFAULT (to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS'))
 );

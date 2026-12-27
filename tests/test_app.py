@@ -368,3 +368,31 @@ def test_gemini_transcribe_sends_the_file_and_reads_the_text(monkeypatch):
     monkeypatch.setattr(gemini.requests, "post", lambda *a, **k: SimpleNamespace(
         status_code=200, json=lambda: {"candidates": [{"content": {"parts": [{"text": gemini.NO_TEXT}]}}]}))
     assert g.transcribe("image/png", PNG) == ""
+
+
+def test_chair_information_can_expire_or_last_forever(store, searcher):
+    import datetime as dt
+    from agent.orchestrator import Orchestrator
+    from tests.conftest import TODAY
+    orch = Orchestrator(store, searcher, None, TODAY)
+    app = create_app(store, orch); app.testing = True
+    chair, _ = enter(app, "chair", "secret-3")
+    page = chair.get("/desk/data").text
+    assert 'name="lasts" value="until"' in page and 'value="forever"' in page
+    soon = (dt.date.today() + dt.timedelta(days=10)).isoformat()
+    chair.post("/desk/data", data={"csrf": chair.token, "title": "محاضرة تعويضية لتعلم الآلة", "category": "announcements",
+                                   "text": "المحاضرة التعويضية لتعلم الآلة يوم السبت بقاعة 410.", "lasts": "until",
+                                   "expires_on": soon})
+    chair.post("/desk/data", data={"csrf": chair.token, "title": "مكتب القسم", "category": "department_info",
+                                   "text": "مكتب قسم علم البيانات بالطابق الثاني غرفة 214.", "lasts": "forever", "expires_on": ""})
+    by_title = {n["title"]: n for n in store.notes()}
+    assert by_title["محاضرة تعويضية لتعلم الآلة"]["expires_on"] == soon
+    assert by_title["مكتب القسم"]["expires_on"] == "9999-12-31"
+    student, _ = enter(app, "mariam", "secret-1")
+    assert "410" in ask(student, "وين المحاضرة التعويضية لتعلم الآلة؟").json["html"]
+
+    orch.fixed_today = dt.date.today() + dt.timedelta(days=11)          # بعد ما انتهت
+    assert "410" not in ask(student, "وين المحاضرة التعويضية لتعلم الآلة؟").json["html"]
+    assert "214" in ask(student, "وين مكتب قسم علم البيانات؟").json["html"]    # اللي ما بتنتهي لسا شغالة
+    assert chair.post("/desk/data", data={"csrf": chair.token, "title": "x", "text": "y", "category": "general",
+                                          "lasts": "until", "expires_on": "2020-01-01"}).status_code == 400

@@ -26,7 +26,16 @@ class Store:
         self.path = self.backend.path
         self.IntegrityError = self.backend.IntegrityError
         self.backend.create_schema()
+        self._migrate()
         self._dummy = generate_password_hash("no-such-user")
+
+    def _migrate(self) -> None:
+        """أعمدة انضافت بعد ما انعملت القاعدة (Neon القديمة مثلاً). ما بتعمل إشي إذا العمود موجود."""
+        with self._db() as db:
+            if self.backend.postgres:
+                db.execute("ALTER TABLE notes ADD COLUMN IF NOT EXISTS expires_on TEXT")
+            elif "expires_on" not in {r[1] for r in db.execute("PRAGMA table_info(notes)").fetchall()}:
+                db.execute("ALTER TABLE notes ADD COLUMN expires_on TEXT")
 
     def _db(self):
         return self.backend.connect()
@@ -200,17 +209,22 @@ class Store:
                               (reply_id,)).rowcount == 1
 
     # ------------------------------------------------------------ بيانات تضيفها رئيسة القسم
-    def add_note(self, title: str, text: str, category: str, source_url: str | None = None) -> int:
+    def add_note(self, title: str, text: str, category: str, source_url: str | None = None,
+                 expires_on: str | None = None) -> int:
         with self._db() as db:
-            return db.execute("INSERT INTO notes (title, text, category, source_url) VALUES (?, ?, ?, ?)",
-                              (title, text, category, source_url or None)).lastrowid
+            return db.execute("INSERT INTO notes (title, text, category, source_url, expires_on) VALUES (?, ?, ?, ?, ?)",
+                              (title, text, category, source_url or None, expires_on)).lastrowid
 
-    def notes(self, active_only: bool = False) -> list[dict]:
+    def notes(self, active_only: bool = False, today: dt.date | None = None) -> list[dict]:
+        """active_only: الفعّالة واللي ما انتهى تاريخها (هاي اللي بتدخل البحث)."""
+        where, params = "", ()
+        if active_only:
+            where = " WHERE n.active = 1 AND (n.expires_on IS NULL OR n.expires_on >= ?)"
+            params = ((today or dt.date.today()).isoformat(),)
         with self._db() as db:
             sql = ("SELECT n.*, f.id AS file_id, f.filename, f.size AS file_size, f.text AS file_text FROM notes n "
-                   "LEFT JOIN note_files f ON f.note_id = n.id"
-                   + (" WHERE n.active = 1" if active_only else "") + " ORDER BY n.active DESC, n.id DESC")
-            return [dict(r) for r in db.execute(sql)]
+                   "LEFT JOIN note_files f ON f.note_id = n.id" + where + " ORDER BY n.active DESC, n.id DESC")
+            return [dict(r) for r in db.execute(sql, params)]
 
     def set_note_file(self, note_id: int, filename: str, mime: str, data: bytes, text: str) -> int:
         """يحفظ ملف المعلومة (ملف واحد لكل معلومة؛ الجديد بيحل محل القديم)."""
@@ -233,12 +247,13 @@ class Store:
         out["data"] = bytes(out["data"])            # Postgres بيرجع memoryview
         return out
 
-    def update_note(self, note_id: int, title: str, text: str, category: str, source_url: str | None = None) -> bool:
+    def update_note(self, note_id: int, title: str, text: str, category: str, source_url: str | None = None,
+                    expires_on: str | None = None) -> bool:
         now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
         with self._db() as db:
-            return db.execute("UPDATE notes SET title = ?, text = ?, category = ?, source_url = ?, active = 1, "
-                              "updated_at = ? WHERE id = ?",
-                              (title, text, category, source_url or None, now, note_id)).rowcount == 1
+            return db.execute("UPDATE notes SET title = ?, text = ?, category = ?, source_url = ?, expires_on = ?, "
+                              "active = 1, updated_at = ? WHERE id = ?",
+                              (title, text, category, source_url or None, expires_on, now, note_id)).rowcount == 1
 
     def retire_note(self, note_id: int) -> bool:
         with self._db() as db:

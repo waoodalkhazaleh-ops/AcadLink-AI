@@ -282,3 +282,6 @@ fieldset:has([value=private]:checked) .expiry-choice { display: none; }
 .file-now { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin: 0; font-size: .9375rem; }
 .file-now .inline { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; }
 .file-now .inline input { width: 18px; height: 18px; min-height: 0; margin: 0; }
+.note-expiry { border: 0; padding: 0; margin: 0; }
+.note-expiry legend { font-weight: 600; margin-bottom: var(--s2); }
+.note-expiry .expiry-choice { padding-inline-start: 0; }

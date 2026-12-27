@@ -339,9 +339,10 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
         else:
             found, label = [], ""
         return render_template("data.html", notes=store.notes(), categories=CATEGORIES, browse=names, counts=counts,
-                               total=len(base), found=found, label=label, q=q, category=cat)
+                               total=len(base), found=found, label=label, q=q, category=cat, term_end=term_end(),
+                               today=dt.date.today().isoformat(), never=NEVER)
 
-    def read_note() -> tuple[str, str, str, str | None]:
+    def read_note() -> tuple[str, str, str, str | None, str]:
         title = " ".join(request.form.get("title", "").split())[:150]
         text = request.form.get("text", "").strip()
         category = request.form.get("category", "")
@@ -352,7 +353,9 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
             abort(400, "اختاري تصنيف المعلومة.")
         if url and not re.match(r"^https?://[^\s]+$", url):
             abort(400, "رابط المصدر لازم يبلّش بـ https://")
-        return title, text, category, url
+        if not request.form.get("lasts") and not request.form.get("expires_on"):
+            return title, text, category, url, NEVER          # بدون اختيار: ما بتنتهي
+        return title, text, category, url, valid_expiry(request.form.get("expires_on", ""))
 
     def read_file():
         """(اسم الملف، نوعه، محتواه، النص) أو None إذا ما في ملف. الملف اختياري.
@@ -397,11 +400,11 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
     @app.post("/desk/data")
     @only("chair")
     def add_note():
-        title, text, category, url = read_note()
+        title, text, category, url, expires = read_note()
         file = read_file()
         if not text and not file:
             abort(400, "اكتبي المعلومة، أو ارفعي ملف فيها.")
-        note_id = store.add_note(title, text, category, url)
+        note_id = store.add_note(title, text, category, url, expires)
         if file:
             store.set_note_file(note_id, *file)
         engine.refresh_notes()
@@ -416,13 +419,13 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
             done = store.retire_note(note_id)
             msg = "توقّف استعمال المعلومة." if done else "المعلومة غير موجودة."
         else:
-            title, text, category, url = read_note()
+            title, text, category, url, expires = read_note()
             file = read_file()
             current = next((n for n in store.notes() if n["id"] == note_id), None)
             keeps_file = bool(current and current.get("file_id")) and not request.form.get("remove_file")
             if not text and not file and not keeps_file:
                 abort(400, "اكتبي المعلومة، أو خلي ملف فيها.")
-            done = store.update_note(note_id, title, text, category, url)
+            done = store.update_note(note_id, title, text, category, url, expires)
             if done and file:
                 store.set_note_file(note_id, *file)
             elif done and request.form.get("remove_file"):
