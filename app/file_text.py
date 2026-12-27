@@ -11,7 +11,9 @@ from html import unescape
 
 MAX_FILE = 5 * 1024 * 1024
 TYPES = {"pdf": "application/pdf", "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-         "txt": "text/plain"}
+         "txt": "text/plain", "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp"}
+IMAGES = {"png", "jpg", "jpeg", "webp"}
+OCR_TYPES = IMAGES | {"pdf"}          # إذا ما طلع نص منها، بنقرأها بالـ OCR (Gemini)
 PART = 900                     # طول المقطع تقريباً (حرف)
 
 
@@ -22,7 +24,7 @@ class FileError(ValueError):
 def kind_of(filename: str) -> str:
     ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
     if ext not in TYPES:
-        raise FileError("نوع الملف مش مدعوم. ارفعي PDF أو Word (docx) أو ملف نص (txt).")
+        raise FileError("نوع الملف مش مدعوم. ارفعي PDF أو Word (docx) أو نص (txt) أو صورة (png أو jpg).")
     return ext
 
 
@@ -31,6 +33,8 @@ def extract(filename: str, data: bytes) -> str:
     ext = kind_of(filename)
     if len(data) > MAX_FILE:
         raise FileError("الملف أكبر من 5 ميغا.")
+    if ext in IMAGES:
+        return ""                                   # الصور نصها بيتقرأ بالـ OCR
     try:
         if ext == "pdf":
             from pypdf import PdfReader
@@ -50,6 +54,16 @@ def extract(filename: str, data: bytes) -> str:
         raise
     except Exception as e:
         raise FileError("ما قدرنا نفتح الملف. تأكدي إنه مش تالف أو محمي بكلمة سر.") from e
+    lines = [re.sub(r"[ \t\u00a0]+", " ", line).strip() for line in text.splitlines()]
+    return "\n".join(line for line in lines if line)
+
+
+def needs_ocr(filename: str, text: str) -> bool:
+    """صورة، أو PDF ما طلع منه نص كافي (ممسوح ضوئياً)."""
+    return kind_of(filename) in OCR_TYPES and len(text.strip()) < 40
+
+
+def clean(text: str) -> str:
     lines = [re.sub(r"[ \t\u00a0]+", " ", line).strip() for line in text.splitlines()]
     return "\n".join(line for line in lines if line)
 

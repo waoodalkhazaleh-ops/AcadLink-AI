@@ -9,8 +9,8 @@
     <textarea name="text" rows="5" maxlength="4000" placeholder="اكتبي المعلومة كاملة زي ما بدك الطالب يعرفها، مع التواريخ والأرقام.">{{ n.text if n else '' }}</textarea>
   </label>
   <label>ملف (اختياري)
-    <input type="file" name="file" accept=".pdf,.docx,.txt">
-    <small class="hint">PDF أو Word أو نص، لحد 5 ميغا. النص اللي فيه بيدخل بالبحث، والطالب بيقدر ينزّله من رابط المصدر.{% if n and n.file_id %} رفع ملف جديد بيحل محل الحالي.{% endif %}</small>
+    <input type="file" name="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp">
+    <small class="hint">PDF أو Word أو نص أو صورة، لحد 5 ميغا. النص اللي فيه بيدخل بالبحث (الصور والـ PDF الممسوح بنقرأها بالـ OCR)، والطالب بيقدر ينزّله من رابط المصدر.{% if n and n.file_id %} رفع ملف جديد بيحل محل الحالي.{% endif %}</small>
   </label>
   {% if n and n.file_id %}
   <p class="file-now">الملف الحالي: <a href="{{ url_for('note_file', file_id=n.file_id) }}">{{ n.filename }}</a>

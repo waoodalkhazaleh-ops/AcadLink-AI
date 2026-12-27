@@ -285,3 +285,86 @@ def test_new_semester_data_is_used_after_restart_and_chair_notes_survive(store, 
     assert "214" in ask(student, "وين مكتب قسم علم البيانات؟").json["html"]      # إضافة الدكتورة ما راحت
     chair, _ = enter(app, "chair", "secret-3")
     assert "summer_news" in chair.get("/desk/data").text                         # تصنيف جديد بيظهر لحاله
+
+
+# ---------------------------------------------------------------- صور و PDF ممسوح: OCR
+PNG = (b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde"
+       b"\x00\x00\x00\x0cIDATx\x9cc\xf8\x0f\x00\x00\x01\x01\x00\x05\x18\xd8N\x00\x00\x00\x00IEND\xaeB`\x82")
+
+
+def ocr_app(store, searcher, ocr):
+    from agent.orchestrator import Orchestrator
+    from tests.conftest import TODAY
+    app = create_app(store, Orchestrator(store, searcher, None, TODAY), ocr=ocr)
+    app.testing = True
+    return app
+
+
+def test_image_is_read_with_ocr_and_answered_later(store, searcher):
+    import io
+    seen = []
+
+    def fake_ocr(mime, data):
+        seen.append(mime)
+        return "إعلان: امتحان مادة تعلم الآلة التعويضي يوم الأربعاء 17/02/2027 الساعة 10 بقاعة 103."
+    app = ocr_app(store, searcher, fake_ocr)
+    chair, _ = enter(app, "chair", "secret-3")
+    r = chair.post("/desk/data", data={"csrf": chair.token, "title": "إعلان امتحان تعويضي", "text": "", "category": "announcements",
+                                       "file": (io.BytesIO(PNG), "اعلان.png")}, content_type="multipart/form-data",
+                   follow_redirects=True)
+    assert "قرأنا النص من الملف (OCR)" in r.text and seen == ["image/png"]
+    student, _ = enter(app, "mariam", "secret-1")
+    out = ask(student, "متى الامتحان التعويضي لتعلم الآلة؟").json["html"]
+    assert "17/02/2027" in out and "is-answer" in out
+
+
+def test_scanned_pdf_goes_to_ocr_but_a_text_pdf_does_not(store, searcher):
+    import io
+    from tests.test_app import _pdf
+    calls = []
+    app = ocr_app(store, searcher, lambda mime, data: calls.append(mime) or "نص من الصورة: القاعة 205")
+    chair, _ = enter(app, "chair", "secret-3")
+    blank = _pdf("")                                                     # PDF بدون نص (زي الممسوح)
+    chair.post("/desk/data", data={"csrf": chair.token, "title": "ممسوح", "text": "", "category": "general",
+                                   "file": (io.BytesIO(blank), "scan.pdf")}, content_type="multipart/form-data")
+    assert calls == ["application/pdf"] and "205" in store.notes()[0]["file_text"]
+    chair.post("/desk/data", data={"csrf": chair.token, "title": "نصي", "text": "", "category": "general",
+                                   "file": (io.BytesIO(_pdf("Hall 301 opens at 8 every Sunday morning")), "t.pdf")},
+               content_type="multipart/form-data")
+    assert calls == ["application/pdf"]                                  # ما انطلب OCR للـ PDF اللي فيه نص
+
+
+def test_without_ocr_or_when_it_fails_the_file_is_kept_with_a_clear_message(store, searcher):
+    import io
+    chair, _ = enter(ocr_app(store, searcher, None), "chair", "secret-3")
+    r = chair.post("/desk/data", data={"csrf": chair.token, "title": "صورة", "text": "", "category": "general",
+                                       "file": (io.BytesIO(PNG), "a.png")}, content_type="multipart/form-data",
+                   follow_redirects=True)
+    assert "بدها مفتاح Gemini" in r.text and store.notes()[0]["file_id"]
+
+    def broken(mime, data):
+        raise RuntimeError("down")
+    chair2, _ = enter(ocr_app(store, searcher, broken), "chair", "secret-3")
+    r = chair2.post("/desk/data", data={"csrf": chair2.token, "title": "صورة 2", "text": "", "category": "general",
+                                        "file": (io.BytesIO(PNG), "b.png")}, content_type="multipart/form-data",
+                    follow_redirects=True)
+    assert "فشلت هلأ" in r.text
+
+
+def test_gemini_transcribe_sends_the_file_and_reads_the_text(monkeypatch):
+    import base64
+    from types import SimpleNamespace
+    from llm import gemini
+    sent = {}
+
+    def post(url, json=None, timeout=None, headers=None):
+        sent.update(json)
+        return SimpleNamespace(status_code=200, json=lambda: {"candidates": [{"content": {"parts": [{"text": " القاعة 103 \n"}]}}]})
+    monkeypatch.setattr(gemini.requests, "post", post)
+    g = gemini.Gemini(api_key="k", model="m")
+    assert g.transcribe("image/png", PNG) == "القاعة 103"
+    part = sent["contents"][0]["parts"][0]["inlineData"]
+    assert part["mimeType"] == "image/png" and base64.b64decode(part["data"]) == PNG
+    monkeypatch.setattr(gemini.requests, "post", lambda *a, **k: SimpleNamespace(
+        status_code=200, json=lambda: {"candidates": [{"content": {"parts": [{"text": gemini.NO_TEXT}]}}]}))
+    assert g.transcribe("image/png", PNG) == ""

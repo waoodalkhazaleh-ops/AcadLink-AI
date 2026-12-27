@@ -17,7 +17,7 @@ from werkzeug.exceptions import HTTPException
 
 from agent.orchestrator import Orchestrator
 from app.formatting import academic_years, answer_html, ar_day, ar_stamp, student_number
-from app.file_text import TYPES, FileError, extract, kind_of
+from app.file_text import TYPES, FileError, clean, extract, kind_of, needs_ocr
 from app.microsoft_auth import MicrosoftLogin, random_password
 from database.store import Store
 from shared.settings import ROOT
@@ -63,7 +63,7 @@ class Throttle:
 
 
 def create_app(store: Store | None = None, orchestrator: Orchestrator | None = None,
-               microsoft: MicrosoftLogin | None = None) -> Flask:
+               microsoft: MicrosoftLogin | None = None, ocr=None) -> Flask:
     app = Flask(__name__)
     app.config.update(SECRET_KEY=secret_key(), SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
                       SESSION_COOKIE_SECURE=os.environ.get("HTTPS") == "1", MAX_CONTENT_LENGTH=6 * 1024 * 1024,   # ملف المعلومة لحد 5 ميغا
@@ -71,6 +71,8 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
     store = store or Store()
     engine = orchestrator or Orchestrator.from_env(store)
     engine.refresh_notes()                     # معلومات رئيسة القسم المحفوظة تدخل البحث من أول تشغيل
+    # OCR للصور والـ PDF الممسوح: Gemini إذا في مفتاح (نفس المفتاح)، وإلا الملف بينحفظ بدون نص
+    ocr = ocr or (engine.model.transcribe if engine.model is not None and hasattr(engine.model, "transcribe") else None)
     logins, asks = Throttle(6, 300), Throttle(12, 60)
     microsoft = microsoft or MicrosoftLogin.from_env()
     version = str(int(max(p.stat().st_mtime for p in (Path(app.root_path) / "static").rglob("*") if p.is_file())))
@@ -353,7 +355,8 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
         return title, text, category, url
 
     def read_file():
-        """(اسم الملف، نوعه، محتواه، النص المستخرج) أو None إذا ما في ملف. الملف اختياري."""
+        """(اسم الملف، نوعه، محتواه، النص) أو None إذا ما في ملف. الملف اختياري.
+        النص: من الملف مباشرة، أو بالـ OCR إذا صورة أو PDF ممسوح."""
         f = request.files.get("file")
         if not f or not f.filename:
             return None
@@ -363,12 +366,33 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
             text = extract(name, data)
         except FileError as e:
             abort(400, str(e))
+        g.ocr = None
+        if needs_ocr(name, text):
+            if ocr is None:
+                g.ocr = "off"
+            else:
+                try:
+                    read = clean(ocr(TYPES[kind_of(name)], data))
+                    if read:
+                        text, g.ocr = read, "done"
+                    else:
+                        g.ocr = "empty"
+                except Exception:
+                    logging.getLogger(__name__).warning("فشل OCR للملف", exc_info=True)
+                    g.ocr = "failed"
         return name, TYPES[kind_of(name)], data, text
 
     def file_flash(file) -> str:
         if not file:
             return ""
-        return "" if file[3] else " الملف انحفظ، بس ما قدرنا نقرأ نص منه (ممكن يكون صور)، فما رح يدخل بالبحث."
+        state = g.get("ocr")
+        if state == "done":
+            return " قرأنا النص من الملف (OCR) ودخل بالبحث."
+        if file[3]:
+            return ""
+        return {"off": " الملف انحفظ، بس قراءة النص من الصور بدها مفتاح Gemini، فما دخل بالبحث.",
+                "failed": " الملف انحفظ، بس قراءة النص منه فشلت هلأ. جربي ترفعيه كمان مرة بعد شوي.",
+                }.get(state, " الملف انحفظ، بس ما فيه نص نقدر نقرأه، فما دخل بالبحث.")
 
     @app.post("/desk/data")
     @only("chair")

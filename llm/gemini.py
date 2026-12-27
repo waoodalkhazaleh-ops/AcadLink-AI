@@ -22,6 +22,12 @@ _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
 
+NO_TEXT = "لا يوجد نص"
+OCR_PROMPT = ("انسخ كل النص الموجود في هذا الملف حرفياً كما هو، بالعربية والإنجليزية، مع الأرقام والتواريخ بالضبط. "
+              "الجدول اكتبه سطراً لكل صف والخانات مفصولة بـ | . لا تضف شرحاً ولا مقدمة ولا تلخيصاً. "
+              f"إذا لا يوجد أي نص في الملف اكتب فقط: {NO_TEXT}")
+
+
 class ModelError(Exception):
     """تعطل Gemini أو انتهى حدّه أو رجّع رداً غير مفهوم."""
 
@@ -68,6 +74,28 @@ class Gemini:
                 time.sleep(1.5 * attempt)
         log.error("Gemini (%s): %s", self.model, problem)
         raise ModelError(problem)
+
+    def transcribe(self, mime: str, data: bytes) -> str:
+        """OCR: يقرأ النص من صورة أو PDF ممسوح (لملفات رئيسة القسم). يرفع ModelError إذا فشل."""
+        import base64
+        body = {
+            "contents": [{"role": "user", "parts": [
+                {"inlineData": {"mimeType": mime, "data": base64.b64encode(data).decode()}},
+                {"text": OCR_PROMPT}]}],
+            "generationConfig": {"temperature": 0, "maxOutputTokens": 8192},
+        }
+        try:
+            r = requests.post(ENDPOINT.format(model=self.model), json=body, timeout=max(self.timeout, 90),
+                              headers={"x-goog-api-key": self.api_key})
+            if r.status_code != 200:
+                raise ModelError(f"HTTP {r.status_code}")
+            parts = r.json()["candidates"][0]["content"]["parts"]
+        except requests.RequestException as e:
+            raise ModelError(type(e).__name__) from None
+        except (KeyError, IndexError, ValueError):
+            raise ModelError("رد غير مفهوم") from None
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+        return "" if text in ("", NO_TEXT) else text
 
     @staticmethod
     def _parse(payload: dict) -> dict:
