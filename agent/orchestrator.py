@@ -25,8 +25,8 @@ from database.store import Store
 from llm.answer_agent import MARKER, AnswerAgent
 from llm.gemini import connect, redact
 from llm.verifier import verify
-from retrieval.search import Searcher
-from shared.contracts import Chunk, Result, Understanding
+from retrieval.search import CHAIR_PREFIX, Searcher
+from shared.contracts import TERM_ALL, Chunk, Result, Understanding
 
 log = logging.getLogger(__name__)
 APOLOGY = "تعذّر الوصول إلى خدمة صياغة الجواب الآن. لم نحوّل سؤالك إلى أحد. جرّب مرة أخرى بعد دقيقة."
@@ -44,6 +44,15 @@ class Orchestrator:
         self.answering = AnswerAgent(model, self.searcher.index)
         self.escalation = Escalation(store)
         self.directory = Directory(self.searcher.chunks)
+
+    def refresh_notes(self) -> int:
+        """يدخّل معلومات رئيسة القسم (الفعّالة) بالبحث. بتنادى عند التشغيل وبعد كل إضافة أو تعديل."""
+        extra = [Chunk(chunk_id=f"{CHAIR_PREFIX}{n['id']}-1", text=n["text"], title=n["title"], category=n["category"],
+                       term=TERM_ALL, source_url=n["source_url"], collected_at=n["updated_at"][:10], reviewed=True)
+                 for n in self.store.notes(active_only=True)]
+        self.searcher.refresh(extra)
+        self.answering.index = self.searcher.index
+        return len(extra)
 
     @classmethod
     def from_env(cls, store: Store) -> "Orchestrator":

@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import os
+import re
 import secrets
 import time
 from collections import defaultdict, deque
@@ -22,6 +23,13 @@ from shared.settings import ROOT
 MAX_QUESTION, MAX_REPLY = 500, 2000
 REASONS = {"personal": "يحتاج قراراً", "insufficient": "جوابه ليس في الوثائق",
            "unverified": "لم يتأكد الجواب من مصدره", "student": "طلب الطالب تحويله"}
+CATEGORIES = {"academic_calendar": "التقويم والمواعيد", "course_schedule": "الشعب والمحاضرات", "study_plan": "الخطة الدراسية",
+              "regulations": "التعليمات والأنظمة", "field_training": "التدريب الميداني", "graduation_project": "مشروع التخرج",
+              "faculty": "أعضاء هيئة التدريس", "department_leadership": "إدارة القسم واللجان",
+              "department_info": "عن القسم", "announcements": "إعلانات وفعاليات", "fees_financial": "الرسوم",
+              "registration_admission": "القبول والتسجيل", "student_services": "خدمات الطلبة", "forms_general": "النماذج",
+              "general": "عام"}
+MAX_NOTE = 4000
 STAFF_EVENT = ("هيئة التدريس", "الهيئة التدريسية", "مجلس", "مجالس", "إدخال نتائج", "تقديم نتائج")
 
 
@@ -59,6 +67,7 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
                       PERMANENT_SESSION_LIFETIME=dt.timedelta(hours=8), SEND_FILE_MAX_AGE_DEFAULT=31536000)
     store = store or Store()
     engine = orchestrator or Orchestrator.from_env(store)
+    engine.refresh_notes()                     # معلومات رئيسة القسم المحفوظة تدخل البحث من أول تشغيل
     logins, asks = Throttle(6, 300), Throttle(12, 60)
     microsoft = microsoft or MicrosoftLogin.from_env()
     version = str(int(max(p.stat().st_mtime for p in (Path(app.root_path) / "static").rglob("*") if p.is_file())))
@@ -306,6 +315,56 @@ def create_app(store: Store | None = None, orchestrator: Orchestrator | None = N
             text, expires = read_reply()
             flash("حُفظ التعديل." if store.update_reply(reply_id, text, valid_expiry(expires)) else "الرد غير موجود.")
         return redirect(url_for("replies"))
+
+    # ------------------------------------------------------------ بيانات القسم (رئيسة القسم)
+    @app.get("/desk/data")
+    @only("chair")
+    def data():
+        q, cat = request.args.get("q", "").strip()[:200], request.args.get("category", "")
+        base = engine.searcher.base
+        counts = {k: sum(1 for c in base if c.category == k) for k in CATEGORIES}
+        if q:
+            found, label = engine.searcher.search(q, k=20), f"نتائج البحث عن «{q}»"
+        elif cat in CATEGORIES:
+            found, label = [c for c in engine.searcher.chunks if c.category == cat][:60], CATEGORIES[cat]
+        else:
+            found, label = [], ""
+        return render_template("data.html", notes=store.notes(), categories=CATEGORIES, counts=counts, total=len(base),
+                               found=found, label=label, q=q, category=cat)
+
+    def read_note() -> tuple[str, str, str, str | None]:
+        title = " ".join(request.form.get("title", "").split())[:150]
+        text = request.form.get("text", "").strip()
+        category = request.form.get("category", "")
+        url = request.form.get("source_url", "").strip() or None
+        if not title or not text or len(text) > MAX_NOTE:
+            abort(400, "اكتبي عنوان المعلومة ونصها، والنص بحد أقصى 4000 حرف.")
+        if category not in CATEGORIES:
+            abort(400, "اختاري تصنيف المعلومة.")
+        if url and not re.match(r"^https?://[^\s]+$", url):
+            abort(400, "رابط المصدر لازم يبلّش بـ https://")
+        return title, text, category, url
+
+    @app.post("/desk/data")
+    @only("chair")
+    def add_note():
+        store.add_note(*read_note())
+        engine.refresh_notes()
+        flash("انحفظت المعلومة، والمساعد صار يجاوب منها.")
+        return redirect(url_for("data"))
+
+    @app.post("/desk/data/<int:note_id>")
+    @only("chair")
+    def edit_note(note_id: int):
+        if request.form.get("do") == "retire":
+            done = store.retire_note(note_id)
+            msg = "توقّف استعمال المعلومة." if done else "المعلومة غير موجودة."
+        else:
+            done = store.update_note(note_id, *read_note())
+            msg = "انحفظ التعديل." if done else "المعلومة غير موجودة."
+        engine.refresh_notes()
+        flash(msg)
+        return redirect(url_for("data"))
 
     logging.getLogger("werkzeug").setLevel(logging.WARNING)
     return app

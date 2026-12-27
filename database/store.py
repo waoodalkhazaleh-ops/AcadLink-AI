@@ -198,3 +198,25 @@ class Store:
         with self._db() as db:
             return db.execute("UPDATE replies SET is_public = 0 WHERE id = ? AND is_public = 1",
                               (reply_id,)).rowcount == 1
+
+    # ------------------------------------------------------------ بيانات تضيفها رئيسة القسم
+    def add_note(self, title: str, text: str, category: str, source_url: str | None = None) -> int:
+        with self._db() as db:
+            return db.execute("INSERT INTO notes (title, text, category, source_url) VALUES (?, ?, ?, ?)",
+                              (title, text, category, source_url or None)).lastrowid
+
+    def notes(self, active_only: bool = False) -> list[dict]:
+        with self._db() as db:
+            sql = "SELECT * FROM notes" + (" WHERE active = 1" if active_only else "") + " ORDER BY active DESC, id DESC"
+            return [dict(r) for r in db.execute(sql)]
+
+    def update_note(self, note_id: int, title: str, text: str, category: str, source_url: str | None = None) -> bool:
+        now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        with self._db() as db:
+            return db.execute("UPDATE notes SET title = ?, text = ?, category = ?, source_url = ?, active = 1, "
+                              "updated_at = ? WHERE id = ?",
+                              (title, text, category, source_url or None, now, note_id)).rowcount == 1
+
+    def retire_note(self, note_id: int) -> bool:
+        with self._db() as db:
+            return db.execute("UPDATE notes SET active = 0 WHERE id = ? AND active = 1", (note_id,)).rowcount == 1

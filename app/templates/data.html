@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}بيانات القسم{% endblock %}
+{% macro ico(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='img/icons.svg', v=v) }}#{{ name }}"/></svg>{% endmacro %}
+{% macro note_fields(n=None) %}
+  <label>عنوان المعلومة
+    <input name="title" value="{{ n.title if n else '' }}" maxlength="150" required placeholder="مثلاً: موعد تسليم تقارير التدريب الميداني">
+  </label>
+  <label>المعلومة نفسها
+    <textarea name="text" rows="5" maxlength="4000" required placeholder="اكتبي المعلومة كاملة زي ما بدك الطالب يعرفها، مع التواريخ والأرقام.">{{ n.text if n else '' }}</textarea>
+  </label>
+  <div class="pair">
+    <label>التصنيف
+      <select name="category" required>
+        <option value="" {% if not n %}selected{% endif %} disabled>اختاري</option>
+        {% for key, name in categories.items() %}<option value="{{ key }}" {% if n and n.category == key %}selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>رابط المصدر (اختياري)
+      <input name="source_url" type="url" dir="ltr" value="{{ n.source_url or '' if n else '' }}" placeholder="https://aabu.edu.jo/...">
+    </label>
+  </div>
+{% endmacro %}
+{% block main %}
+<div class="sheet">
+  <h1>بيانات القسم</h1>
+  <p class="intro">هون المعلومات اللي بيجاوب منها المساعد. إذا تغيّرت معلومة أو صار في جديد، أضيفيها هون، وبتصير مستعملة فوراً وأولى من الوثائق القديمة.</p>
+
+  <section class="data-block">
+    <h2>{{ ico('send') }}أضيفي معلومة جديدة أو محدّثة</h2>
+    <form method="post" action="{{ url_for('add_note') }}" class="stack">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      {{ note_fields() }}
+      <p><button class="main-action">احفظ المعلومة</button></p>
+    </form>
+  </section>
+
+  <section class="data-block">
+    <h2>{{ ico('saved') }}معلومات أضفتيها ({{ notes|selectattr('active')|list|length }})</h2>
+    {% if not notes %}
+    <p class="empty">لسا ما في معلومات مضافة.</p>
+    {% else %}
+    <ol class="ledger">
+      {% for n in notes %}
+      <li class="{{ 'done' if n.active else 'over' }}">
+        <span class="no">{{ n.id }}</span>
+        <div>
+          <h2>{{ n.title }}</h2>
+          <blockquote>{% for p in n.text.split('\n') if p.strip() %}<p>{{ p }}</p>{% endfor %}</blockquote>
+          <p class="meta"><strong class="state">{{ 'مستعملة' if n.active else 'موقوفة' }}</strong>
+            {{ categories.get(n.category, n.category) }}، آخر تعديل {{ n.updated_at|stamp }}
+            {% if n.source_url %}· <a href="{{ n.source_url }}" target="_blank" rel="noopener" dir="ltr">المصدر</a>{% endif %}</p>
+          <details class="answering">
+            <summary class="button">عدّلي أو أوقفي</summary>
+            <form method="post" action="{{ url_for('edit_note', note_id=n.id) }}" class="stack">
+              <input type="hidden" name="csrf" value="{{ csrf }}">
+              {{ note_fields(n) }}
+              <p class="pair"><button class="main-action" name="do" value="save">احفظ التعديل</button>
+              {% if n.active %}<button class="button" name="do" value="retire" formnovalidate>أوقفي استعمالها</button>{% endif %}</p>
+            </form>
+          </details>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </section>
+
+  <section class="data-block">
+    <h2>{{ ico('source') }}الوثائق الرسمية المجمّعة ({{ total }} مقطع)</h2>
+    <form method="get" class="data-search">
+      <label><span class="sr">ابحثي بالبيانات</span><input name="q" value="{{ q }}" placeholder="ابحثي، مثلاً: الغياب، التدريب الميداني، 908373" maxlength="200"></label>
+      <button class="button">بحث</button>
+    </form>
+    <ul class="data-cats">
+      {% for key, name in categories.items() if counts[key] %}
+      <li><a href="{{ url_for('data', category=key) }}" {% if category == key %}aria-current="true"{% endif %}>{{ name }} <b>{{ counts[key] }}</b></a></li>
+      {% endfor %}
+    </ul>
+    {% if label %}
+    <h3>{{ label }}</h3>
+    {% if not found %}<p class="empty">ما في نتائج.</p>{% endif %}
+    <ol class="data-list">
+      {% for c in found %}
+      <li>
+        <h4>{{ c.title|title }}{% if c.chunk_id.startswith('chair') %} <span class="tag">إضافة رئيسة القسم</span>{% endif %}</h4>
+        <p class="clip">{{ c.text.split('\n')|map('trim')|select|join(' · ')|truncate(420) }}</p>
+        <p class="meta">{{ categories.get(c.category, c.category) }}{% if c.collected_at %}، جُمعت {{ c.collected_at }}{% endif %}
+          {% if c.source_url %}· <a href="{{ c.source_url }}" target="_blank" rel="noopener">المصدر الرسمي</a>{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

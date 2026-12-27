@@ -115,3 +115,42 @@ def test_student_number_only_from_digits():
     assert student_number("2300908118@st.aabu.edu.jo") == "2300908118"
     assert student_number("2300908118") == "2300908118"
     assert student_number("student1") == "" and student_number("suhaila") == "" and student_number(None) == ""
+
+
+# ---------------------------------------------------------------- بيانات القسم: رئيسة القسم بتضيف معلومة محدّثة
+def test_chair_adds_new_information_and_the_assistant_answers_from_it(web, store):
+    q = "متى آخر موعد لتسليم تقارير التدريب الميداني هالفصل؟"
+    student, _ = enter(web, "mariam", "secret-1")
+    assert 'is-answer' not in ask(student, q).json["html"] or "15/03/2027" not in ask(student, q).json["html"]
+    chair, _ = enter(web, "chair", "secret-3")
+    page = chair.get("/desk/data").text
+    assert "بيانات القسم" in page and "الوثائق الرسمية المجمّعة" in page
+    r = chair.post("/desk/data", data={"csrf": chair.token, "title": "آخر موعد لتسليم تقارير التدريب الميداني",
+                                       "text": "آخر موعد لتسليم تقارير التدريب الميداني للفصل الثاني هو الخميس 15/03/2027 لمنسق التدريب.",
+                                       "category": "field_training", "source_url": ""}, follow_redirects=True)
+    assert "انحفظت المعلومة" in r.text
+    out = ask(student, q).json["html"]
+    assert "15/03/2027" in out and "is-answer" in out
+    assert "آخر موعد لتسليم تقارير التدريب الميداني" in chair.get("/desk/data?q=تقارير التدريب").text
+
+    note = store.notes()[0]
+    chair.post(f"/desk/data/{note['id']}", data={"csrf": chair.token, "title": note["title"], "category": "field_training",
+                                                 "text": "آخر موعد لتسليم تقارير التدريب الميداني صار الأحد 22/03/2027.",
+                                                 "source_url": "https://aabu.edu.jo/training"})
+    out = ask(student, "آخر موعد تسليم تقارير التدريب الميداني؟").json["html"]
+    assert "22/03/2027" in out and "15/03/2027" not in out
+
+    chair.post(f"/desk/data/{note['id']}", data={"csrf": chair.token, "do": "retire"})
+    assert "22/03/2027" not in ask(student, "آخر موعد تسليم تقارير التدريب الميداني؟").json["html"]
+
+
+def test_only_the_chair_manages_data_and_bad_input_is_refused(web):
+    student, _ = enter(web, "mariam", "secret-1")
+    assert student.get("/desk/data").status_code == 403
+    assert student.post("/desk/data", data={"csrf": student.token, "title": "x", "text": "y",
+                                            "category": "general"}).status_code == 403
+    chair, _ = enter(web, "chair", "secret-3")
+    assert chair.post("/desk/data", data={"csrf": chair.token, "title": "", "text": "y", "category": "general"}).status_code == 400
+    assert chair.post("/desk/data", data={"csrf": chair.token, "title": "x", "text": "y", "category": "hack"}).status_code == 400
+    assert chair.post("/desk/data", data={"csrf": chair.token, "title": "x", "text": "y", "category": "general",
+                                          "source_url": "javascript:alert(1)"}).status_code == 400

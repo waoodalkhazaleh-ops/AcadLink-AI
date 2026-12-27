@@ -26,6 +26,7 @@
     {% else %}
     <a href="{{ url_for('desk') }}" {% if request.endpoint == 'desk' %}aria-current="page"{% endif %}>{{ icon('requests') }}الأسئلة{% if waiting %}<b class="count" aria-label="{{ waiting }} بانتظار الرد">{{ waiting }}</b>{% endif %}</a>
     <a href="{{ url_for('replies') }}" {% if request.endpoint == 'replies' %}aria-current="page"{% endif %}>{{ icon('saved') }}الردود المحفوظة</a>
+    <a href="{{ url_for('data') }}" {% if request.endpoint == 'data' %}aria-current="page"{% endif %}>{{ icon('source') }}بيانات القسم</a>
     {% endif %}
   </nav>
   <form class="exit" method="post" action="{{ url_for('logout') }}">
