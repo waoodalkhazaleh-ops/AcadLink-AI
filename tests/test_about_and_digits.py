@@ -23,7 +23,7 @@ def test_who_developed_you_names_the_team():
     for q in ("مين طورك؟", "مين عملك", "مين برمجك", "مين المطورين", "فريق التطوير"):
         u = UnderstandingAgent._small_talk(q)
         assert u is not None and u.reply == DEVELOPERS_REPLY, q
-    assert all(n in DEVELOPERS_REPLY for n in ("وعود الخزاعلة", "شهد غفار", "مريم غزاوي", "هالة أبو شندي"))
+    assert all(n in DEVELOPERS_REPLY for n in ("وعود الخزاعله", "شهد غفار", "مريم غزاوي", "هالة أبو شندي"))
 
 
 def test_greeting_introduces_the_assistant():

@@ -86,7 +86,11 @@ h1, h2, .big { font-family: var(--show); }
 .team .av { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--gold); border-radius: 50%; font: 700 1.625rem/1 var(--show); color: var(--gold); background: #E0B25C14; }
 .team b { display: block; font: 700 1.25rem/1.5 var(--show); color: var(--ivory); }
 .team .role { display: block; color: var(--gold); font-size: .9375rem; }
-.team .step { align-self: flex-start; margin-top: auto; padding: 3px 12px; border-radius: 99px; background: #E0B25C1F; color: var(--ivory); font-size: .875rem; }
+.team .step { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-top: auto; padding: 5px 16px 5px 6px; border: 1px solid var(--hair); border-radius: 99px; background: linear-gradient(135deg, #E0B25C2E, #E0B25C05 70%); }
+.team .step-ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--night) url(img/star.svg) center / contain no-repeat; }
+.team .step-ico .icon { width: 17px; height: 17px; color: var(--gold); stroke-width: 1.6; }
+.team .step-txt { display: flex; flex-direction: column; font: 700 1rem/1.25 var(--show); color: var(--mark); }
+.team .step-txt small { font: 400 .75rem/1.3 var(--text); color: var(--mist); letter-spacing: .02em; }
 
 /* اسأل */
 .asking main { padding-top: var(--s5); }
