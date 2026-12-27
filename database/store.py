@@ -56,6 +56,20 @@ class Store:
             row = db.execute("SELECT * FROM users WHERE lower(username) = lower(?)", (email,)).fetchone()
         return self._user(row)
 
+    def reset_user(self, username: str, name: str, password: str, role: str) -> bool:
+        """يحدّث كلمة مرور ودور حساب موجود (للحسابات التجريبية). False إذا الحساب مش موجود."""
+        with self._db() as db:
+            return db.execute("UPDATE users SET name = ?, password_hash = ?, role = ? WHERE lower(username) = lower(?)",
+                              (name, generate_password_hash(password), role, username.strip())).rowcount == 1
+
+    def rename_user(self, old: str, new: str) -> bool:
+        """يغيّر اسم المستخدم إذا القديم موجود والجديد مش مأخوذ."""
+        with self._db() as db:
+            taken = db.execute("SELECT 1 FROM users WHERE lower(username) = lower(?)", (new,)).fetchone()
+            if taken:
+                return False
+            return db.execute("UPDATE users SET username = ? WHERE lower(username) = lower(?)", (new, old)).rowcount == 1
+
     def user(self, user_id: int) -> dict | None:
         with self._db() as db:
             row = db.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()

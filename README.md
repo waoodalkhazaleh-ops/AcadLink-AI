@@ -18,7 +18,7 @@ python run.py
 ثم افتحي <http://127.0.0.1:8000>.
 
 - ضعي مفتاح Gemini في `.env` (من <https://aistudio.google.com/apikey>) قبل `run.py`. ملف `.env` لا يُرفع على GitHub.
-- `database.seed` ينشئ `student1` و`student2` و`chair`، ويطبع كلمة المرور مرة واحدة. لتثبيتها اكتبي `DEMO_PASSWORD` في `.env` أولاً.
+- `database.seed` ينشئ `student1` و`student2` (كلمة المرور `DEMO_PASSWORD`) وحساب رئيسة القسم `suhaila` (كلمة المرور `CHAIR_PASSWORD`)، وكل تشغيل بيرجّع كلمات المرور لقيم `.env`.
 - **بلا مفتاح** يعمل النظام أيضاً: ينقل نص المصدر كما هو بدل صياغته، ويحوّل أكثر.
 
 ## كيف يعمل
