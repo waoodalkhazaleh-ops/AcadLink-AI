@@ -1,0 +1,26 @@
+# Render Blueprint: New ← Blueprint ← اختاري هاد الريبو، و Render بياخد الإعدادات من هون.
+# القيم اللي عليها sync: false بيطلبها منك Render وقت الإنشاء (أسرار، ما بتنكتب هون).
+services:
+  - type: web
+    name: acadlink
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m database.seed && python run.py
+    healthCheckPath: /login
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: HOST
+        value: 0.0.0.0
+      - key: HTTPS
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DEMO_PASSWORD         # كلمة مرور student1 و student2 و chair
+        sync: false
