@@ -20,7 +20,7 @@
 **الطريقة السهلة (Blueprint):** Render ← New ← **Blueprint** ← اختاري الريبو. بياخد الإعدادات من `render.yaml`
 وبيسألك عن القيم السرية: `DATABASE_URL` و `GEMINI_API_KEY` و `DEMO_PASSWORD` (وإعدادات Firebase إذا بدك زر مايكروسوفت).
 
-**أو يدوياً:** New ← Web Service ← الريبو، برانش `mariam`:
+**أو يدوياً:** New ← Web Service ← الريبو، برانش `main`:
 - Build Command: `pip install -r requirements.txt`
 - Start Command: `python -m database.seed && python run.py`
 - Instance Type: Free
